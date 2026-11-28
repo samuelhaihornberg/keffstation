@@ -8,12 +8,72 @@
   var PREFIX_PRESSE = 'via-recyclor-presse:';
   var PREFIX_SAUVEGARDE = 'via-recyclor-sauve:';
   var PREFIX_CACHE = 'via-recyclor-cache:';
+  var PREFIX_ATTENTE = 'via-recyclor-attente:';
   var pressePapier = new Map();      // idPresse -> { idCorps, donneesRef, empreinte, ts, version, compresse, proprietaire }
   var sauvegardes = new Map();       // idSauvegarde -> { idCorps, empreinte, ts, lisible, snapshotRef }
   var copiesCache = new Map();       // idCopie -> { idCorps, empreinte, ts, origine }
+  var attentes = new Map();
   var tachesUtilisant = new Map();   // idCorps -> Set(idsTaches)
   function now(){ return Date.now(); }
   function empreinte(str){ var h = 0; for (var i = 0; i < String(str).length; i++) { h = ((h << 5) - h + String(str).charCodeAt(i)) | 0; } return h.toString(16); }
+  function octetsUtf8(str){ if (typeof TextEncoder !== 'undefined') { try { return new TextEncoder().encode(String(str)).length; } catch (e) {} } return unescape(encodeURIComponent(String(str))).length; }
+  function byteHealth(valeur, options){
+    var etat = { corrompu: false };
+    var chaine = (typeof valeur === 'string') ? valeur : (function(){ try { return JSON.stringify(valeur == null ? '' : valeur); } catch (e) { etat.corrompu = true; return String(valeur || ''); } })();
+    var octets = (typeof Blob !== 'undefined') ? new Blob([chaine]).size : octetsUtf8(chaine);
+    var seuil = (options && options.seuil) || 262144;
+    var critique = octets === 0 || octets > seuil || etat.corrompu;
+    if (typeof chaine === 'string' && /^\s*[[{]/.test(chaine)) { try { JSON.parse(chaine); } catch (e) { etat.corrompu = true; critique = true; } }
+    return { octets: octets, corrompu: etat.corrompu, critique: critique, seuil: seuil, etat: critique ? 'zombie' : 'actif' };
+  }
+  function santeOctets(valeur){
+    var str = typeof valeur === 'string' ? valeur : JSON.stringify(valeur == null ? '' : valeur);
+    var octets = octetsUtf8(str), freq = {}, i, c, p, h = 0;
+    for (i = 0; i < str.length; i++) { c = str.charAt(i); freq[c] = (freq[c] || 0) + 1; }
+    Object.keys(freq).forEach(function (k) { p = freq[k] / Math.max(1, str.length); h -= p * (Math.log(p) / Math.LN2); });
+    var entropie = octets ? h : 0;
+    var pourcent = Math.max(0, Math.min(1, 1 - entropie / 8));
+    return { octets: octets, entropie: +entropie.toFixed(4), pourcent: +pourcent.toFixed(4), octet: Math.max(0, Math.min(255, Math.round(pourcent * 255))) };
+  }
+  function santeVersEtat(octet){
+    if (octet >= 240) return 'a-jour';
+    if (octet >= 180) return 'integre';
+    if (octet >= 120) return 'disponible';
+    if (octet >= 60) return 'obsolète';
+    return 'indisponible';
+  }
+  function typerDonnees(valeur){
+    var v = valeur;
+    if (typeof v === 'string' && /^[[{]/.test(v.trim())) { try { v = JSON.parse(v); } catch (e) {} }
+    if (Array.isArray(v)) { return (v.length && v.every(function (x) { return x && typeof x === 'object' && 'role' in x; })) ? 'message' : 'contexte'; }
+    if (v && typeof v === 'object') {
+      if ('role' in v && ('content' in v || 'texte' in v || 'text' in v)) return 'message';
+      if ('outil' in v || 'tool' in v) return 'outil';
+      if ('modele' in v || 'model' in v) return 'modele';
+      if ('resultatFinal' in v || 'sortie' in v) return 'resultat-final';
+      if ('resultatIntermediaire' in v || 'intermediaire' in v) return 'resultat-intermediaire';
+      if ('idDemande' in v || 'demande' in v) return 'contexte';
+      if ('regles' in v || 'logique' in v) return 'logique-bllm';
+      return 'parametre';
+    }
+    return 'contexte';
+  }
+  function typerElements(valeur){
+    var v = valeur;
+    if (typeof v === 'string' && /^[[{]/.test(v.trim())) { try { v = JSON.parse(v); } catch (e) {} }
+    if (Array.isArray(v)) return v.map(typerDonnees);
+    if (v && typeof v === 'object') { var out = {}; Object.keys(v).forEach(function (k) { out[k] = typerDonnees(v[k]); }); return out; }
+    return [typerDonnees(v)];
+  }
+  function typeSelonPolarite(type, polarite){
+    var table = {
+      positive: { message: 'resultat-final', contexte: 'resultat-final', parametre: 'resultat-intermediaire', 'resultat-intermediaire': 'resultat-final', 'resultat-final': 'resultat-final', 'logique-bllm': 'resultat-final', outil: 'resultat-intermediaire', modele: 'resultat-final' },
+      negative: { message: 'logique-bllm', contexte: 'logique-bllm', parametre: 'logique-bllm', 'resultat-intermediaire': 'logique-bllm', 'resultat-final': 'logique-bllm', 'logique-bllm': 'logique-bllm', outil: 'logique-bllm', modele: 'logique-bllm' },
+      neutre: { message: 'contexte', contexte: 'contexte', parametre: 'contexte', 'resultat-intermediaire': 'contexte', 'resultat-final': 'resultat-intermediaire', 'logique-bllm': 'contexte', outil: 'contexte', modele: 'contexte' },
+      abstraite: { message: 'modele', contexte: 'modele', parametre: 'modele', 'resultat-intermediaire': 'modele', 'resultat-final': 'modele', 'logique-bllm': 'modele', outil: 'modele', modele: 'modele' }
+    };
+    return (table[polarite] && table[polarite][type]) || type;
+  }
   function lireStockage(cle, def){
     try { var v = localStorage.getItem(cle); return v == null ? def : JSON.parse(v); } catch (e) { return def; }
   }
@@ -56,8 +116,20 @@
       }
     } catch (e) {}
   }
+  function chargerAttentes(){
+    attentes.clear();
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var cle = localStorage.key(i);
+        if (cle && cle.indexOf(PREFIX_ATTENTE) === 0) {
+          var v = lireStockage(cle, null);
+          if (v) attentes.set(v.id || cle.slice(PREFIX_ATTENTE.length), v);
+        }
+      }
+    } catch (e) {}
+  }
   function init(){
-    chargerPresse(); chargerSauvegardes(); chargerCache();
+    chargerPresse(); chargerSauvegardes(); chargerCache(); chargerAttentes();
   }
   // ---------- COPIER : place une copie du corps dans la presse-papiers virtuelle ----------
   function copier(idCorps, options){
@@ -222,6 +294,91 @@
   function lireCache(idCopie){
     return copiesCache.get(idCopie) || null;
   }
+  function chargerAttente(id){
+    var cle = String(id), entree = attentes.get(cle);
+    if (!entree) {
+      var brut = lireStockage(PREFIX_ATTENTE + cle, null);
+      if (brut) { attentes.set(cle, brut); entree = brut; }
+    }
+    return entree || null;
+  }
+  function supprimerAttente(id){
+    var entree = chargerAttente(id);
+    if (!entree) return { ok: false, erreur: 'attente-introuvable', id: String(id) };
+    try { reg.transitionCorps(entree.idCorps, 'dormant', 'recyclor-supprimer:' + entree.id); } catch (e) {}
+    entree.etat = 'supprime'; entree.ts = now();
+    ecrireStockage(PREFIX_ATTENTE + entree.id, entree);
+    return { ok: true, id: entree.id, etat: 'supprime', santeOctet: entree.sante && entree.sante.octet };
+  }
+  function cacheAttente(id, original, options){
+    options = options || {};
+    if (!id) return { ok: false, erreur: 'id-requis' };
+    if (!reg) return { ok: false, erreur: 'registre-indisponible' };
+    var cle = String(id);
+    var valeur = typeof original === 'string' ? original : JSON.stringify(original == null ? '' : original);
+    var sante = santeOctets(valeur);
+    var santeByte = byteHealth(valeur);
+    var type = options.type || typerDonnees(original);
+    var typesElements = typerElements(original);
+    var polarite = options.polarite || 'neutre';
+    var idCorps = options.idCorps || ('attente-' + cle.replace(/[^a-zA-Z0-9_-]/g, '_'));
+    var etatCorps = santeByte.critique ? 'zombie' : (options.etat === 'fantôme' || options.etat === 'abstrait' ? options.etat : 'actif');
+    var c = reg.enregistrerCorps({ id: idCorps, type: type, polarite: polarite, sante: santeByte.critique ? 'corrompu' : santeVersEtat(sante.octet), ref: { type: 'inline', valeur: valeur }, source: options.source || 'recyclor-attente', etat: etatCorps });
+    var idPresse = 'attente-presse-' + cle.replace(/[^a-zA-Z0-9_-]/g, '_');
+    var entreePresse = { idPresse: idPresse, idCorps: idCorps, donnees: valeur, compresse: false, empreinte: empreinte(valeur), version: c.version, ts: now(), proprietaire: options.source || 'attente', type: type, sante: santeVersEtat(sante.octet), santeOctet: sante.octet, octets: sante.octets, byteHealth: santeByte };
+    pressePapier.set(idPresse, entreePresse);
+    ecrireStockage(PREFIX_PRESSE + idPresse, entreePresse);
+    var entree = { id: cle, idCorps: idCorps, idPresse: idPresse, original: valeur, empreinte: empreinte(valeur), type: type, typesElements: typesElements, polarite: polarite, sante: sante, byteHealth: santeByte, etat: 'copie', ts: now(), source: options.source || 'attente' };
+    attentes.set(cle, entree);
+    ecrireStockage(PREFIX_ATTENTE + cle, entree);
+    supprimerAttente(cle);
+    return { ok: true, id: cle, idCorps: idCorps, idPresse: idPresse, type: type, typesElements: typesElements, polarite: polarite, santeOctet: sante.octet, octets: sante.octets, byteHealth: santeByte, etat: 'supprime' };
+  }
+  function changerTypeParPolarite(idCorps, options){
+    options = options || {};
+    if (!reg) return { ok: false, erreur: 'registre-indisponible' };
+    var c = reg.getCorps(idCorps);
+    if (!c) return { ok: false, erreur: 'corps-introuvable', id: idCorps };
+    var polarite = options.polarite || c.polarite || 'neutre';
+    var type = options.type || typeSelonPolarite(c.type, polarite);
+    var rPolarite = reg.setPolarite(idCorps, polarite);
+    if (!rPolarite.ok) return rPolarite;
+    var rType = reg.setType(idCorps, type);
+    if (!rType.ok) return rType;
+    if (options.santeOctet != null) reg.setSante(idCorps, santeVersEtat(options.santeOctet));
+    return { ok: true, idCorps: idCorps, type: type, polarite: polarite };
+  }
+  function fusionnerAttente(id, valeur, options){
+    options = options || {};
+    var entree = chargerAttente(id);
+    if (!entree) return { ok: false, erreur: 'attente-introuvable', id: String(id) };
+    var sante = santeOctets(valeur == null ? '' : (typeof valeur === 'string' ? valeur : JSON.stringify(valeur)));
+    var santeByte = byteHealth(valeur);
+    var ok = options.ok !== false && !santeByte.critique;
+    var polarite = options.polarite || (ok ? 'positive' : 'negative');
+    var type = options.type || typeSelonPolarite(entree.type, polarite);
+    try {
+      changerTypeParPolarite(entree.idCorps, { polarite: polarite, type: type, santeOctet: ok ? 255 : sante.octet });
+      if (santeByte.critique) reg.transitionCorps(entree.idCorps, 'zombie', 'recyclor-bytehealth-critique');
+    } catch (e) {}
+    entree.polarite = polarite; entree.type = type; entree.sante = sante; entree.byteHealth = santeByte; entree.etat = ok ? 'fusionne' : 'degrade'; entree.ts = now();
+    ecrireStockage(PREFIX_ATTENTE + entree.id, entree);
+    return { ok: true, id: entree.id, type: type, polarite: polarite, santeOctet: ok ? 255 : sante.octet, octets: sante.octets, byteHealth: santeByte };
+  }
+  function collerAttente(id, options){
+    options = options || {};
+    var entree = chargerAttente(id);
+    if (!entree) return { ok: false, erreur: 'attente-introuvable', id: String(id) };
+    try {
+      reg.transitionCorps(entree.idCorps, 'ressuscite', 'recyclor-coller:' + entree.id);
+      changerTypeParPolarite(entree.idCorps, { polarite: entree.polarite, type: entree.type, santeOctet: 255 });
+    } catch (e) {}
+    var donnees = entree.original;
+    try { donnees = JSON.parse(entree.original); } catch (e) {}
+    entree.etat = 'colle'; entree.ts = now(); entree.sante = { octets: octetsUtf8(entree.original), entropie: 0, pourcent: 1, octet: 255 };
+    ecrireStockage(PREFIX_ATTENTE + entree.id, entree);
+    return { ok: true, id: entree.id, donnees: donnees, meta: { type: entree.type, typesElements: entree.typesElements, polarite: entree.polarite, santeOctet: 255, octets: entree.sante.octets, etat: 'colle' } };
+  }
   // ---------- SUIVI DES TÂCHES ACTIVES ----------
   function enregistrerUsage(idCorps, idTache){
     if (!idTache) return;
@@ -240,11 +397,23 @@
     var usagers = tachesUtilisant.get(idCorps);
     return !!(usagers && usagers.has(idTache));
   }
+  function recyclerCycle(descripteur){
+    var s = descripteur || {};
+    var cycle = s.cycle || 'actif';
+    var aRecycler = cycle === 'zombie' || cycle === 'fantôme' || cycle === 'fantome' || cycle === 'abstrait' || (s.byteHealth && s.byteHealth.critique);
+    if (!aRecycler) return { ok: false, erreur: 'cycle-non-terminal', cycle: cycle };
+    var id = s.id || ('cycle-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8));
+    var copie = cacheAttente(id, s.donnees == null ? '' : s.donnees, { source: 'recyclor-cycle', type: 'parametre', polarite: 'abstraite', etat: cycle });
+    try { reg.transitionCorps(s.idCorps || id, 'en-recyclage', 'recyclor-cycle:' + cycle); } catch (e) {}
+    try { reg.transitionCorps(s.idCorps || id, 'ressuscite', 'recyclor-reset:' + cycle); } catch (e) {}
+    return { ok: !!copie.ok, id: id, cycle: cycle, copie: copie, etat: 'passif' };
+  }
   function resumer(){
     return {
       presse: pressePapier.size,
       sauvegardes: sauvegardes.size,
       copiesCache: copiesCache.size,
+      attentes: attentes.size,
       tachesActives: tachesUtilisant.size
     };
   }
@@ -253,6 +422,10 @@
     copier: copier, retirerDeTravail: retirerDeTravail, sauvegarder: sauvegarder,
     restaurer: restaurer, coller: coller,
     miseEnCache: miseEnCache, lireCache: lireCache,
+    cacheAttente: cacheAttente, supprimerAttente: supprimerAttente, collerAttente: collerAttente,
+    fusionnerAttente: fusionnerAttente, changerTypeParPolarite: changerTypeParPolarite,
+    santeOctets: santeOctets, byteHealth: byteHealth, typerDonnees: typerDonnees, typerElements: typerElements,
+    recyclerCycle: recyclerCycle,
     enregistrerUsage: enregistrerUsage, libererUsage: libererUsage, estUtilisePar: estUtilisePar,
     resumer: resumer
   };

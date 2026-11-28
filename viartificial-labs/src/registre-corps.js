@@ -1,13 +1,13 @@
 // src/registre-corps.js — Registre des corps de données (PWA, navigateur).
 // Pur, sans réseau, sans LLM. Aucun texte de règle BLLM n'est journalisé ni exposé.
 // Types de corps : message | contexte | parametre | logique-bllm | outil | modele | resultat-intermediaire | resultat-final
-// États de cycle : actif | passif | dormant | en-recyclage | fantome | zombie | ressuscite
+// États de cycle : actif | passif | dormant | en-recyclage | fantôme | fantome | abstrait | zombie | ressuscite
 // Polarités de circulation (relation avec la demande courante) : positive | negative | neutre | abstraite
 // Santé : disponible | integre | a-jour | indisponible | corrompu | obsolète
 'use strict';
 (function (global) {
-  var TYPES = ['message','contexte','parametre','logique-bllm','outil','modele','resultat-intermediaire','resultat-final'];
-  var ETATS = ['actif','passif','dormant','en-recyclage','fantome','zombie','ressuscite'];
+  var TYPES = ['message','contexte','parametre','logique-bllm','outil','gadget','bloc','connexion','code','payload','modele','resultat-intermediaire','resultat-final'];
+  var ETATS = ['actif','passif','dormant','en-recyclage','fantôme','fantome','abstrait','zombie','ressuscite'];
   var POLARITES = ['positive','negative','neutre','abstraite'];
   var SANTES = ['disponible','integre','a-jour','indisponible','corrompu','obsolète'];
   function estType(t){ return TYPES.indexOf(t) !== -1; }
@@ -73,6 +73,15 @@
     journalTransition(id, c.etat, 'polarite->'+polarite, c.ts);
     return { ok: true, corps: c };
   }
+  function setType(id, type){
+    var c = getCorps(id);
+    if (!c) return { ok: false, erreur: 'corps-introuvable' };
+    if (!estType(type)) return { ok: false, erreur: 'type-inconnu', type: type };
+    c.type = type;
+    c.ts = maintenant();
+    journalTransition(id, c.etat, 'type->'+type, c.ts);
+    return { ok: true, corps: c };
+  }
   function setSante(id, sante){
     var c = getCorps(id);
     if (!c) return { ok: false, erreur: 'corps-introuvable' };
@@ -121,7 +130,7 @@
   global.ViaRegistreCorps = {
     TYPES: TYPES, ETATS: ETATS, POLARITES: POLARITES, SANTES: SANTES,
     enregistrerCorps: enregistrerCorps, getCorps: getCorps, transitionCorps: transitionCorps,
-    setPolarite: setPolarite, setSante: setSante, lierDemande: lierDemande,
+    setPolarite: setPolarite, setType: setType, setSante: setSante, lierDemande: lierDemande,
     corpsDeDemande: corpsDeDemande, compterUsagers: compterUsagers,
     incrementerUsager: incrementerUsager, decrementerUsager: decrementerUsager,
     journalTransition: journalTransition, resumer: resumer, nouvelId: nouvelId

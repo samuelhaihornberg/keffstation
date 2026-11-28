@@ -48,10 +48,49 @@
   var LOAD_DETAIL = '';
   // Promesse d'initialisation partagée pour éviter les initialisations simultanées
   var initPromise = null;
+  var ecouteursEtat = [];
   function getLoadState() { return { state: LOAD_STATE, model: LOAD_MODEL, progress: LOAD_PROGRESS, detail: LOAD_DETAIL }; }
   function setLoadState(state, model, progress, detail) {
     LOAD_STATE = state; LOAD_MODEL = model; LOAD_PROGRESS = progress || 0; LOAD_DETAIL = detail || '';
     try { if (typeof paintEngineStatus === 'function') paintEngineStatus(); } catch (e) {}
+    var etat = getLoadState();
+    ecouteursEtat.slice().forEach(function (fn) { try { fn(etat); } catch (e) {} });
+  }
+  function attendrePret(options) {
+    var opts = options || {};
+    return new Promise(function (resolve) {
+      var termine = false;
+      function finir(etat) {
+        if (termine) return;
+        termine = true;
+        var pos = ecouteursEtat.indexOf(verifier);
+        if (pos !== -1) ecouteursEtat.splice(pos, 1);
+        if (opts.signal && opts.signal.removeEventListener) opts.signal.removeEventListener('abort', annuler);
+        resolve(etat);
+      }
+      function verifier(etat) {
+        var s = etat || getLoadState();
+        if (s.state === 'ready' || s.state === 'generating' || s.state === 'error' || s.state === 'unavailable' || s.state === 'aborted') { finir(s); return true; }
+        return false;
+      }
+      function annuler() { finir({ state: 'annule', detail: 'Annulé par l’utilisateur' }); }
+      if (opts.signal) {
+        if (opts.signal.aborted) return annuler();
+        if (opts.signal.addEventListener) opts.signal.addEventListener('abort', annuler, { once: true });
+      }
+      if (verifier()) return;
+      ecouteursEtat.push(verifier);
+    });
+  }
+  function chargerScriptWasm() {
+    if (global.ViaWasmEngine) return Promise.resolve(true);
+    return new Promise(function (resolve) {
+      var script = document.createElement('script');
+      script.src = './local-wasm.js';
+      script.onload = function () { resolve(!!global.ViaWasmEngine); };
+      script.onerror = function () { resolve(false); };
+      document.head.appendChild(script);
+    });
   }
   // Choix automatique : moteur CPU/WASM si WebAssembly disponible, sinon erreur
   // précise. WebGPU n'est PLUS requis (ni consulté pour le choix).
@@ -121,25 +160,7 @@
     if (getModelConsent() !== 'granted') { setLoadState('idle', null, 0, 'En attente du consentement chargement moteur SuperBot.'); return { state: 'waiting-model', detail: 'Consentement modèle requis.' }; }
     var c = 'granted';
     setLoadState('preparing', wantId || MODELS[0].id, 0, 'Vérification de l’appareil et sélection du modèle…');
-    // Attendre que ViaWasmEngine soit disponible (max 5 secondes)
-    if (!global.ViaWasmEngine) {
-      for (var i = 0; i < 50; i++) {
-        await new Promise(function (resolve) { setTimeout(resolve, 100); });
-        if (global.ViaWasmEngine) break;
-      }
-    }
-    // Si toujours pas disponible, tenter de charger le script dynamiquement
-    if (!global.ViaWasmEngine) {
-      try {
-        var script = document.createElement('script');
-        script.src = './local-wasm.js';
-        document.head.appendChild(script);
-        for (var j = 0; j < 30; j++) {
-          await new Promise(function (resolve) { setTimeout(resolve, 100); });
-          if (global.ViaWasmEngine) break;
-        }
-      } catch (e) {}
-    }
+    await chargerScriptWasm();
     try {
       var cap = await detect();
       var pick = pickModel(cap, wantId);
@@ -201,5 +222,5 @@
     return { phase: ls.state, model: ls.model, progress: ls.progress, detail: ls.detail, mode: '—', backend: 'wasm', loadState: ls.state, loadDetail: ls.detail };
   }
   function lastDetectFn() { return lastDetect; }
-  global.ViaLocalEngine = { MODELS: MODELS, detect: detect, lastDetect: lastDetectFn, modelInfo: modelInfo, setModel: setModel, autoLoad: autoLoad, initAutoLoad: initAutoLoad, pickModel: pickModel, storageCheck: storageCheck, getConsent: getConsent, setConsent: setConsent, getCookiesConsent: getCookiesConsent, setCookiesConsent: setCookiesConsent, getModelConsent: getModelConsent, setModelConsent: setModelConsent, bothConsentsGranted: bothConsentsGranted, deleteModels: deleteModels, chat: chat, unload: unload, summary: summary, getLoadState: getLoadState, CONSENT_KEY_COOKIES: CONSENT_KEY_COOKIES, CONSENT_KEY_MODEL: CONSENT_KEY_MODEL };
+  global.ViaLocalEngine = { MODELS: MODELS, detect: detect, lastDetect: lastDetectFn, modelInfo: modelInfo, setModel: setModel, autoLoad: autoLoad, initAutoLoad: initAutoLoad, attendrePret: attendrePret, pickModel: pickModel, storageCheck: storageCheck, getConsent: getConsent, setConsent: setConsent, getCookiesConsent: getCookiesConsent, setCookiesConsent: setCookiesConsent, getModelConsent: getModelConsent, setModelConsent: setModelConsent, bothConsentsGranted: bothConsentsGranted, deleteModels: deleteModels, chat: chat, unload: unload, summary: summary, getLoadState: getLoadState, CONSENT_KEY_COOKIES: CONSENT_KEY_COOKIES, CONSENT_KEY_MODEL: CONSENT_KEY_MODEL };
 })(window);

@@ -83,7 +83,7 @@
           var estSalut = false;
           if (typeof estSalutation === 'function') estSalut = estSalutation(texte);
           if (estSalut) {
-            var reponse = typeof reponseSalutation === 'function' ? reponseSalutation() : 'Salut ! Ravi de te voir 😊';
+            var reponse = typeof reponseSalutation === 'function' ? reponseSalutation(texte) : 'Salut ! Ravi de te voir 😊';
             finaliser(idDemande, bot, reponse, 'réponse directe (salutation)', { moteur: 'aucun', operation: 'salutation-directe', reutilise: true });
             onReponse(reponse);
             resoudre({ ok: true, idDemande: idDemande, reponse: reponse, moteur: 'aucun' });
@@ -101,7 +101,11 @@
           return;
         }
         // 4) Préparer l'entrée moteur (logiques BLLM → messages)
-        var prep = { ok: true, msgs: [{ role: 'system', content: 'Tu es ' + (bot && bot.name ? bot.name : 'ViA') + '. Réponds en français, court.' }].concat([{ role: 'user', content: texte }]) };
+        var sys0 = (typeof global.ViaProviders !== 'undefined' && global.ViaProviders.sysPrompt)
+          ? global.ViaProviders.sysPrompt(bot || { id: 'via', name: 'ViA', specialty: '', personality: '' }, texte)
+          : "RÈGLE ABSOLUE : Identifie la langue exacte du dernier message de l'utilisateur et réponds exclusivement dans cette langue, même s'il contient des abréviations ou fautes de frappe. Ne mélange jamais deux langues.\n\nTu es " + (bot && bot.name ? bot.name : 'ViA') + '. Réponds de façon courte dans la langue détectée.';
+        var prep = { ok: true, msgs: [{ role: 'system', content: sys0 }].concat([{ role: 'user', content: texte }]) };
+        try { if (global.ViaDetectionLangue && global.ViaDetectionLangue.injecter) prep.msgs = global.ViaDetectionLangue.injecter(prep.msgs, texte); } catch (eDetect) {}
         if (typeof preparerEntreeMoteur === 'function') {
           try { prep = preparerEntreeMoteur(orch, texte, bot || { id: 'via', name: 'ViA' }); } catch (e) { prep = { ok: true, msgs: prep.msgs }; }
         }
@@ -147,6 +151,8 @@
           else if (typeof r === 'string') texteGenere = r;
           else texteGenere = String(r || '');
           texteGenere = String(texteGenere).trim();
+          try { if (global.ViaBlmStreamParser && global.ViaBlmStreamParser.nettoyer) texteGenere = global.ViaBlmStreamParser.nettoyer(texteGenere, { langue: (orch && orch.langue) || null }); } catch (eParser) {}
+          try { if (global.ViaMerkaba && global.ViaMerkaba.apresGeneration) texteGenere = global.ViaMerkaba.apresGeneration(global.ViaMerkaba.preparer({ id: idDemande, texte: texte, bot: bot, etat: orch, messages: [] }), texteGenere, { source: resultatNoeud.moteur }).texte || texteGenere; } catch (eMerkaba) {}
           if (!texteGenere) {
             rejeter({ fallback: true, idDemande: idDemande, raison: 'reponse-vide' });
             return;

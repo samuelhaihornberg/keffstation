@@ -74,7 +74,6 @@ const TRASH_DIR  = path.resolve(__dirname, '../../miroirs/viartificial-recyclor/
 
 const MAX_BODY = 64 * 1024;
 const MAX_ITER = 50;          // boucle compute bornée
-const MAX_MS   = 30000;       // timeout boucle compute (30 s)
 
 /* ------------------------------------------------------------------ ern cibles */
 const ERNS_CIBLES = new Set(['golem', 'btb', 'matrixia', 'mirroria']);
@@ -399,11 +398,10 @@ class Recyclor {
    * improvise : génère une variante (copie avec empreinte)
    * propose   : expose la variante sans l'appliquer
    * valide    : attend validation collective (utilisateur + bots concernés)
-   * Bornée : max MAX_ITER itérations, timeout MAX_MS.
+   * Bornée : max MAX_ITER itérations, arrêt par santé en octets.
    */
   boucleCompute(tasks, { propose, valide } = {}) {
     ensureDirs();
-    const debut = Date.now();
     const journal = [];
     let iteration = 0;
 
@@ -412,9 +410,11 @@ class Recyclor {
         journal.push({ etape: 'stop', raison: 'max itérations atteinte' });
         return { termine: true, raison: 'max iterations', journal };
       }
-      if (Date.now() - debut > MAX_MS) {
-        journal.push({ etape: 'stop', raison: 'timeout atteint' });
-        return { termine: true, raison: 'timeout', journal };
+      const sante = this.sante(JSON.stringify(tasks || []), 16);
+      const octetsSante = Math.round((sante.pourcent || 0) * 255);
+      if (octetsSante < 32) {
+        journal.push({ etape: 'stop', raison: 'santé octets épuisée' });
+        return { termine: true, raison: 'sante-octets', journal };
       }
       iteration++;
 
