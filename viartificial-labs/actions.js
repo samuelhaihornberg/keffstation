@@ -9,7 +9,7 @@
    explicite exigée AVANT exécution, même si un service est connecté. */
 (function (global) {
   'use strict';
-  function dl(name, text) { var b = new Blob([text], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }
+  function dl(name, text) { var propre = (global.ViaBlmStreamParser && global.ViaBlmStreamParser.nettoyer) ? global.ViaBlmStreamParser.nettoyer(text) : String(text); var sante = (global.ViaTypageEtat && global.ViaTypageEtat.byteHealth) ? global.ViaTypageEtat.byteHealth(propre) : { octets: new Blob([propre]).size, critique: !propre }; if (sante.critique && global.ViaRecyclor && global.ViaRecyclor.recyclerCycle) global.ViaRecyclor.recyclerCycle({ id: 'download-' + Date.now(), cycle: 'zombie', donnees: propre }); var b = new Blob([propre], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }
   var TOOLS = [
     { id: 'diag', title: 'Diagnostiquer la PWA', desc: 'Vérifie bots.json, service worker, localStorage. 100 % local.', perms: 'locales', sensitive: false, needs: null },
     { id: 'export', title: 'Exporter le carnet', desc: 'Télécharge le carnet JSON de ce SuperBot.', perms: 'locales', sensitive: false, needs: null },

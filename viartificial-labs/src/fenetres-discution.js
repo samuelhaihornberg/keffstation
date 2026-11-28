@@ -9,6 +9,25 @@
   var zCounter = 100;
   var container = null;
 
+  function messagesAvecSysteme(bot, text) {
+    var instruction = (global.ViaDetectionLangue && global.ViaDetectionLangue.instructionPour)
+      ? global.ViaDetectionLangue.instructionPour(text)
+      : "RÈGLE ABSOLUE : Identifie la langue exacte du dernier message de l'utilisateur et réponds exclusivement dans cette langue, même s'il contient des abréviations ou fautes de frappe. Ne mélange jamais deux langues.";
+    var sys = (global.ViaProviders && global.ViaProviders.sysPrompt)
+      ? global.ViaProviders.sysPrompt(bot, text)
+      : instruction + '\n\nTu es ' + (bot && bot.name ? bot.name : 'ViA') + ', personnage simulé sans conscience réelle.';
+    var messages = [{ role: 'system', content: sys }, { role: 'user', content: text }];
+    if (global.ViaDetectionLangue && global.ViaDetectionLangue.injecter) messages = global.ViaDetectionLangue.injecter(messages, text);
+    return messages;
+  }
+
+  function nettoyerSortieFenetre(texte, langue) {
+    if (global.ViaBlmStreamParser && global.ViaBlmStreamParser.nettoyer) return global.ViaBlmStreamParser.nettoyer(texte, { langue: langue });
+    return String(texte == null ? '' : texte);
+  }
+  function langueFenetre(texte) {
+    return (global.ViaDetectionLangue && global.ViaDetectionLangue.detecter) ? global.ViaDetectionLangue.detecter(texte) : null;
+  }
   function init(containerId) {
     container = document.getElementById(containerId) || document.body;
     // Créer la barre de zoom globale
@@ -353,73 +372,76 @@
     botDiv.textContent = '…';
     msgs.appendChild(botDiv);
 
-    // Auto-consent activé : pas de barrière de consentement, chargement automatique
     try { if (global.ViaLocalEngine && global.ViaLocalEngine.setConsent) global.ViaLocalEngine.setConsent('granted'); } catch (e) {}
-    // Attendre que le moteur soit prêt (ne pas bloquer)
-    if (global.ViaLocalEngine && global.ViaLocalEngine.summary && global.ViaLocalEngine.summary().phase !== 'ready') {
-      botDiv.textContent = 'Chargement du moteur…';
-      // Attendre que le moteur soit prêt
-      var waitAttempts = 0;
-      var waitInterval = setInterval(function () {
-        waitAttempts++;
-        var s = global.ViaLocalEngine.summary();
-        if (s.phase === 'ready') {
-          clearInterval(waitInterval);
-          botDiv.textContent = '';
-          // Moteur chargé, générer la réponse
-          var bot = (global.botsById && global.botsById[botIds[0]]) || { id: botIds[0], name: botIds[0] };
-          var msgs_arr = [{ role: 'user', content: text }];
-          if (global.ViaDispatchUnifie && global.ViaDispatchUnifie.dispatcher) {
-            global.ViaDispatchUnifie.dispatcher({taskId:'fenetre-'+Date.now(), moteur:'local', bot:bot, messages:msgs_arr, onToken:function(t){botDiv.textContent+=t;msgs.scrollTop=msgs.scrollHeight;}}).then(function(res){
-              if(res.statut==='termine'){botDiv.textContent=res.sortie;ajouterLecteurAudio(botDiv,res.sortie);}
-              else{botDiv.textContent='Moteur indisponible : '+(res.erreur||'');}
-            }).catch(function(e){botDiv.textContent='Erreur : '+(e&&e.message?e.message:e);});
-          } else {
-            global.ViaLocalEngine.chat(bot, msgs_arr, {
-              onToken: function (t) { botDiv.textContent += t; msgs.scrollTop = msgs.scrollHeight; }
-            }).then(function (r) {
-              botDiv.textContent = r;
-              ajouterLecteurAudio(botDiv, r);
-            }).catch(function (e) {
-              botDiv.textContent = 'Moteur indisponible : ' + (e && e.message ? e.message : e);
-            });
+
+    function lancerReponse() {
+      var bot = (global.botsById && global.botsById[botIds[0]]) || { id: botIds[0], name: botIds[0] };
+      var msgs_arr = messagesAvecSysteme(bot, text);
+      var langue = langueFenetre(text);
+      var filtre = (global.ViaBlmStreamParser && global.ViaBlmStreamParser.creerFiltreFlux) ? global.ViaBlmStreamParser.creerFiltreFlux({ langue: langue }) : null;
+      function ecrire(t) {
+        var propre = filtre ? filtre.pousser(t) : String(t == null ? '' : t);
+        if (!propre) return;
+        if (botDiv.textContent === '…' || botDiv.textContent === 'Chargement du moteur…') botDiv.textContent = '';
+        botDiv.textContent += propre;
+        msgs.scrollTop = msgs.scrollHeight;
+      }
+      function terminer(r) {
+        var sortie = nettoyerSortieFenetre(r, langue);
+        if (filtre) { filtre.finir(); if (filtre.valeur()) sortie = nettoyerSortieFenetre(filtre.valeur(), langue); }
+        botDiv.textContent = sortie;
+        ajouterLecteurAudio(botDiv, sortie);
+      }
+      if (global.ViaDispatchUnifie && global.ViaDispatchUnifie.dispatcher) {
+        global.ViaDispatchUnifie.dispatcher({taskId:'fenetre-'+Date.now(), moteur:'local', bot:bot, messages:msgs_arr, langue:langue, onToken:ecrire}).then(function(res){
+          if(res.statut==='termine')terminer(res.sortie);
+          else{
+            var repli = (global.ViaFallbackLocal && global.ViaFallbackLocal.repondre) ? global.ViaFallbackLocal.repondre(text, { langue: langue }) : null;
+            if (repli) terminer(repli);
+            else botDiv.textContent = nettoyerSortieFenetre(res.erreur || 'aucun backend opérationnel', langue);
           }
-        } else if (s.phase === 'error' || s.phase === 'unavailable') {
-          clearInterval(waitInterval);
-          botDiv.textContent = 'Moteur indisponible : ' + (s.detail || 'aucun backend opérationnel');
-        } else if (waitAttempts >= 120) {
-          clearInterval(waitInterval);
-          botDiv.textContent = 'Délai dépassé : le moteur n\'est pas prêt.';
-        } else {
-          botDiv.textContent = 'Chargement du moteur… ' + (s.progress || 0) + '%';
-        }
-      }, 500);
+        }).catch(function(e){botDiv.textContent=nettoyerSortieFenetre('Erreur : '+(e&&e.message?e.message:e),langue);});
+      } else if (global.ViaLocalEngine && global.ViaLocalEngine.chat) {
+        global.ViaLocalEngine.chat(bot, msgs_arr, { onToken: ecrire }).then(function (r) {
+          terminer(r);
+        }).catch(function (e) {
+          var repli = (global.ViaFallbackLocal && global.ViaFallbackLocal.repondre) ? global.ViaFallbackLocal.repondre(text, { langue: langue }) : null;
+          if (repli) terminer(repli);
+          else botDiv.textContent = nettoyerSortieFenetre('Moteur indisponible : ' + (e && e.message ? e.message : e), langue);
+        });
+      } else {
+        botDiv.textContent = nettoyerSortieFenetre('Moteur local non chargé. Ouvrez la page de conversation pour autoriser le chargement.', langue);
+      }
+    }
+
+    if (!global.ViaLocalEngine) {
+      botDiv.textContent = 'Moteur local non chargé. Ouvrez la page de conversation pour autoriser le chargement.';
       return;
     }
-    // Appel au moteur local si disponible
-    if (global.ViaLocalEngine && global.ViaLocalEngine.summary && global.ViaLocalEngine.summary().phase === 'ready') {
-      // Utiliser le moteur local
-      var bot = (global.botsById && global.botsById[botIds[0]]) || { id: botIds[0], name: botIds[0] };
-      var msgs_arr = [{ role: 'user', content: text }];
-      if (global.ViaDispatchUnifie && global.ViaDispatchUnifie.dispatcher) {
-        global.ViaDispatchUnifie.dispatcher({taskId:'fenetre-'+Date.now(), moteur:'local', bot:bot, messages:msgs_arr, onToken:function(t){botDiv.textContent+=t;msgs.scrollTop=msgs.scrollHeight;}}).then(function(res){
-          if(res.statut==='termine'){botDiv.textContent=res.sortie;ajouterLecteurAudio(botDiv,res.sortie);}
-          else{botDiv.textContent='Moteur indisponible : '+(res.erreur||'');}
-        }).catch(function(e){botDiv.textContent='Erreur : '+(e&&e.message?e.message:e);});
-      } else {
-        global.ViaLocalEngine.chat(bot, msgs_arr, {
-          onToken: function (t) { botDiv.textContent += t; msgs.scrollTop = msgs.scrollHeight; }
-        }).then(function (r) {
-          botDiv.textContent = r;
-          ajouterLecteurAudio(botDiv, r);
-        }).catch(function (e) {
-          botDiv.textContent = 'Erreur : ' + (e && e.message ? e.message : e);
-        });
-      }
-    } else {
-      // Moteur non disponible → afficher honnêtement
-      botDiv.textContent = 'Moteur local non chargé. Ouvrez la page de conversation pour autoriser le chargement.';
+    if (global.ViaLocalEngine.summary && global.ViaLocalEngine.summary().phase === 'ready') {
+      lancerReponse();
+      return;
     }
+    var attenteId = 'fenetre-attente-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    var attenteRecyclor = (global.ViaRecyclor && global.ViaRecyclor.cacheAttente)
+      ? global.ViaRecyclor.cacheAttente(attenteId, { botIds: botIds, texte: text }, { source: 'fenetres-discution', polarite: 'neutre' })
+      : null;
+    botDiv.textContent = 'Chargement du moteur…';
+    var initialisation = (global.ViaLocalEngine.initAutoLoad) ? global.ViaLocalEngine.initAutoLoad() : Promise.resolve();
+    initialisation.then(function () {
+      return (global.ViaLocalEngine.attendrePret) ? global.ViaLocalEngine.attendrePret() : global.ViaLocalEngine.getLoadState();
+    }).then(function (etat) {
+      var ok = !!(etat && (etat.state === 'ready' || etat.state === 'generating'));
+      if (attenteRecyclor && attenteRecyclor.ok && global.ViaRecyclor.fusionnerAttente) global.ViaRecyclor.fusionnerAttente(attenteId, etat || {}, { ok: ok, polarite: ok ? 'positive' : 'negative' });
+      if (ok) { botDiv.textContent = ''; lancerReponse(); return; }
+      if (etat && etat.state === 'annule') { botDiv.textContent = 'Chargement annulé.'; return; }
+      var repliAttente = (global.ViaFallbackLocal && global.ViaFallbackLocal.repondre) ? global.ViaFallbackLocal.repondre(text, { langue: langueFenetre(text) }) : null;
+      botDiv.textContent = repliAttente ? nettoyerSortieFenetre(repliAttente, langueFenetre(text)) : nettoyerSortieFenetre('Moteur indisponible : ' + ((etat && etat.detail) || 'aucun backend opérationnel'), langueFenetre(text));
+    }).catch(function (e) {
+      if (attenteRecyclor && attenteRecyclor.ok && global.ViaRecyclor.fusionnerAttente) global.ViaRecyclor.fusionnerAttente(attenteId, (e && e.message) || String(e), { ok: false, polarite: 'negative' });
+      var repliErreur = (global.ViaFallbackLocal && global.ViaFallbackLocal.repondre) ? global.ViaFallbackLocal.repondre(text, { langue: langueFenetre(text) }) : null;
+      botDiv.textContent = repliErreur ? nettoyerSortieFenetre(repliErreur, langueFenetre(text)) : nettoyerSortieFenetre('Erreur : ' + (e && e.message ? e.message : e), langueFenetre(text));
+    });
   }
 
   function ajouterLecteurAudio(container, texte) {

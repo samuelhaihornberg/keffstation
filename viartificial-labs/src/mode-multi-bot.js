@@ -56,8 +56,9 @@
       botId: botId,
       nom: bot.name || botId,
       specialite: specialite,
-      prompt: ctx + 'Tu es ' + (bot.name || botId) + '. ' + (bot.specialty || '') + ' ' + (bot.personality || '') +
-        ' Réponds en français, court (2-3 phrases). ' + specialite + '. ' +
+      prompt: ctx + (global.ViaDetectionLangue && global.ViaDetectionLangue.instructionPour ? global.ViaDetectionLangue.instructionPour(texte) : (global.ViaDetectionLangue ? global.ViaDetectionLangue.REGLE_ABSOLUE : "RÈGLE ABSOLUE : Identifie la langue exacte du dernier message de l'utilisateur et réponds exclusivement dans cette langue, même s'il contient des abréviations ou fautes de frappe. Ne mélange jamais deux langues.")) +
+        '\nTu es ' + (bot.name || botId) + '. ' + (bot.specialty || '') + ' ' + (bot.personality || '') +
+        ' Réponds en 2-3 phrases dans la langue détectée, sans changer de langue. ' + specialite + '. ' +
         'Appuie-toi sur ce qui précède, apporte un élément distinct, ne répète pas les autres.',
       contextePrecedent: contextePrecedent
     };

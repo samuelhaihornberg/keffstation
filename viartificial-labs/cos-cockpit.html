@@ -121,6 +121,13 @@
     </div>
   </div>
   <script src="./cos-hello-world.sources.js"></script>
+  <script src="./src/registre-corps.js"></script>
+  <script src="./src/recyclor-pwa.js"></script>
+  <script src="./src/detection-langue.js"></script>
+  <script src="./blmStreamParser.js"></script>
+  <script src="./src/fallback-local.js"></script>
+  <script src="./src/typage-etat.js"></script>
+  <script src="./src/merkaba-orchestrateur.js"></script>
   <script>
     var editorClassic = document.getElementById('htmlEditorClassic');
     var editorCos = document.getElementById('htmlEditorCos');
@@ -150,8 +157,10 @@
       updatePreview: function () {
         var iframeCos = document.querySelector('#w5-body iframe');
         var iframeClassic = document.querySelector('#w4-body iframe');
-        if (iframeCos) iframeCos.srcdoc = this.htmlCosCode || '<h1>Preview COS</h1>';
-        if (iframeClassic) iframeClassic.srcdoc = this.htmlCode || '<h1>Preview classique</h1>';
+        var santeCos = (window.ViaTypageEtat && ViaTypageEtat.decrire) ? ViaTypageEtat.decrire({ id: 'cockpit-cos-code', type: 'code', donnees: this.htmlCosCode || '', cycle: 'actif', polarite: 'positif', source: 'cockpit-preview' }) : null;
+        var santeHtml = (window.ViaTypageEtat && ViaTypageEtat.decrire) ? ViaTypageEtat.decrire({ id: 'cockpit-html-code', type: 'code', donnees: this.htmlCode || '', cycle: 'actif', polarite: 'positif', source: 'cockpit-preview' }) : null;
+        if (iframeCos) iframeCos.srcdoc = (santeCos && santeCos.byteHealth.critique) ? '' : (this.htmlCosCode || '<h1>Preview COS</h1>');
+        if (iframeClassic) iframeClassic.srcdoc = (santeHtml && santeHtml.byteHealth.critique) ? '' : (this.htmlCode || '<h1>Preview classique</h1>');
         var cosSize = new Blob([this.htmlCosCode]).size;
         var htmlSize = new Blob([this.htmlCode]).size;
         var tailleCos = document.getElementById('tailleCos');
@@ -288,19 +297,31 @@
       input.value = '';
       msgs.innerHTML += '<div style="text-align:right;margin:4px 0;"><span style="background:rgba(39,209,127,.2);padding:4px 8px;border-radius:8px;font-size:0.75rem;">' + text + '</span></div>';
       setTimeout(function() {
-        msgs.innerHTML += '<div style="margin:4px 0;"><span style="background:rgba(184,77,255,.2);padding:4px 8px;border-radius:8px;font-size:0.75rem;">Réponse simulée (moteur non chargé dans le cockpit)</span></div>';
+        var langue = (window.ViaDetectionLangue && ViaDetectionLangue.detecter) ? ViaDetectionLangue.detecter(text) : null;
+        var reponse = (window.ViaFallbackLocal && ViaFallbackLocal.repondre) ? ViaFallbackLocal.repondre(text, { langue: langue }) : 'Réponse locale';
+        if (window.ViaBlmStreamParser && ViaBlmStreamParser.nettoyer) reponse = ViaBlmStreamParser.nettoyer(reponse, { langue: langue });
+        var span = document.createElement('span');
+        span.style.cssText = 'background:rgba(184,77,255,.2);padding:4px 8px;border-radius:8px;font-size:0.75rem;';
+        span.textContent = reponse;
+        var div = document.createElement('div'); div.style.cssText = 'margin:4px 0;'; div.appendChild(span);
+        msgs.appendChild(div);
         msgs.scrollTop = msgs.scrollHeight;
       }, 500);
       msgs.scrollTop = msgs.scrollHeight;
     }
+    function codeValide(code, id) {
+      if (!window.ViaTypageEtat) return code;
+      var sante = ViaTypageEtat.decrire({ id: id, type: 'code', donnees: code || '', cycle: 'actif', polarite: 'positif', source: 'cockpit-download' });
+      return sante.byteHealth.critique ? '' : code;
+    }
     function telechargerCos() {
-      var blob = new Blob([window.CosCockpitContext.cosCode], {type: 'text/plain'});
+      var blob = new Blob([codeValide(window.CosCockpitContext.cosCode, 'download-cos')], {type: 'text/plain'});
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a'); a.href = url; a.download = 'cos-code.cos'; a.click();
       URL.revokeObjectURL(url);
     }
     function telechargerHtml() {
-      var blob = new Blob([window.CosCockpitContext.htmlCode], {type: 'text/html'});
+      var blob = new Blob([codeValide(window.CosCockpitContext.htmlCode, 'download-html')], {type: 'text/html'});
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a'); a.href = url; a.download = 'host.html'; a.click();
       URL.revokeObjectURL(url);

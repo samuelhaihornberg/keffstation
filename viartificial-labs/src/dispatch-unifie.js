@@ -1,12 +1,9 @@
 // src/dispatch-unifie.js — Interface unique de dispatch vers les moteurs disponibles.
-// Validation des entrées, sélection, exécution asynchrone, délai max, annulation,
+// Validation des entrées, sélection, exécution asynchrone, annulation,
 // erreurs typées, résultat structuré avec provenance.
 // Branche aux consommateurs existants (runItem, fenetres-discution).
 'use strict';
 (function (global) {
-  var TIMEOUT_INTERNE = 60000; // 60s max (interne, jamais affiché)
-  var TIMEOUT_DEFAUT = 60000; // 60s pour l'affichage (pas affiché à l'utilisateur)
-
   // ---------- Types d'erreurs ----------
   var ERREURS = {
     ENTREE_INVALIDE: 'entree-invalide',
@@ -135,11 +132,7 @@
     var messages = p.messages || [];
     var signal = p.signal || null;
     var onToken = p.onToken || null;
-    // Timeout selon le moteur : 15s pour les endpoints distants, 60s pour le local
-    // Timeout par moteur : 30s pour le local (CPU/WASM), 15s pour les endpoints distants
-    var timeoutDefaut = (moteurSelectionne === 'local') ? 30000 : 15000;
-    var timeout = p.timeout || timeoutDefaut;
-
+    var langue = p.langue || null;
     // Valider les entrées
     if (!bot) return Promise.reject({ code: ERREURS.ENTREE_INVALIDE, message: 'bot manquant', taskId: taskId });
     if (!messages || !Array.isArray(messages) || messages.length === 0) return Promise.reject({ code: ERREURS.ENTREE_INVALIDE, message: 'messages manquants ou vides', taskId: taskId });
@@ -148,57 +141,74 @@
     // Sélectionner le moteur
     var moteurSelectionne = moteurDemande || selectionnerMoteur(null, {});
     var verification = verifierMoteur(moteurSelectionne);
+    var cacheId = 'dispatch-' + String(taskId).replace(/[^a-zA-Z0-9_-]/g, '_');
+    var cacheRecyclor = (global.ViaRecyclor && global.ViaRecyclor.cacheAttente)
+      ? global.ViaRecyclor.cacheAttente(cacheId, { taskId: taskId, moteur: moteurSelectionne, bot: bot.id || bot.name, messages: messages }, { source: 'dispatch-unifie', polarite: 'neutre' })
+      : null;
+    function terminerCache(statut, erreur) {
+      if (!cacheRecyclor || !cacheRecyclor.ok || !global.ViaRecyclor || !global.ViaRecyclor.fusionnerAttente) return null;
+      return global.ViaRecyclor.fusionnerAttente(cacheId, erreur || statut, { ok: statut === 'termine', polarite: statut === 'termine' ? 'positive' : 'negative' });
+    }
+    function resultatIndisponible(erreur) {
+      return {
+        taskId: taskId,
+        moteurDemande: moteurDemande,
+        moteurReel: null,
+        statut: 'indisponible',
+        sortie: null,
+        erreur: erreur,
+        recyclor: terminerCache('indisponible', erreur),
+        temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
+        provenance: 'dispatch-unifie'
+      };
+    }
+    if (moteurSelectionne === 'local' && verification.disponible && !verification.pret && global.ViaLocalEngine && global.ViaLocalEngine.attendrePret) {
+      return global.ViaLocalEngine.attendrePret({ signal: signal }).then(function (etat) {
+        if (etat && etat.state === 'annule') {
+          return {
+            taskId: taskId,
+            moteurDemande: moteurDemande,
+            moteurReel: moteurSelectionne,
+            statut: 'annule',
+            sortie: null,
+            erreur: etat.detail || 'Annulé par l’utilisateur',
+            recyclor: terminerCache('annule', etat.detail),
+            temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
+            provenance: 'dispatch-unifie'
+          };
+        }
+        if (etat && (etat.state === 'ready' || etat.state === 'generating')) return dispatcher(p);
+        return resultatIndisponible('Moteur local indisponible (' + ((etat && etat.detail) || (etat && etat.state) || 'inconnu') + ').');
+      });
+    }
 
     // Si aucun moteur opérationnel
     if (!verification.disponible || !verification.pret) {
       // Vérifier s'il y a au moins un moteur disponible
       var moteursDisponibles = ['local', 'ollama', 'custom', 'gpu'].filter(function (m) { var v = verifierMoteur(m); return v.disponible && v.pret; });
       if (moteursDisponibles.length === 0) {
-        return Promise.resolve({
-          taskId: taskId,
-          moteurDemande: moteurDemande,
-          moteurReel: null,
-          statut: 'indisponible',
-          sortie: null,
-          erreur: 'Aucun moteur opérationnel disponible. ' + verification.erreur,
-          temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
-          provenance: 'dispatch-unifie'
-        });
+        return Promise.resolve(resultatIndisponible('Aucun moteur opérationnel disponible. ' + verification.erreur));
       }
       // Utiliser le premier moteur disponible
       moteurSelectionne = moteursDisponibles[0];
       verification = verifierMoteur(moteurSelectionne);
     }
 
-    // Exécution asynchrone avec timeout et annulation
-    return new Promise(function (resolve, reject) {
-      var timeoutId = setTimeout(function () {
-        // Ne pas marquer le moteur comme indisponible : état d'attente
-        resolve({
-          taskId: taskId,
-          moteurDemande: moteurDemande,
-          moteurReel: moteurSelectionne,
-          statut: 'timeout',
-          sortie: null,
-          erreur: 'Moteur en chargement — délai dépassé',
-          temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
-          provenance: 'dispatch-unifie',
-          peutBooster: true
-        });
-      }, timeout);
-
+    // Exécution asynchrone avec annulation
+    return new Promise(function (resolve) {
       var annule = false;
       if (signal) {
         signal.addEventListener('abort', function () {
           annule = true;
-          clearTimeout(timeoutId);
+          var erreur = 'Annulé par l\'utilisateur';
           resolve({
             taskId: taskId,
             moteurDemande: moteurDemande,
             moteurReel: moteurSelectionne,
             statut: 'annule',
             sortie: null,
-            erreur: 'Annulé par l\'utilisateur',
+            erreur: erreur,
+            recyclor: terminerCache('annule', erreur),
             temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
             provenance: 'dispatch-unifie'
           });
@@ -228,28 +238,51 @@
 
       executePromise.then(function (resultat) {
         if (annule) return;
-        clearTimeout(timeoutId);
+        var sortieFiltree = (global.ViaBlmStreamParser && global.ViaBlmStreamParser.nettoyer)
+          ? global.ViaBlmStreamParser.nettoyer(resultat, { langue: langue })
+          : resultat;
         resolve({
           taskId: taskId,
           moteurDemande: moteurDemande,
           moteurReel: moteurSelectionne,
           statut: 'termine',
-          sortie: resultat,
+          sortie: sortieFiltree,
           erreur: null,
+          recyclor: terminerCache('termine'),
           temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
           provenance: 'dispatch-unifie'
         });
       }).catch(function (err) {
         if (annule) return;
-        clearTimeout(timeoutId);
+        var message = (err && err.message) ? err.message : String(err);
+        var distant = moteurSelectionne === 'ollama' || moteurSelectionne === 'custom' || moteurSelectionne === 'gpu';
+        if (distant && global.ViaFallbackLocal && global.ViaFallbackLocal.repondreAvecHistorique) {
+          var repli = global.ViaFallbackLocal.repondreAvecHistorique(messages, bot, { langue: langue });
+          if (global.ViaBlmStreamParser && global.ViaBlmStreamParser.nettoyer) repli = global.ViaBlmStreamParser.nettoyer(repli, { langue: langue });
+          resolve({
+            taskId: taskId,
+            moteurDemande: moteurDemande,
+            moteurReel: 'fallback-local',
+            statut: 'termine',
+            sortie: repli,
+            erreur: null,
+            code: (err && err.code) ? err.code : ERREURS.RESEAU,
+            repli: { raison: message, langue: langue },
+            recyclor: terminerCache('repli', message),
+            temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
+            provenance: 'dispatch-unifie'
+          });
+          return;
+        }
         resolve({
           taskId: taskId,
           moteurDemande: moteurDemande,
           moteurReel: moteurSelectionne,
           statut: 'erreur',
           sortie: null,
-          erreur: (err && err.message) ? err.message : String(err),
+          erreur: message,
           code: (err && err.code) ? err.code : ERREURS.RESEAU,
+          recyclor: terminerCache('erreur', message),
           temps: { debut: debut, fin: Date.now(), duree: Date.now() - debut },
           provenance: 'dispatch-unifie'
         });
