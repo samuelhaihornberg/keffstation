@@ -36,8 +36,8 @@ jobs:
           SHOPIFY_DOMAIN: ${{ vars.SHOPIFY_DOMAIN }}
           SHOPIFY_ID: ${{ secrets.SHOPIFY_ID }}
           SHOPIFY_KEY: ${{ secrets.SHOPIFY_KEY }}
-          IMPACT_ACCOUNT_SID: ${{ secrets.IMPACT_ACCOUNT_SID }}
-          IMPACT_AUTH_TOKEN: ${{ secrets.IMPACT_AUTH_TOKEN }}
+          IMPACT_ACCOUNT_SID: ${{ secrets.SID_IMPACT || secrets.IMPACT_ACCOUNT_SID }}
+          IMPACT_AUTH_TOKEN: ${{ secrets.AUTH_IMPACT || secrets.IMPACT_AUTH_TOKEN }}
           IMPACT_CATALOG_ID: ${{ vars.IMPACT_CATALOG_ID }}
         run: node tools/fetch-shopify-impact-prices.mjs
 
