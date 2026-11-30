@@ -156,6 +156,16 @@ async function prixImpact() {
             console.log(`Impact : rôle ${role} — ${liste.length} catalogue(s) visible(s).`);
             break;
           }
+          if (suffixe === '/Catalogs') {
+            let programmes = 0;
+            try {
+              const campagnes = await getJSON(`${tentative}/Campaigns`, { Authorization: auth });
+              programmes = (campagnes.Campaigns || []).length;
+            } catch (e) {
+              programmes = -1;
+            }
+            console.log(`Impact : rôle ${role} — 0 catalogue visible, ${programmes < 0 ? 'programmes non consultables' : `${programmes} programme(s) rejoint(s)`}.`);
+          }
         }
       } else {
         // Un ID fourni suffit à valider le rôle.
