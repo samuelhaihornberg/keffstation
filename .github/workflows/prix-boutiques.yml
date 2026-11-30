@@ -1,0 +1,76 @@
+name: Prix boutiques (Shopify & Impact)
+
+# Génère data/prix-boutiques.json à partir des secrets du dépôt.
+# Les secrets ne sont jamais écrits dans le dépôt ni dans les logs.
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_changes:
+        description: 'Commiter le flux généré (false = livrer uniquement un artefact)'
+        type: boolean
+        default: true
+  schedule:
+    - cron: '17 6 * * 1' # lundi 06:17 UTC
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  generer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Générer le flux de prix
+        working-directory: kifftech.store
+        env:
+          SHOPIFY_SHOP: ${{ vars.SHOPIFY_DOMAIN }}
+          SHOPIFY_DOMAIN: ${{ vars.SHOPIFY_DOMAIN }}
+          SHOPIFY_ID: ${{ secrets.SHOPIFY_ID }}
+          SHOPIFY_KEY: ${{ secrets.SHOPIFY_KEY }}
+          IMPACT_ACCOUNT_SID: ${{ secrets.IMPACT_ACCOUNT_SID }}
+          IMPACT_AUTH_TOKEN: ${{ secrets.IMPACT_AUTH_TOKEN }}
+          IMPACT_CATALOG_ID: ${{ vars.IMPACT_CATALOG_ID }}
+        run: node tools/fetch-shopify-impact-prices.mjs
+
+      - name: Livrer le flux (artefact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: prix-boutiques
+          path: |
+            kifftech.store/data/prix-boutiques.json
+            kifftech.store/data/prix-boutiques.js
+          if-no-files-found: error
+
+      - name: Commit si changement
+        if: ${{ github.event_name == 'schedule' || inputs.commit_changes }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- kifftech.store/data/prix-boutiques.json kifftech.store/data/prix-boutiques.js; then
+            echo "Flux de prix inchangé."
+          else
+            git add kifftech.store/data/prix-boutiques.json kifftech.store/data/prix-boutiques.js
+            git commit -m "chore: actualiser les prix Shopify/Impact des packs"
+            git push
+          fi
+
+      - name: Redéployer le site
+        if: ${{ success() && (github.event_name == 'schedule' || inputs.commit_changes) }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: 'deploy.yml',
+              ref: 'main'
+            });

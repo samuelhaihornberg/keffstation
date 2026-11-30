@@ -12,10 +12,11 @@
  *   node tools/check-contenu.js --json     sortie machine
  */
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CATALOGUE_PATH = path.join(ROOT, 'data', 'catalogue.js');
 
 const MIN_IMAGES = 3;

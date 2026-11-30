@@ -44,6 +44,17 @@ node tools/check-contenu.js --complete # échoue si un des 63 couples manque
 Ajouts récents : iPhone 13/14 Pro/15 Pro/16 Pro/17e, Galaxy S22/S23/S24 Ultra, Raspberry Pi 5, Meta Quest 3.
 Fiches encore incomplètes faute de médias libres/vérifiés : Steam Machine (2/3 images), Steam Deck OLED (1/3), Half-Life: Alyx (2/3), HP Reverb G2 (0/3 images, 0/1 vidéo), Alienware m15 R3 (0/3 images, 0/1 vidéo). `img/airpods-pro-2-1.jpg` reste non intégré (origine/droits non vérifiés). Service worker : `kifftech-v13`.
 
+## Packs 2027 & prix boutiques
+
+- `data/packs.js` définit les bundles (smartphone + accessoires + anti-stress au choix).
+- `lib/pricing-core.js` applique la règle validée : la remise saisonnière remplace la remise d’année (la plus avantageuse est conservée), puis le pack ajoute −10 %, avec un plafond global de 60 %. Les anti-stress sont à 10 € l’unité, offerts aux abonnés KiffStation.
+- `data/prix-boutiques.json` / `.js` sont générés par `tools/fetch-shopify-impact-prices.mjs` à partir des secrets GitHub `SHOPIFY_*` et `IMPACT_*`. Aucun prix n’est inventé : tant qu’une source vérifiée manque, le pack affiche « Prix à vérifier ».
+- Vérification locale : `node tools/check-pricing.mjs` (12 tests, aucun réseau).
+
+```bash
+node tools/check-pricing.mjs
+```
+
 ## Lancer en local
 
 ```bash

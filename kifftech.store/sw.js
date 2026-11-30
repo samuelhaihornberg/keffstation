@@ -3,10 +3,10 @@
    Le code (HTML, JS, CSS) passe toujours par le réseau d'abord : une ancienne
    version ne peut pas rester affichée depuis le cache après une mise en ligne. */
 
-const CACHE_NAME='kifftech-v25';
+const CACHE_NAME='kifftech-v26';
 const PRECACHE_ASSETS=[
-  './','./index.html','./promotions.html','./style.css','./app.js','./install.js','./bilan.js','./manifest.json',
-  './data/catalogue.js','./data/config.js','./lib/payment-core.js',
+  './','./index.html','./promotions.html','./methode-promotions.html','./style.css','./app.js','./install.js','./bilan.js','./manifest.json',
+  './data/catalogue.js','./data/config.js','./data/packs.js','./data/produits-pack.js','./data/prix-boutiques.js','./lib/payment-core.js','./lib/pricing-core.js',
   './icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'
 ];
 

@@ -1,5 +1,9 @@
 /* ===== KiffTech — Catalogue (données vérifiées) ===== */
 import { CATALOGUE } from './data/catalogue.js';
+import { PRODUITS_PACK } from './data/produits-pack.js';
+import { PACKS } from './data/packs.js';
+import { PRIX_BOUTIQUES } from './data/prix-boutiques.js';
+import { calculerPack, saisonActive, SAISONS_2027, PLAFOND_GLOBAL } from './lib/pricing-core.js';
 import { CONTACT } from './data/config.js';
 import { SUPABASE_FUNCTIONS_BASE_URL, SUPABASE_PUBLISHABLE_KEY } from './data/payment-config.js';
 import { LEGAL } from './data/legal.js';
@@ -9,6 +13,32 @@ function legalReady() {
   return Boolean(LEGAL.termsUrl && LEGAL.termsVersion && LEGAL.termsValidated === true);
 }
 import { resolveSelection, sellability, formatSellabilityReason, buildOrder, RAYON_ACCESSOIRES, tauxPalierAccessoires } from './lib/payment-core.js';
+
+// ---------- CATALOGUE COMPLET (catalogue vérifié + composants de packs + flux prix) ----------
+const FLUX_PRIX = PRIX_BOUTIQUES?.prix || {};
+
+function appliquerPrixBoutique(p) {
+  const flux = FLUX_PRIX[p.id];
+  if (!flux || typeof flux.montant !== 'number') return p;
+  const origine = p.prix?.sourceType;
+  if (p.prix && origine !== 'shopify' && origine !== 'impact') return p;
+  return {
+    ...p,
+    prix: {
+      montant: flux.montant,
+      devise: flux.devise || p.devise || 'EUR',
+      source: flux.url || flux.source,
+      date: flux.dateVerification || null,
+      sourceType: flux.source
+    },
+    manquants: (p.manquants || []).filter((m) => !String(m).startsWith('prix officiel'))
+  };
+}
+
+const CATALOGUE_COMPLET = {
+  ...CATALOGUE,
+  produits: [...CATALOGUE.produits, ...PRODUITS_PACK].map(appliquerPrixBoutique)
+};
 
 // ---------- RAYONS (Catégories de produits) ----------
 const RAYONS = [
@@ -32,7 +62,8 @@ const RAYONS = [
   { id: 'vr-ar', label: 'VR & AR', icon: '🥽', color: '#b84dff', desc: 'Casques VR et AR complets' },
   { id: 'maison-securite', label: 'Maison connectée et sécurité', icon: '🏠', color: '#b84dff', desc: 'Maison connectée, sécurité et surveillance' },
   { id: 'smart-car', label: 'Smart car et mobilité connectée', icon: '🚗', color: '#ff6b00', desc: 'Smart car, mobilité et accessoires connectés' },
-  { id: 'smart-tech', label: 'Smart tech', icon: '🤖', color: '#ffd23f', desc: 'Robots, drones, assistants, énergie et objets connectés' }
+  { id: 'smart-tech', label: 'Smart tech', icon: '🤖', color: '#ffd23f', desc: 'Robots, drones, assistants, énergie et objets connectés' },
+  { id: 'packs', label: 'Packs & bundles 2027', icon: '🎁', color: '#ff6bd6', desc: 'Smartphones + accessoires + cadeaux anti-stress' }
 ];
 
 const RAYONS_MAP = Object.fromEntries(RAYONS.map(r => [r.id, r]));
@@ -77,9 +108,55 @@ function normalizeProduct(raw) {
   };
 }
 
-const DEMO_PRODUCTS = CATALOGUE.produits
-  .filter(p => RAYONS_MAP[p.rayon])
-  .map(normalizeProduct);
+function produitsPackSynthetiques() {
+  return PACKS.map((pack) => {
+    const produitsComposants = [pack.smartphones[0], ...pack.composants]
+      .map((id) => CATALOGUE_COMPLET.produits.find((p) => p.id === id))
+      .filter(Boolean);
+    const composants = produitsComposants
+      .map((p) => ({ id: p.id, prixOfficiel: p.prix?.montant ?? null, devise: p.prix?.devise || p.devise || 'EUR', annee: p.annee }));
+    const stocks = produitsComposants.map((p) => p.stock).filter((n) => typeof n === 'number' && n > 0);
+    const calcul = calculerPack({
+      composants,
+      options: { date: new Date(), quantiteAntiStress: pack.quantiteAntiStress, abonne: false }
+    });
+    const smartphone = CATALOGUE_COMPLET.produits.find((p) => p.id === pack.smartphones[0]);
+    const brut = normalizeProduct({
+      id: `pack:${pack.id}`,
+      marque: 'KiffTech',
+      modele: pack.nom,
+      rayon: 'packs',
+      annee: 2027,
+      prix: calcul.prixFinal === null ? null : { montant: calcul.prixFinal, devise: calcul.devise || 'EUR' },
+      medias: { images: smartphone?.medias?.images || [], videos: [] },
+      manquants: calcul.statut === 'ok' ? [] : ['prix des composants à vérifier'],
+      description: pack.description
+    });
+    return {
+      ...brut,
+      title: pack.nom,
+      packId: pack.id,
+      variantes: [],
+      isPack: true,
+      calcul,
+      packDescription: pack.description,
+      packAntiStress: pack.antiStress,
+      packSmartphones: pack.smartphones,
+      stock: stocks.length ? Math.min(...stocks) : null
+    };
+  });
+}
+
+const DEMO_PRODUCTS = [
+  ...CATALOGUE_COMPLET.produits
+    .filter(p => RAYONS_MAP[p.rayon])
+    .map(normalizeProduct),
+  ...produitsPackSynthetiques()
+];
+
+// Les packs sont aussi enregistrés dans le catalogue utilisé par buildOrder :
+// sans cela, une commande contenant un pack serait refusée comme « produit introuvable ».
+CATALOGUE_COMPLET.produits.push(...DEMO_PRODUCTS.filter((p) => p.isPack));
 
 const FALLBACK_PRODUCTS = DEMO_PRODUCTS;
 
@@ -241,8 +318,8 @@ const productAgent = {
 // ---------- MAIN CLASS ----------
 class KiffTech{
   constructor(){
-    this.tabs = ['catalog', 'subscriptions', 'bilan', 'import', 'settings'];
-    this.tabLabels = {catalog:'Catalogue', subscriptions:'Abonnements', bilan:'Bilan', import:'Import', settings:'Réglages'};
+    this.tabs = ['catalog', 'packs', 'subscriptions', 'bilan', 'import', 'settings'];
+    this.tabLabels = {catalog:'Catalogue', packs:'Packs 2027', subscriptions:'Abonnements', bilan:'Bilan', import:'Import', settings:'Réglages'};
     this.tabIcons = {
       catalog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/><line x1="4" y1="6" x2="4" y2="18"/><line x1="20" y1="6" x2="20" y2="18"/></svg>'
     };
@@ -424,6 +501,139 @@ class KiffTech{
     document.getElementById('cancelSubBtn').addEventListener('click', () => this.cancelSubscription());
   }
 
+  // ---------- PACKS / BUNDLES 2027 ----------
+  calculPackSelection(pack, smartphoneId, antiStressId) {
+    const composants = [smartphoneId, ...pack.composants]
+      .map((id) => CATALOGUE_COMPLET.produits.find((p) => p.id === id))
+      .filter(Boolean)
+      .map((p) => ({
+        id: p.id,
+        prixOfficiel: p.prix?.montant ?? null,
+        devise: p.prix?.devise || p.devise || 'EUR',
+        annee: p.annee
+      }));
+    return calculerPack({
+      composants,
+      options: {
+        date: new Date(),
+        quantiteAntiStress: pack.quantiteAntiStress,
+        abonne: Boolean(state.subscription)
+      }
+    });
+  }
+
+  renderPacks() {
+    const grid = document.getElementById('packsGrid');
+    const calendrier = document.getElementById('packsCalendar');
+    if (!grid) return;
+
+    grid.innerHTML = PACKS.map((pack, index) => {
+      const smartphone = pack.smartphones[0];
+      const antiStress = pack.antiStress[0];
+      const calcul = this.calculPackSelection(pack, smartphone, antiStress);
+      return `
+        <article class="pack-card" data-pack-index="${index}">
+          <header class="pack-card-header">
+            <span class="pack-badge">${sanitizeHTML(pack.badge)}</span>
+            <h3>${sanitizeHTML(pack.nom)}</h3>
+            <p class="pack-description">${sanitizeHTML(pack.description)}</p>
+          </header>
+          <div class="pack-config">
+            <label class="pack-field">
+              <span>Smartphone (Android ou iOS)</span>
+              <select data-pack-select="smartphone" aria-label="Choisir le smartphone du pack">
+                ${pack.smartphones.map((id) => {
+                  const p = CATALOGUE_COMPLET.produits.find((x) => x.id === id);
+                  return `<option value="${sanitizeHTML(id)}"${id === smartphone ? ' selected' : ''}>${sanitizeHTML(p ? `${p.marque} ${p.modele}` : id)}</option>`;
+                }).join('')}
+              </select>
+            </label>
+            <label class="pack-field">
+              <span>Cadeau anti-stress au choix (10 variantes, 10 €)</span>
+              <select data-pack-select="antistress" aria-label="Choisir le cadeau anti-stress">
+                ${pack.antiStress.map((id, i) => `<option value="${sanitizeHTML(id)}"${i === 0 ? ' selected' : ''}>Anti-stress n°${i + 1} sur 10</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <ul class="pack-components">
+            ${pack.composants.map((id) => {
+              const p = CATALOGUE_COMPLET.produits.find((x) => x.id === id);
+              return `<li>${sanitizeHTML(p ? `${p.marque} ${p.modele}` : id)}</li>`;
+            }).join('')}
+          </ul>
+          <div class="pack-price" aria-live="polite">${this.packPriceHTML(pack, calcul)}</div>
+          <p class="pack-note">${sanitizeHTML(pack.note)}</p>
+          <button type="button" class="btn-primary pack-add" data-pack-add="${index}"${calcul.prixFinal === null ? ' disabled' : ''}>
+            ${calcul.prixFinal === null ? 'Prix à vérifier' : 'Ajouter le pack à la caisse'}
+          </button>
+        </article>`;
+    }).join('');
+
+    if (calendrier) calendrier.innerHTML = this.packCalendarHTML();
+
+    if (!grid.dataset.bound) {
+      grid.dataset.bound = 'true';
+      grid.addEventListener('change', (e) => {
+        const select = e.target.closest('[data-pack-select]');
+        if (!select) return;
+        const card = select.closest('.pack-card');
+        const pack = PACKS[Number(card.dataset.packIndex)];
+        const smartphoneEl = card.querySelector('[data-pack-select="smartphone"]');
+        const antiEl = card.querySelector('[data-pack-select="antistress"]');
+        const calcul = this.calculPackSelection(pack, smartphoneEl.value, antiEl.value);
+        card.querySelector('.pack-price').innerHTML = this.packPriceHTML(pack, calcul);
+        const bouton = card.querySelector('.pack-add');
+        bouton.disabled = calcul.prixFinal === null;
+        bouton.textContent = calcul.prixFinal === null ? 'Prix à vérifier' : 'Ajouter le pack à la caisse';
+      });
+      grid.addEventListener('click', (e) => {
+        const bouton = e.target.closest('[data-pack-add]');
+        if (!bouton) return;
+        const card = bouton.closest('.pack-card');
+        const pack = PACKS[Number(card.dataset.packIndex)];
+        const smartphoneEl = card.querySelector('[data-pack-select="smartphone"]');
+        const antiEl = card.querySelector('[data-pack-select="antistress"]');
+        const choix = [smartphoneEl.value, antiEl.value];
+        const calcul = this.calculPackSelection(pack, choix[0], choix[1]);
+        if (calcul.prixFinal === null) {
+          this.showToast('Prix officiel des composants à vérifier : ajout impossible', 'error');
+          return;
+        }
+        cartManager.add(`pack:${pack.id}`, choix, 1);
+        this.showToast(`${pack.nom} ajouté à la caisse`);
+      });
+    }
+  }
+
+  packPriceHTML(pack, calcul) {
+    if (!calcul || calcul.prixFinal === null) {
+      return `<span class="product-price">Prix officiel à vérifier</span>
+              <span class="product-price-note">Aucun prix n'est affiché tant que les composants n'ont pas une source vérifiée (Shopify/Impact).</span>`;
+    }
+    const devise = calcul.devise || 'EUR';
+    const parties = [`Remise de base −${calcul.tauxSaison > 0 ? calcul.tauxSaison : calcul.tauxAnnuel ?? 0} %`];
+    if (calcul.saisonLabel) parties.push(calcul.saisonLabel);
+    if (calcul.tauxPack) parties.push(`pack −${calcul.tauxPack} %`);
+    if (calcul.antiStressPaye === 0) parties.push('anti-stress offert (abonné)');
+    return `<span class="product-price"><s>${formatPrice(calcul.prixOfficiel, devise)}</s> ${formatPrice(calcul.prixFinal, devise)}</span>
+            <span class="product-price-note">${sanitizeHTML(parties.join(' · '))} · plafond global ${PLAFOND_GLOBAL} %</span>`;
+  }
+
+  packCalendarHTML() {
+    const saison = saisonActive(new Date());
+    return `
+      <h3>Calendrier des promotions</h3>
+      <p class="pack-calendar-title">PROMOTION BLACK FRIDAY at After Christmast and Happy New Year 2027 !</p>
+      <ul class="pack-calendar-list">
+        ${SAISONS_2027.filter((s) => s.id.includes('2026') || s.id.includes('2027')).map((s) => `
+          <li${saison && saison.id === s.id ? ' class="is-active"' : ''}>
+            <strong>${sanitizeHTML(s.label)}</strong> — ${sanitizeHTML(s.debut)} au ${sanitizeHTML(s.fin)} : −${s.taux} %
+            ${saison && saison.id === s.id ? '<span class="pack-calendar-now">en cours</span>' : ''}
+          </li>`).join('')}
+      </ul>
+      <p class="pack-calendar-message">En 2027, les anciens articles de « génération devolution de technologie » deviennent moins chers à mesure que la nouvelle technologie arrive. Les prix garantis KiffTech, les promotions par rayon et les bundles évoluent avec le calendrier : Black Friday, After Christmas et Happy New Year.</p>`;
+  }
+
   async loadProducts() {
     this.setProgress(30, 'Chargement catalogue…');
     
@@ -471,6 +681,7 @@ class KiffTech{
     const tabsHTML=this.tabs.map((t,i)=>`<button class="main-tab" role="tab" aria-selected="${i===0}" data-tab="${t}">${this.tabLabels[t]}</button>`).join('');
     const icones={
       catalog:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+      packs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7l-8-4-8 4v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>',
       subscriptions:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
       bilan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
       import:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
@@ -486,6 +697,7 @@ class KiffTech{
   switchTab(tab){
     state.currentTab=tab;
     if(tab==='cart') this.renderCartPanel();
+    if(tab==='packs') this.renderPacks();
     document.querySelectorAll('.panel').forEach(p=>p.hidden=true);
     document.getElementById(`panel-${tab}`).hidden=false;
     document.querySelectorAll('[role="tab"]').forEach(btn=>{btn.setAttribute('aria-selected',btn.dataset.tab===tab);});
@@ -896,6 +1108,37 @@ class KiffTech{
       </section>`;
   }
 
+  // Les images présentes sont typées par ordre : 3 publicitaires, 3 techniques,
+  // puis des images complémentaires. Aucune image n'est inventée : les manquantes
+  // sont affichées comme « à confirmer ».
+  galleryGroupe(k){
+    if(k < 3) return 'publicitaire';
+    if(k < 6) return 'technique';
+    return 'supplementaire';
+  }
+
+  galleryGroupHTML(p, groupe, i){
+    const titres = {
+      publicitaire: 'Images publicitaires',
+      technique: 'Images techniques',
+      supplementaire: 'Images complémentaires'
+    };
+    const indices = p.medias.images.map((_, k) => k).filter((k) => this.galleryGroupe(k) === groupe);
+    const cases = [0, 1, 2].map((slot) => {
+      const k = indices[slot];
+      if (k === undefined) {
+        return '<span class="media-slot media-slot--empty">Image à confirmer</span>';
+      }
+      const m = p.medias.images[k];
+      return `<button type="button" class="thumb-btn media-slot${k === i ? ' is-active' : ''}" data-image-index="${k}" aria-label="${titres[groupe]} ${slot + 1}"><img src="${sanitizeHTML(m.fichier)}" alt="" loading="lazy"></button>`;
+    }).join('');
+    return `
+      <div class="media-group">
+        <h5 class="media-group-title">${titres[groupe]} <span>${indices.length}/3 présentes</span></h5>
+        <div class="media-group-grid">${cases}</div>
+      </div>`;
+  }
+
   galleryHTML(p){
     if(!p.images.length){
       return '<div class="main-image main-image--empty" role="img" aria-label="Image à confirmer">Image à confirmer</div>';
@@ -908,9 +1151,15 @@ class KiffTech{
       : rights === 'rejected'
         ? '<p class="media-rights-status is-rejected">Validation des droits médias : refusée (cookie).</p>'
         : '<p class="media-rights-status">Validation des droits médias : non définie.</p>';
+    const supplement = p.medias.images.length > 6 ? this.galleryGroupHTML(p, 'supplementaire', i) : '';
     return `
       <img class="main-image" src="${sanitizeHTML(media.fichier)}" alt="${sanitizeHTML(media.alt || '')}" loading="lazy">
       <div class="thumbnails">${p.medias.images.map((m, k) => `<button type="button" class="thumb-btn${k === i ? ' is-active' : ''}" data-image-index="${k}" aria-label="Image ${k + 1}"><img src="${sanitizeHTML(m.fichier)}" alt="" loading="lazy"></button>`).join('')}</div>
+      <div class="media-groups">
+        ${this.galleryGroupHTML(p, 'publicitaire', i)}
+        ${this.galleryGroupHTML(p, 'technique', i)}
+        ${supplement}
+      </div>
       <p class="media-credit">${sanitizeHTML(media.auteur || '')}${media.licence ? ' · ' + sanitizeHTML(media.licence) : ''}${media.source ? ' · ' + this.sourceLink(media.source) : ''}</p>
       ${rightsNote}`;
   }
@@ -1278,7 +1527,7 @@ class KiffTech{
       statusEl.textContent = msg || '';
     };
 
-    const orderCheck = buildOrder(CATALOGUE, items);
+    const orderCheck = buildOrder(CATALOGUE_COMPLET, items);
     if (!orderCheck.ok) {
       buttonsContainer.innerHTML = `<p class="pay-unavailable">${sanitizeHTML(orderCheck.error || 'Paiement indisponible.')}</p>`;
       if (cardContainer) cardContainer.innerHTML = '';
@@ -1479,7 +1728,7 @@ class KiffTech{
               const submit = document.getElementById(`${idBase}-submit`);
               if (submit) {
                 submit.addEventListener('click', async () => {
-                  const current = buildOrder(CATALOGUE, items);
+                  const current = buildOrder(CATALOGUE_COMPLET, items);
                   if (!current.ok) {
                     setStatus(current.error || 'Paiement indisponible.', 'error');
                     return;
@@ -1520,7 +1769,7 @@ class KiffTech{
     const p = state.productsMap.get(productId) || state.products.find(x => x.id === productId);
     if (!p) return;
     const items = [{ productId, choiceIndices: Array.isArray(choiceIndices) ? choiceIndices : this.currentChoice(p), quantity: 1 }];
-    const order = buildOrder(CATALOGUE, items);
+    const order = buildOrder(CATALOGUE_COMPLET, items);
     if (!order.ok) {
       this.showToast(order.error || 'Paiement indisponible pour cet article.', 'error');
       const c = document.querySelector(containerSelector);

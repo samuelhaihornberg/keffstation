@@ -9,6 +9,7 @@
     "check:contenu": "node tools/check-contenu.js",
     "check:contenu:strict": "node tools/check-contenu.js --strict",
     "check:contenu:complete": "node tools/check-contenu.js --complete",
+    "check:pricing": "node tools/check-pricing.mjs",
     "sync:supabase": "node tools/sync-supabase-shared.mjs",
     "check:supabase": "node tools/sync-supabase-shared.mjs --check"
   },
