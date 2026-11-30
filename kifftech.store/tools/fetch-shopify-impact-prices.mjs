@@ -14,7 +14,20 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SORTIE = path.resolve(HERE, '../data/prix-boutiques.json');
 const API_VERSION = process.env.SHOPIFY_API_VERSION || '2026-07';
 const TIMEOUT_MS = 20000;
-const CHAMPS_IMPACT = ['description', 'images', 'promotions', 'prixOriginal', 'reduction', 'marque', 'categorie', 'sku', 'programme', 'confiance'];
+const CHAMPS_IMPACT = ['description', 'images', 'promotions', 'prixOriginal', 'reduction', 'marque', 'categorie', 'sku', 'programme', 'confiance', 'similaire', 'referenceExacte'];
+
+// Pour le compose « station magnétique robot », aucun catalogue n'expose le robot.
+// On cherche donc une station de charge magnétique pour smartphone, signalée comme similaire.
+const CIBLES_SIMILAIRES_IMPACT = Object.freeze({
+  'kifftech-station-charge-magnetique-robot': {
+    modele: 'Station de charge magnetique pour smartphone',
+    requetes: [
+      'station de charge magnetique smartphone',
+      'chargeur magnetique sans fil smartphone',
+      'station de charge induction magnetique telephone'
+    ]
+  }
+});
 
 function normaliser(valeur) {
   return String(valeur ?? '')
@@ -238,7 +251,7 @@ function imagesImpact(offre, produit) {
     .filter((valeur) => /^https?:\/\//i.test(valeur)))].slice(0, 6);
 }
 
-function entreeImpact(composant, produit, offre, prix, score, base) {
+function entreeImpact(composant, produit, offre, prix, score, base, referenceExacte = false, similaire = false) {
   const titre = offre.Name || produit.Name || composant.modele;
   const marque = offre.Program?.Name || produit.Manufacturer?.Name || composant.marque || '';
   // GenerateTrackingLink=false : OriginalUrl est la page produit de la marque, sans paramètres d'affiliation.
@@ -268,8 +281,34 @@ function entreeImpact(composant, produit, offre, prix, score, base) {
     categorie: produit.Category?.Path || '',
     sku: offre.Sku || offre.CatalogItemId || '',
     programme: offre.Program?.Name || '',
-    confiance: Math.round(score * 100)
+    confiance: Math.round(score * 100),
+    referenceExacte,
+    similaire
   };
+}
+
+function offresExactesImpact() {
+  const brut = process.env.IMPACT_OFFRES_EXACTES;
+  if (!brut) return {};
+  try {
+    const objet = JSON.parse(brut);
+    return objet && typeof objet === 'object' && !Array.isArray(objet) ? objet : {};
+  } catch {
+    console.log('Impact : variable IMPACT_OFFRES_EXACTES invalide, ignorée.');
+    return {};
+  }
+}
+
+function premiereOffreEUR(donnees) {
+  for (const produit of donnees.Results || []) {
+    for (const offre of (Array.isArray(produit.Offers) ? produit.Offers : [])) {
+      const devise = offre.Currency || produit.Currency || '';
+      if (devise && devise !== 'EUR') continue;
+      const prix = montant(offre.CurrentPrice) ?? montant(produit.BestPrice);
+      if (prix !== null) return { produit, offre, prix, score: 1 };
+    }
+  }
+  return null;
 }
 
 async function prixImpact() {
@@ -284,15 +323,29 @@ async function prixImpact() {
   // Les cadeaux anti-stress ont un prix interne fixe (10 €) : ils ne sont pas cherchés sur le marketplace.
   const composants = PRODUITS_PACK.filter((c) => !c.id.startsWith('kifftech-antistress-'));
   const entrees = [];
+  const offresExactes = offresExactesImpact();
   let requetes = 0;
 
   for (const composant of composants) {
-    const termes = [
-      [composant.marque, composant.modele].filter((morceau) => morceau && morceau !== 'KiffTech').join(' '),
-      composant.modele
-    ].filter((terme, index, liste) => terme && liste.indexOf(terme) === index);
+    const referenceExacte = offresExactes[composant.id] ? String(offresExactes[composant.id]) : null;
+    const similaire = CIBLES_SIMILAIRES_IMPACT[composant.id] || null;
+    const tentatives = referenceExacte
+      ? [{ terme: referenceExacte, exact: true, similaire: false, cible: composant }]
+      : [
+          ...[
+            [composant.marque, composant.modele].filter((morceau) => morceau && morceau !== 'KiffTech').join(' '),
+            composant.modele
+          ].map((terme) => ({ terme, exact: false, similaire: false, cible: composant })),
+          ...(similaire ? similaire.requetes.map((terme) => ({
+            terme,
+            exact: false,
+            similaire: true,
+            cible: { ...composant, modele: similaire.modele }
+          })) : [])
+        ].filter((tentative, index, liste) => liste.findIndex((t) => t.terme === tentative.terme) === index);
 
-    for (const terme of termes) {
+    for (const tentative of tentatives) {
+      const { terme, exact, similaire: estSimilaire, cible } = tentative;
       const params = new URLSearchParams({
         Terms: terme,
         IncludeFacets: 'false',
@@ -304,10 +357,11 @@ async function prixImpact() {
         requetes += 1;
         const produits = Array.isArray(donnees.Results) ? donnees.Results : [];
         const offres = produits.reduce((total, p) => total + (Array.isArray(p.Offers) ? p.Offers.length : 0), 0);
-        const choix = meilleureOffreImpact(composant, donnees);
+        const choix = exact ? premiereOffreEUR(donnees) : meilleureOffreImpact(cible, donnees);
         if (choix) {
-          entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, base));
-          console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), offers retenue ${Math.round(choix.score * 100)}%.`);
+          entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, base, exact, estSimilaire));
+          const nature = estSimilaire ? ' offre similaire retenue' : exact ? ' référence fournie retenue' : ' offre retenue';
+          console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s),${nature} ${Math.round(choix.score * 100)}%.`);
           break;
         }
         console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), aucune offre conforme.`);

@@ -39,6 +39,7 @@ jobs:
           IMPACT_ACCOUNT_SID: ${{ secrets.SID_IMPACT || secrets.IMPACT_ACCOUNT_SID }}
           IMPACT_AUTH_TOKEN: ${{ secrets.AUTH_IMPACT || secrets.IMPACT_AUTH_TOKEN }}
           IMPACT_CATALOG_ID: ${{ vars.IMPACT_CATALOG_ID }}
+          IMPACT_OFFRES_EXACTES: ${{ vars.IMPACT_OFFRES_EXACTES }}
         run: node tools/fetch-shopify-impact-prices.mjs
 
       - name: Livrer le flux (artefact)

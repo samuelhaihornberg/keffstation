@@ -47,7 +47,8 @@ function appliquerPrixBoutique(p) {
       date: flux.dateVerification || null,
       sourceType: flux.source,
       prixOriginal: flux.prixOriginal ?? null,
-      reduction: flux.reduction ?? ''
+      reduction: flux.reduction ?? '',
+      similaire: flux.similaire === true
     },
     descriptionImpact: flux.description || null,
     medias: {
@@ -1104,7 +1105,7 @@ class KiffTech{
       </div>
       <p class="detail-desc">${sanitizeHTML(p.description)}</p>
       ${p.descriptionImpact ? `<section class="detail-block">
-        <h4>Description de l’offre impact.com</h4>
+        <h4>Description de l’offre impact.com${p.prix?.similaire ? ' (similaire)' : ''}</h4>
         <p class="detail-desc">${sanitizeHTML(p.descriptionImpact)}</p>
         ${p.prix?.source ? `<p class="media-credit">Offre vérifiée le ${sanitizeHTML(this.formatDate(p.prix.date))} · ${this.sourceLink(p.prix.source)}</p>` : ''}
       </section>` : ''}
@@ -1286,9 +1287,10 @@ class KiffTech{
     const prix = p.prix;
     const dispo = p.disponibilite;
     const promo = this.getPromoKiffTech(p, this.currentChoice(p));
+    const libellePrix = prix?.similaire ? 'Prix offre similaire impact.com' : 'Prix public officiel';
     const prixLigne = prix
-      ? `<div><span class="price-label">Prix public officiel</span> <strong>${formatPrice(prix.montant, prix.devise)}</strong> (${sanitizeHTML(prix.marche || '')}${prix.libelle ? ', ' + sanitizeHTML(prix.libelle) : ''})${prix.date ? ', vérifié le ' + this.formatDate(prix.date) : ''} ${this.sourceLink(prix.source)}</div>`
-      : '<div><span class="price-label">Prix public officiel</span> Prix officiel à vérifier</div>';
+      ? `<div><span class="price-label">${libellePrix}</span> <strong>${formatPrice(prix.montant, prix.devise)}</strong> (${sanitizeHTML(prix.marche || '')}${prix.libelle ? ', ' + sanitizeHTML(prix.libelle) : ''})${prix.date ? ', vérifié le ' + this.formatDate(prix.date) : ''} ${this.sourceLink(prix.source)}</div>`
+      : `<div><span class="price-label">${libellePrix}</span> Prix officiel à vérifier</div>`;
     const impactLigne = prix && prix.sourceType === 'impact' && typeof prix.prixOriginal === 'number'
       ? `<div class="price-impact"><span class="price-label">Prix initial impact.com</span> <s>${formatPrice(prix.prixOriginal, prix.devise)}</s>${prix.reduction !== '' && prix.reduction != null ? ` · réduction ${sanitizeHTML(prix.reduction)} %` : ''}</div>`
       : '';
@@ -1341,7 +1343,7 @@ class KiffTech{
   sourcesHTML(p){
     const sources = (p.sourcesVerifiees || []).map(s => `<li>${sanitizeHTML(s.libelle)} : <a href="${sanitizeHTML(s.url)}" target="_blank" rel="noopener">${sanitizeHTML(s.url)}</a> (vérifié le ${this.formatDate(s.date)})</li>`).join('');
     const flux = p.prix?.sourceType === 'impact' && p.prix?.source
-      ? `<li>Offre impact.com (${sanitizeHTML(p.prix.titre || '')}) : ${this.sourceLink(p.prix.source)}${p.prix.date ? ` — vérifiée le ${this.formatDate(p.prix.date)}` : ''}</li>`
+      ? `<li>Offre impact.com${p.prix.similaire ? ' similaire' : ''} (${sanitizeHTML(p.prix.titre || '')}) : ${this.sourceLink(p.prix.source)}${p.prix.date ? ` — vérifiée le ${this.formatDate(p.prix.date)}` : ''}</li>`
       : '';
     const manquants = (p.manquants || []).map(m => `<li>${sanitizeHTML(m)}</li>`).join('');
     return `
