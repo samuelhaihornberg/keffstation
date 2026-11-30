@@ -813,14 +813,58 @@ class KiffTech{
     return this.catalogProductHTML(p, access);
   }
 
+  rayonPreviewProducts(products, limit = 2){
+    return (products || [])
+      .slice()
+      .sort((a, b) => {
+        const aImg = (a.images || []).length ? 1 : 0;
+        const bImg = (b.images || []).length ? 1 : 0;
+        if (aImg !== bImg) return bImg - aImg;
+        const aYear = Number(a.annee) || 0;
+        const bYear = Number(b.annee) || 0;
+        if (aYear !== bYear) return bYear - aYear;
+        return String(a.title).localeCompare(String(b.title), 'fr');
+      })
+      .slice(0, limit);
+  }
+
+  rayonPreviewPrice(p){
+    const promo = this.getPromoKiffTech(p, this.currentChoice(p));
+    const montant = promo && promo.prixPromotionnel != null
+      ? promo.prixPromotionnel
+      : (typeof p.price === 'number' ? p.price : null);
+    if (montant == null) return 'Prix à vérifier';
+    return formatPrice(montant, (promo && promo.devise) || p.currency || 'EUR');
+  }
+
+  rayonPreviewHTML(products, rayon){
+    if (!products.length) return '';
+    const items = products.map(p => {
+      const img = (p.images || [])[0];
+      const price = sanitizeHTML(this.rayonPreviewPrice(p));
+      const thumb = img
+        ? `<span class="rayon-preview-thumb" style="background-image:url('${sanitizeHTML(img)}')" aria-hidden="true"></span>`
+        : `<span class="rayon-preview-thumb rayon-preview-thumb--empty" aria-hidden="true">${rayon.icon}</span>`;
+      return `<button type="button" class="rayon-preview-item" data-preview-id="${sanitizeHTML(p.id)}" aria-label="Voir la fiche de ${sanitizeHTML(p.title)} — ${price}">
+          ${thumb}
+          <span class="rayon-preview-title">${sanitizeHTML(p.title)}</span>
+          <span class="rayon-preview-price">${price}</span>
+        </button>`;
+    }).join('');
+    const single = products.length === 1 ? ' rayon-preview--single' : '';
+    return `<div class="rayon-preview${single}" role="group" aria-label="Aperçu de ${products.length === 1 ? 'la fiche' : 'deux fiches'} du rayon ${sanitizeHTML(rayon.label)}">${items}</div>`;
+  }
+
   rayonCardHTML(r){
-    const count = state.products.filter(p => p.category === r.id).length;
+    const products = state.products.filter(p => p.category === r.id);
+    const count = products.length;
     const hasProducts = count > 0;
     return `
-      <article class="rayon-card" data-rayon="${r.id}" style="--rayon-color:${r.color};" ${!hasProducts ? 'data-empty="true"' : ''}>
+      <article class="rayon-card rayon-card--preview" data-rayon="${r.id}" style="--rayon-color:${r.color};" ${!hasProducts ? 'data-empty="true"' : ''}>
         <div class="rayon-icon" style="background:${r.color}20;color:${r.color};">${r.icon}</div>
         <h3 class="rayon-label">${r.label}</h3>
         <p class="rayon-desc">${r.desc}</p>
+        ${this.rayonPreviewHTML(this.rayonPreviewProducts(products, 2), r)}
         <div class="rayon-meta">
           <span class="rayon-count">${count} produit${count>1?'s':''}</span>
           ${!hasProducts ? '<span class="rayon-empty">Bientôt disponible</span>' : ''}
@@ -832,6 +876,13 @@ class KiffTech{
 
   bindRayonCards(){
     this.productsGrid.querySelectorAll('.rayon-card').forEach(card=>{
+      card.querySelectorAll('.rayon-preview-item').forEach(btn=>{
+        btn.addEventListener('click',(event)=>{
+          event.preventDefault();
+          event.stopPropagation();
+          this.openProduct(btn.dataset.previewId);
+        });
+      });
       card.addEventListener('click',()=>this.openRayon(card.dataset.rayon));
     });
   }
