@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Blogum — réseau social blog et forum</title>
+  <desc id="d">Illustration originale : sphères et cercles relationnels reliés dans une lumière rose et fuchsia.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e050f"/>
+      <stop offset=".5" stop-color="#220a24"/>
+      <stop offset="1" stop-color="#08040b"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="38%" cy="40%" r="55%">
+      <stop offset="0" stop-color="#ff3d9a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="80%" cy="74%" r="45%">
+      <stop offset="0" stop-color="#ffd76a" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#ffd76a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sphere" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd6ec"/>
+      <stop offset=".4" stop-color="#ff6bd6"/>
+      <stop offset="1" stop-color="#a1227f"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff6bd6" stop-opacity=".05"/>
+    </linearGradient>
+    <linearGradient id="link" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6bd6"/>
+      <stop offset=".5" stop-color="#b84dff"/>
+      <stop offset="1" stop-color="#ffd76a"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="440" cy="300" rx="470" ry="340" fill="url(#glowA)"/>
+  <ellipse cx="960" cy="500" rx="380" ry="270" fill="url(#glowB)"/>
+
+  <!-- Liens du réseau -->
+  <g stroke="url(#link)" stroke-width="1.6" opacity=".55">
+    <path d="M330 260 470 190 620 250 760 200 900 300"/>
+    <path d="M330 260 420 410 560 460 700 400 900 300"/>
+    <path d="M470 190 560 460M620 250 700 400M760 200 700 400M420 410 620 250"/>
+    <path d="M330 260 560 460 900 300"/>
+  </g>
+
+  <!-- Grandes sphères -->
+  <g filter="url(#soft)">
+    <circle cx="470" cy="190" r="52" fill="url(#sphere)" opacity=".55"/>
+    <circle cx="760" cy="200" r="40" fill="url(#sphere)" opacity=".45"/>
+    <circle cx="330" cy="260" r="34" fill="url(#sphere)" opacity=".45"/>
+    <circle cx="900" cy="300" r="44" fill="url(#sphere)" opacity=".4"/>
+    <circle cx="560" cy="460" r="30" fill="url(#sphere)" opacity=".4"/>
+    <circle cx="700" cy="400" r="34" fill="url(#sphere)" opacity=".4"/>
+  </g>
+  <g fill="none" stroke="#ffd6ec" stroke-opacity=".7">
+    <circle cx="470" cy="190" r="34"/>
+    <circle cx="760" cy="200" r="26"/>
+    <circle cx="330" cy="260" r="22"/>
+    <circle cx="900" cy="300" r="29"/>
+    <circle cx="560" cy="460" r="20"/>
+    <circle cx="700" cy="400" r="22"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="470" cy="190" r="7"/>
+    <circle cx="760" cy="200" r="5.5"/>
+    <circle cx="330" cy="260" r="5"/>
+    <circle cx="900" cy="300" r="6"/>
+    <circle cx="560" cy="460" r="4.5"/>
+    <circle cx="700" cy="400" r="5"/>
+  </g>
+
+  <!-- Cartes éditoriales -->
+  <g transform="translate(170 390) rotate(-8)">
+    <rect width="250" height="150" rx="18" fill="url(#card)" stroke="#ff9fdc" stroke-opacity=".55"/>
+    <rect x="22" y="26" width="120" height="10" rx="5" fill="#ffe3f3" opacity=".85"/>
+    <rect x="22" y="48" width="192" height="7" rx="3.5" fill="#ffc2e6" opacity=".5"/>
+    <rect x="22" y="64" width="168" height="7" rx="3.5" fill="#ffc2e6" opacity=".5"/>
+    <rect x="22" y="80" width="184" height="7" rx="3.5" fill="#ffc2e6" opacity=".5"/>
+    <circle cx="34" cy="120" r="9" fill="#ff6bd6"/>
+    <circle cx="58" cy="120" r="9" fill="#b84dff" opacity=".7"/>
+    <rect x="78" y="116" width="70" height="8" rx="4" fill="#ffd6ec" opacity=".5"/>
+  </g>
+
+  <g transform="translate(760 430) rotate(7)">
+    <rect width="250" height="140" rx="18" fill="url(#card)" stroke="#ffd76a" stroke-opacity=".4"/>
+    <rect x="22" y="24" width="96" height="9" rx="4.5" fill="#fff3cb" opacity=".8"/>
+    <rect x="22" y="46" width="196" height="7" rx="3.5" fill="#ffe9a8" opacity=".45"/>
+    <rect x="22" y="62" width="150" height="7" rx="3.5" fill="#ffe9a8" opacity=".45"/>
+    <g fill="#ffd76a" opacity=".8">
+      <path d="M26 104h14l-7-14Z"/>
+      <path d="M56 104h14l-7-14Z"/>
+      <path d="M86 104h14l-7-14Z"/>
+      <path d="M116 104h14l-7-14Z"/>
+    </g>
+    <rect x="150" y="94" width="76" height="20" rx="10" fill="#ff6bd6" opacity=".45"/>
+  </g>
+
+  <!-- Bulles de discussion -->
+  <g transform="translate(560 96)">
+    <path d="M0 24C0 11 11 0 24 0h132c13 0 24 11 24 24v42c0 13-11 24-24 24H66l-26 22 4-22H24C11 90 0 79 0 66Z" fill="#2a0d2c" stroke="#ff6bd6" stroke-opacity=".6"/>
+    <circle cx="52" cy="45" r="6" fill="#ff9fdc"/>
+    <circle cx="86" cy="45" r="6" fill="#ff9fdc" opacity=".75"/>
+    <circle cx="120" cy="45" r="6" fill="#ff9fdc" opacity=".5"/>
+  </g>
+
+  <g fill="#ffd6ec" opacity=".85">
+    <circle cx="150" cy="140" r="2.2"/>
+    <circle cx="1080" cy="140" r="2.6"/>
+    <circle cx="1040" cy="560" r="2"/>
+    <circle cx="330" cy="580" r="2.2"/>
+    <circle cx="620" cy="590" r="1.8"/>
+  </g>
+</svg>

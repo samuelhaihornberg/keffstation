@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">ViA — Vie Artificial Labs</title>
+  <desc id="d">Illustration originale : réseau neuronal lumineux violet et cyan, laboratoire d'intelligence artificielle local-first.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08040f"/>
+      <stop offset=".5" stop-color="#150a2e"/>
+      <stop offset="1" stop-color="#06030c"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="42%" cy="44%" r="52%">
+      <stop offset="0" stop-color="#b84dff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#b84dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="76%" cy="68%" r="42%">
+      <stop offset="0" stop-color="#00d4ff" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core" cx="50%" cy="45%" r="50%">
+      <stop offset="0" stop-color="#f3e6ff"/>
+      <stop offset=".35" stop-color="#c77dff"/>
+      <stop offset="1" stop-color="#6a1fd0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff6bd6"/>
+      <stop offset=".5" stop-color="#b84dff"/>
+      <stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <ellipse cx="500" cy="300" rx="460" ry="350" fill="url(#glowA)"/>
+  <ellipse cx="930" cy="470" rx="360" ry="260" fill="url(#glowB)"/>
+
+  <g stroke="url(#line)" stroke-width="1.4" opacity=".55">
+    <path d="M286 418 392 322 500 360 584 246 700 292 806 236 918 330"/>
+    <path d="M286 418 402 486 500 360 610 470 700 292 792 420 918 330"/>
+    <path d="M392 322 402 486M584 246 610 470M806 236 792 420M500 360 700 292"/>
+    <path d="M286 418 500 360 918 330"/>
+    <path d="M392 322 700 292 792 420"/>
+  </g>
+
+  <g filter="url(#soft)" opacity=".9">
+    <circle cx="500" cy="300" r="190" fill="url(#core)"/>
+    <circle cx="500" cy="300" r="230" fill="none" stroke="#b84dff" stroke-opacity=".18" stroke-width="2"/>
+  </g>
+
+  <!-- Deux lobes de constellation -->
+  <g fill="none" stroke="#d9b6ff" stroke-opacity=".55" stroke-width="2">
+    <ellipse cx="466" cy="300" rx="118" ry="150" transform="rotate(-14 466 300)"/>
+    <ellipse cx="556" cy="300" rx="118" ry="150" transform="rotate(14 556 300)"/>
+  </g>
+
+  <g>
+    <g fill="#f6ecff">
+      <circle cx="392" cy="322" r="5"/>
+      <circle cx="584" cy="246" r="4"/>
+      <circle cx="500" cy="360" r="6"/>
+      <circle cx="700" cy="292" r="4.5"/>
+      <circle cx="806" cy="236" r="5"/>
+      <circle cx="918" cy="330" r="4"/>
+      <circle cx="286" cy="418" r="4.5"/>
+      <circle cx="402" cy="486" r="4"/>
+      <circle cx="610" cy="470" r="5"/>
+      <circle cx="792" cy="420" r="4.5"/>
+    </g>
+    <g fill="#00e5ff">
+      <circle cx="392" cy="322" r="3"/>
+      <circle cx="700" cy="292" r="2.6"/>
+      <circle cx="610" cy="470" r="3"/>
+      <circle cx="806" cy="236" r="2.4"/>
+    </g>
+    <g fill="#ff6bd6">
+      <circle cx="500" cy="360" r="3"/>
+      <circle cx="918" cy="330" r="2.6"/>
+      <circle cx="286" cy="418" r="2.4"/>
+    </g>
+  </g>
+
+  <g fill="#fff" opacity=".9">
+    <circle cx="500" cy="300" r="9"/>
+    <circle cx="500" cy="300" r="18" fill="none" stroke="#e9ccff" stroke-opacity=".55" stroke-width="1.4"/>
+    <circle cx="500" cy="300" r="34" fill="none" stroke="#b84dff" stroke-opacity=".28" stroke-width="1.2"/>
+  </g>
+
+  <!-- Blocs logiques flottants -->
+  <g opacity=".8">
+    <rect x="182" y="180" width="116" height="64" rx="12" fill="#120a24" stroke="#b84dff" stroke-opacity=".55"/>
+    <rect x="198" y="198" width="56" height="7" rx="3.5" fill="#e5ceff" opacity=".8"/>
+    <rect x="198" y="214" width="82" height="6" rx="3" fill="#9f7bd6" opacity=".55"/>
+    <rect x="884" y="470" width="150" height="76" rx="14" fill="#0b1424" stroke="#00d4ff" stroke-opacity=".45"/>
+    <rect x="902" y="490" width="76" height="7" rx="3.5" fill="#c9f7ff" opacity=".8"/>
+    <rect x="902" y="508" width="112" height="6" rx="3" fill="#6ec9de" opacity=".5"/>
+    <rect x="902" y="524" width="52" height="6" rx="3" fill="#6ec9de" opacity=".5"/>
+  </g>
+
+  <g fill="#a8f7ff" opacity=".85">
+    <circle cx="170" cy="540" r="2.4"/>
+    <circle cx="1030" cy="140" r="2.8"/>
+    <circle cx="1104" cy="360" r="2"/>
+    <circle cx="254" cy="96" r="1.8"/>
+    <circle cx="720" cy="580" r="2.2"/>
+  </g>
+
+  <g fill="none" stroke="#ff6bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+    <path d="M1030 210l-30 34 30 34"/>
+    <path d="M1082 210l30 34-30 34"/>
+    <path d="M1060 198l-16 92"/>
+  </g>
+</svg>

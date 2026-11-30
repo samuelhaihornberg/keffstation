@@ -87,6 +87,7 @@
       "description": "Keftech est la boutique smart-tech de KiffStation : accessoires de charge, casques VR, câbles lumineux, smartphones, PC, offres de lancement de −10 % à −25 % et liste d'attente pour les achats groupés. Également appelée Kifftech, Kifftech.store ou GifTech.",
       "url": "https://samuelhaihornberg.github.io/keffstation/kifftech.store/",
       "sameAs": ["https://keftech.store", "https://kifftech.com"],
+      "image": "https://samuelhaihornberg.github.io/keffstation/articles/img/keftech.svg",
       "inLanguage": "fr",
       "isPartOf": { "@id": "https://samuelhaihornberg.github.io/keffstation/#software-application" },
       "parentOrganization": { "@id": "https://samuelhaihornberg.github.io/keffstation/#organization" },
@@ -99,11 +100,12 @@
       "@type": "SoftwareApplication",
       "@id": "https://samuelhaihornberg.github.io/keffstation/#app-viartificial-labs",
       "name": "ViArtificial Labs",
-      "alternateName": ["ViArtificial Labs", "Vie Artificielle"],
+      "alternateName": ["ViArtificial Labs", "ViA", "Vie Artificial Labs", "Vie Artificielle"],
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Web, Android, iOS",
       "description": "ViArtificial Labs est l'écosystème IA local-first de KiffStation : langage déclaratif Co/Cos, cos-cockpit, cos-editor, agents SuperBots et Matrix Logic Blocks (BLM).",
       "url": "https://samuelhaihornberg.github.io/keffstation/viartificial-labs/",
+      "image": "https://samuelhaihornberg.github.io/keffstation/articles/img/viartificial-labs.svg",
       "inLanguage": "fr",
       "isPartOf": { "@id": "https://samuelhaihornberg.github.io/keffstation/#software-application" },
       "parentOrganization": { "@id": "https://samuelhaihornberg.github.io/keffstation/#organization" },
@@ -121,6 +123,7 @@
       "operatingSystem": "Web, Android, iOS",
       "description": "Videogames est le pôle gaming de KiffStation : catalogue de jeux vidéo, émulation console et PC, cloud gaming, mods et benchmarks.",
       "url": "https://samuelhaihornberg.github.io/keffstation/videogames/",
+      "image": "https://samuelhaihornberg.github.io/keffstation/articles/img/videogames.svg",
       "inLanguage": "fr",
       "isPartOf": { "@id": "https://samuelhaihornberg.github.io/keffstation/#software-application" },
       "parentOrganization": { "@id": "https://samuelhaihornberg.github.io/keffstation/#organization" },
@@ -138,6 +141,7 @@
       "operatingSystem": "Web, Android, iOS",
       "description": "Blogum est le réseau social hybride blog/forum de KiffStation : plusieurs sphères, cercles relationnels, publications et votes +1/−1.",
       "url": "https://samuelhaihornberg.github.io/keffstation/blogum/",
+      "image": "https://samuelhaihornberg.github.io/keffstation/articles/img/blogum.svg",
       "inLanguage": "fr",
       "isPartOf": { "@id": "https://samuelhaihornberg.github.io/keffstation/#software-application" },
       "parentOrganization": { "@id": "https://samuelhaihornberg.github.io/keffstation/#organization" },
@@ -308,6 +312,8 @@
 </head>
 <body class="ks-home">
 
+  <canvas class="ks-stars" id="ks-stars" aria-hidden="true"></canvas>
+
   <header class="ks-header" role="banner">
     <a class="ks-brand" href="./" aria-label="KiffStation — retour à l'accueil" title="KiffStation — accueil">
       <span class="ks-brand-mark" aria-hidden="true">KS</span>
@@ -356,7 +362,10 @@
       </div>
 
       <a class="ks-app-btn ks-app-btn--top is-active" href="./kifftech.store/" data-no-transition data-app="keftech" aria-current="true" aria-label="Keftech — boutique smart-tech de KiffStation" title="Keftech — sélectionner (Ctrl+clic pour ouvrir)">
-        <span class="ks-app-mono" aria-hidden="true">KT</span>
+        <span class="ks-app-logo">
+          <img src="./Logo%20KeffTech.png" alt="" width="1536" height="689" loading="eager" decoding="async" onerror="this.remove()">
+          <span class="ks-app-fallback" aria-hidden="true">KT</span>
+        </span>
       </a>
 
       <div class="ks-app-cluster ks-app-cluster--left">
@@ -364,13 +373,19 @@
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"></path></svg>
         </button>
         <a class="ks-app-btn ks-app-btn--word" href="./videogames/" data-no-transition data-app="videogames" aria-label="Videogames — jeux, émulation et cloud gaming" title="Videogames — sélectionner (Ctrl+clic pour ouvrir)">
-          <span class="ks-app-word" aria-hidden="true">Videogames</span>
+          <span class="ks-app-logo">
+            <img src="./Logo%20videogames%20keffstation.png" alt="" width="1536" height="1024" loading="lazy" decoding="async" onerror="this.remove()">
+            <span class="ks-app-fallback" aria-hidden="true">VG</span>
+          </span>
         </a>
       </div>
 
       <div class="ks-app-cluster ks-app-cluster--right">
         <a class="ks-app-btn ks-app-btn--word" href="./blogum/" data-no-transition data-app="blogum" aria-label="Blogum — réseau social blog et forum" title="Blogum — sélectionner (Ctrl+clic pour ouvrir)">
-          <span class="ks-app-word ks-app-word--lower" aria-hidden="true">blogum</span>
+          <span class="ks-app-logo">
+            <img src="./1794400646339.jpg" alt="" width="2752" height="1536" loading="lazy" decoding="async" onerror="this.remove()">
+            <span class="ks-app-fallback" aria-hidden="true">BL</span>
+          </span>
         </a>
         <button class="ks-step" id="ks-next" type="button" aria-label="Application suivante" title="Application suivante">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"></path></svg>
@@ -378,7 +393,10 @@
       </div>
 
       <a class="ks-app-btn ks-app-btn--bottom" href="./viartificial-labs/" data-no-transition data-app="viartificial-labs" aria-label="ViArtificial Labs — écosystème IA local-first" title="ViArtificial Labs — sélectionner (Ctrl+clic pour ouvrir)">
-        <span class="ks-app-mono" aria-hidden="true">VA</span>
+        <span class="ks-app-logo">
+          <img src="./Logo%20ViA.png" alt="" width="1536" height="686" loading="lazy" decoding="async" onerror="this.remove()">
+          <span class="ks-app-fallback" aria-hidden="true">ViA</span>
+        </span>
       </a>
 
       <div class="ks-egg" id="ks-egg">
@@ -419,6 +437,7 @@
       <p>Keftech est également orthographiée Kifftech, Kifftech.store ou GifTech. Les domaines de marque annoncés sont <span>keftech.store</span> et <span>kifftech.com</span>. L’entrée de catalogue actuellement accessible depuis KiffStation est la boutique Kifftech.store.</p>
       <p><a href="./kifftech.store/" title="Ouvrir la boutique Keftech, aussi appelée Kifftech ou GifTech">Ouvrir Keftech dans KiffStation</a></p>
       <meta itemprop="url" content="https://samuelhaihornberg.github.io/keffstation/kifftech.store/">
+      <meta itemprop="image" content="https://samuelhaihornberg.github.io/keffstation/articles/img/keftech.svg">
       <meta itemprop="applicationCategory" content="ShoppingApplication">
       <meta itemprop="operatingSystem" content="Web, Android, iOS">
       <meta itemprop="alternateName" content="Kifftech">
@@ -442,9 +461,11 @@
       <p>ViArtificial Labs s’adresse aux développeurs, aux créateurs et aux curieux qui veulent expérimenter l’IA directement dans le navigateur : prototyper un agent, assembler un pipeline Cos, tester un modèle local ou documenter une logique métier avec des blocs réutilisables.</p>
       <p><a href="./viartificial-labs/" title="Ouvrir ViArtificial Labs, aussi appelée Vie Artificielle">Ouvrir ViArtificial Labs dans KiffStation</a></p>
       <meta itemprop="url" content="https://samuelhaihornberg.github.io/keffstation/viartificial-labs/">
+      <meta itemprop="image" content="https://samuelhaihornberg.github.io/keffstation/articles/img/viartificial-labs.svg">
       <meta itemprop="applicationCategory" content="DeveloperApplication">
       <meta itemprop="operatingSystem" content="Web, Android, iOS">
       <meta itemprop="alternateName" content="Vie Artificielle">
+      <meta itemprop="alternateName" content="ViA">
     </article>
 
     <article class="ks-article" id="article-videogames" itemscope itemtype="https://schema.org/SoftwareApplication">
@@ -463,6 +484,7 @@
       <p>Videogames sert de point de départ pour choisir un jeu, préparer une machine, comparer une offre de cloud gaming ou retrouver une configuration d’émulation. Les contenus sont reliés à l’univers KiffStation et accessibles depuis le dock.</p>
       <p><a href="./videogames/" title="Ouvrir Videogames, aussi appelé Video Games">Ouvrir Videogames dans KiffStation</a></p>
       <meta itemprop="url" content="https://samuelhaihornberg.github.io/keffstation/videogames/">
+      <meta itemprop="image" content="https://samuelhaihornberg.github.io/keffstation/articles/img/videogames.svg">
       <meta itemprop="applicationCategory" content="GameApplication">
       <meta itemprop="operatingSystem" content="Web, Android, iOS">
       <meta itemprop="alternateName" content="Video Games">
@@ -484,6 +506,7 @@
       <p>Blogum vise un réseau social où l’on comprend qui voit quoi et où les échanges peuvent rester éditoriaux. Le blog sert de base de publication, le forum ajoute la discussion, et les sphères apportent le contrôle d’audience.</p>
       <p><a href="./blogum/" title="Ouvrir Blogum, aussi orthographié Blogom">Ouvrir Blogum dans KiffStation</a></p>
       <meta itemprop="url" content="https://samuelhaihornberg.github.io/keffstation/blogum/">
+      <meta itemprop="image" content="https://samuelhaihornberg.github.io/keffstation/articles/img/blogum.svg">
       <meta itemprop="applicationCategory" content="SocialNetworkingApplication">
       <meta itemprop="operatingSystem" content="Web, Android, iOS">
       <meta itemprop="alternateName" content="Blogom">

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Videogames — jeux, émulation et cloud gaming</title>
+  <desc id="d">Illustration originale : manette, borne d'arcade et console dans des lumières orange et ambre.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0503"/>
+      <stop offset=".52" stop-color="#1a0d06"/>
+      <stop offset="1" stop-color="#070403"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="48%" cy="52%" r="55%">
+      <stop offset="0" stop-color="#ff7a18" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#ff7a18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="82%" cy="30%" r="42%">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity=".34"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a2a22"/>
+      <stop offset=".45" stop-color="#17100d"/>
+      <stop offset="1" stop-color="#0a0709"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset=".5" stop-color="#ff7a18"/>
+      <stop offset="1" stop-color="#ff2d55"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="pixels" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#ff9a3d" opacity=".14"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#pixels)"/>
+  <ellipse cx="570" cy="360" rx="480" ry="330" fill="url(#glowA)"/>
+  <ellipse cx="980" cy="180" rx="360" ry="250" fill="url(#glowB)"/>
+
+  <!-- Borne d'arcade -->
+  <g transform="translate(140 170)">
+    <path d="M36 0h148c20 0 36 16 36 36v330H0V36C0 16 16 0 36 0Z" fill="#120a08" stroke="#ff7a18" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="24" y="42" width="172" height="130" rx="10" fill="#050606"/>
+    <rect x="32" y="50" width="156" height="114" rx="8" fill="url(#screen)" opacity=".85"/>
+    <g fill="#1b110c">
+      <rect x="45" y="68" width="34" height="34" rx="4"/>
+      <rect x="86" y="68" width="34" height="34" rx="4"/>
+      <rect x="127" y="68" width="34" height="34" rx="4"/>
+      <rect x="45" y="109" width="34" height="34" rx="4"/>
+      <rect x="86" y="109" width="34" height="34" rx="4"/>
+      <rect x="127" y="109" width="34" height="34" rx="4"/>
+    </g>
+    <rect x="26" y="214" width="168" height="60" rx="12" fill="#1a0f0a" stroke="#ff7a18" stroke-opacity=".35"/>
+    <circle cx="70" cy="244" r="12" fill="#ff2d55"/>
+    <circle cx="112" cy="244" r="12" fill="#ffd23f"/>
+    <circle cx="154" cy="244" r="12" fill="#00d4ff"/>
+    <rect x="56" y="306" width="108" height="8" rx="4" fill="#ff7a18" opacity=".6"/>
+  </g>
+
+  <!-- Console -->
+  <g transform="translate(846 300) rotate(8)">
+    <rect x="0" y="0" width="210" height="250" rx="22" fill="#0d0908" stroke="#ffb347" stroke-opacity=".55" stroke-width="2"/>
+    <rect x="20" y="26" width="170" height="140" rx="10" fill="#050505"/>
+    <rect x="28" y="34" width="154" height="124" rx="7" fill="url(#screen)" opacity=".5"/>
+    <circle cx="105" cy="96" r="30" fill="none" stroke="#fff2cf" stroke-opacity=".6" stroke-width="2"/>
+    <circle cx="105" cy="96" r="9" fill="#fff2cf" opacity=".7"/>
+    <rect x="34" y="196" width="60" height="10" rx="5" fill="#ffb347" opacity=".7"/>
+    <rect x="112" y="196" width="64" height="10" rx="5" fill="#ff7a18" opacity=".55"/>
+  </g>
+
+  <!-- Manette -->
+  <g transform="translate(395 340)">
+    <path d="M84 0h214c46 0 78 34 84 80l18 116c7 44-24 76-62 76-28 0-46-14-62-40l-20-32H164l-20 32c-16 26-34 40-62 40-38 0-69-32-62-76L38 80C44 34 76 0 122 0Z" fill="url(#pad)" stroke="#ffb347" stroke-opacity=".55" stroke-width="2.4"/>
+    <path d="M84 22h214c30 0 52 22 56 52l18 112c4 26-12 44-34 44-16 0-26-8-38-26l-24-38H146l-24 38c-12 18-22 26-38 26-22 0-38-18-34-44L68 74c4-30 26-52 56-52Z" fill="none" stroke="#fff2cf" stroke-opacity=".14"/>
+    <g fill="#1c120c" stroke="#ffb347" stroke-opacity=".5">
+      <rect x="102" y="76" width="22" height="62" rx="6"/>
+      <rect x="82" y="96" width="62" height="22" rx="6"/>
+    </g>
+    <g>
+      <circle cx="258" cy="84" r="14" fill="#ff2d55"/>
+      <circle cx="296" cy="108" r="14" fill="#ffd23f"/>
+      <circle cx="258" cy="132" r="14" fill="#00d4ff"/>
+      <circle cx="220" cy="108" r="14" fill="#00ffa3"/>
+    </g>
+    <g fill="#0c0908">
+      <circle cx="180" cy="118" r="24"/>
+      <circle cx="224" cy="118" r="24"/>
+    </g>
+    <g fill="none" stroke="#ffb347" stroke-opacity=".7" stroke-width="2">
+      <circle cx="180" cy="118" r="16"/>
+      <circle cx="224" cy="118" r="16"/>
+    </g>
+  </g>
+
+  <!-- Traînées lumineuses -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M60 590c150-40 250-90 330-160s170-110 300-120 250 10 420 60" stroke="#ff7a18" stroke-width="3" opacity=".45"/>
+    <path d="M90 620c170-30 270-80 350-150s180-110 310-118 240 6 400 46" stroke="#ffd23f" stroke-width="1.6" opacity=".3"/>
+  </g>
+
+  <g fill="#fff2cf" opacity=".85">
+    <circle cx="1040" cy="90" r="2.6"/>
+    <circle cx="180" cy="104" r="2"/>
+    <circle cx="720" cy="90" r="2.4"/>
+    <circle cx="1110" cy="520" r="2.2"/>
+    <circle cx="300" cy="580" r="2"/>
+  </g>
+</svg>

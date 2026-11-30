@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Keftech — boutique smart-tech</title>
+  <desc id="d">Illustration originale : appareils connectés flottants dans une lumière bleue et cyan.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#040813"/>
+      <stop offset=".55" stop-color="#071127"/>
+      <stop offset="1" stop-color="#04070f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="30%" cy="38%" r="55%">
+      <stop offset="0" stop-color="#1e6bff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1e6bff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="78%" cy="72%" r="48%">
+      <stop offset="0" stop-color="#00d4ff" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#00d4ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2a5e"/>
+      <stop offset=".5" stop-color="#0c5cc9"/>
+      <stop offset="1" stop-color="#00d4ff"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8d8ff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#59739e"/>
+      <stop offset="1" stop-color="#1a2540"/>
+    </linearGradient>
+    <linearGradient id="cable" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00ffa3"/>
+      <stop offset=".5" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#b84dff"/>
+    </linearGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#5f8dff" stroke-opacity=".08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <ellipse cx="360" cy="260" rx="430" ry="330" fill="url(#glowA)"/>
+  <ellipse cx="940" cy="490" rx="380" ry="290" fill="url(#glowB)"/>
+
+  <g opacity=".9">
+    <circle cx="150" cy="120" r="2.2" fill="#fff"/>
+    <circle cx="1010" cy="150" r="2.6" fill="#a8f7ff"/>
+    <circle cx="1090" cy="330" r="1.8" fill="#ffd76a"/>
+    <circle cx="215" cy="540" r="2" fill="#b84dff"/>
+    <circle cx="760" cy="96" r="1.6" fill="#fff"/>
+    <circle cx="560" cy="590" r="2.2" fill="#00ffa3"/>
+  </g>
+
+  <!-- Téléphone -->
+  <g transform="translate(430 150) rotate(-8)">
+    <rect x="-8" y="-8" width="196" height="356" rx="34" fill="#0a1020" stroke="url(#metal)" stroke-width="2"/>
+    <rect x="4" y="4" width="172" height="332" rx="27" fill="url(#screen)"/>
+    <rect x="14" y="16" width="152" height="308" rx="21" fill="#050b18" opacity=".35"/>
+    <rect x="30" y="42" width="84" height="10" rx="5" fill="#dff5ff" opacity=".85"/>
+    <rect x="30" y="66" width="120" height="6" rx="3" fill="#dff5ff" opacity=".38"/>
+    <circle cx="118" cy="250" r="42" fill="none" stroke="#9ff6ff" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="118" cy="250" r="24" fill="none" stroke="#9ff6ff" stroke-opacity=".35" stroke-width="2"/>
+    <circle cx="118" cy="250" r="6" fill="#eaffff"/>
+    <rect x="44" y="58" width="112" height="36" rx="9" fill="#000" opacity="0"/>
+  </g>
+
+  <!-- Casque VR -->
+  <g transform="translate(690 246) rotate(6)">
+    <path d="M0 42c0-24 20-42 44-42h190c24 0 44 18 44 42v34c0 22-17 38-38 38h-48c-14 0-26-8-32-20l-6-12h-28l-6 12c-6 12-18 20-32 20H38c-21 0-38-16-38-38Z" fill="#0a1225" stroke="url(#metal)" stroke-width="2.4"/>
+    <path d="M26 50c0-14 12-26 26-26h172c14 0 26 12 26 26v18c0 14-12 26-26 26h-52l-10-16h-42l-10 16H52c-14 0-26-12-26-26Z" fill="url(#screen)" opacity=".9"/>
+    <path d="M52 44h140" stroke="#d7f6ff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="122" cy="72" r="12" fill="#001b33" opacity=".65"/>
+  </g>
+
+  <!-- Support de charge -->
+  <g transform="translate(250 400)">
+    <ellipse cx="90" cy="150" rx="86" ry="20" fill="#00d4ff" opacity=".16" filter="url(#soft)"/>
+    <path d="M42 0h96l22 132c2 14-8 26-22 26H42c-14 0-24-12-22-26Z" fill="#0b1428" stroke="url(#metal)" stroke-width="2"/>
+    <rect x="58" y="18" width="64" height="8" rx="4" fill="#00e6ff" opacity=".8"/>
+    <rect x="114" y="0" width="10" height="58" rx="5" fill="#9fb8e8" opacity=".7"/>
+  </g>
+
+  <!-- Câble lumineux -->
+  <path d="M205 300c60 80 130 18 172 92s132 86 196 22 122-40 166 24" fill="none" stroke="url(#cable)" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+  <path d="M205 300c60 80 130 18 172 92s132 86 196 22 122-40 166 24" fill="none" stroke="#eaffff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M205 300c60 80 130 18 172 92s132 86 196 22 122-40 166 24" fill="none" stroke="url(#cable)" stroke-width="30" stroke-linecap="round" opacity=".32" filter="url(#blur)"/>
+
+  <g fill="#eaffff">
+    <circle cx="377" cy="392" r="3"/>
+    <circle cx="739" cy="438" r="3.4"/>
+    <circle cx="905" cy="462" r="2.6"/>
+  </g>
+</svg>
