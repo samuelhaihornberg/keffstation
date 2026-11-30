@@ -22,6 +22,22 @@ function appliquerPrixBoutique(p) {
   if (!flux || typeof flux.montant !== 'number') return p;
   const origine = p.prix?.sourceType;
   if (p.prix && origine !== 'shopify' && origine !== 'impact') return p;
+
+  // Les images du marketplace impact.com sont ajoutées comme médias complémentaires :
+  // elles ne remplacent pas les 3 images publicitaires et 3 images techniques déjà vérifiées.
+  const imagesExistantes = Array.isArray(p.medias?.images) ? p.medias.images : [];
+  const vus = new Set(imagesExistantes.map((m) => m.fichier));
+  const imagesImpact = (Array.isArray(flux.images) ? flux.images : [])
+    .filter((url) => url && !vus.has(url))
+    .map((url) => ({
+      fichier: url,
+      type: 'supplementaire',
+      alt: flux.titre || p.modele,
+      auteur: flux.marque || 'impact.com',
+      licence: 'Offre impact.com',
+      source: flux.url || null
+    }));
+
   return {
     ...p,
     prix: {
@@ -29,7 +45,14 @@ function appliquerPrixBoutique(p) {
       devise: flux.devise || p.devise || 'EUR',
       source: flux.url || flux.source,
       date: flux.dateVerification || null,
-      sourceType: flux.source
+      sourceType: flux.source,
+      prixOriginal: flux.prixOriginal ?? null,
+      reduction: flux.reduction ?? ''
+    },
+    descriptionImpact: flux.description || null,
+    medias: {
+      ...(p.medias || {}),
+      images: [...imagesExistantes, ...imagesImpact]
     },
     manquants: (p.manquants || []).filter((m) => !String(m).startsWith('prix officiel'))
   };
@@ -1080,6 +1103,11 @@ class KiffTech{
         </div>
       </div>
       <p class="detail-desc">${sanitizeHTML(p.description)}</p>
+      ${p.descriptionImpact ? `<section class="detail-block">
+        <h4>Description de l’offre impact.com</h4>
+        <p class="detail-desc">${sanitizeHTML(p.descriptionImpact)}</p>
+        ${p.prix?.source ? `<p class="media-credit">Offre vérifiée le ${sanitizeHTML(this.formatDate(p.prix.date))} · ${this.sourceLink(p.prix.source)}</p>` : ''}
+      </section>` : ''}
       <div id="variantBox">${this.variantBoxHTML(p)}</div>
       <section class="detail-block">
         <h4>Caractéristiques</h4>
@@ -1111,7 +1139,9 @@ class KiffTech{
   // Les images présentes sont typées par ordre : 3 publicitaires, 3 techniques,
   // puis des images complémentaires. Aucune image n'est inventée : les manquantes
   // sont affichées comme « à confirmer ».
-  galleryGroupe(k){
+  galleryGroupe(p, k){
+    const type = p.medias?.images?.[k]?.type;
+    if (['publicitaire', 'technique', 'supplementaire'].includes(type)) return type;
     if(k < 3) return 'publicitaire';
     if(k < 6) return 'technique';
     return 'supplementaire';
@@ -1123,18 +1153,20 @@ class KiffTech{
       technique: 'Images techniques',
       supplementaire: 'Images complémentaires'
     };
-    const indices = p.medias.images.map((_, k) => k).filter((k) => this.galleryGroupe(k) === groupe);
-    const cases = [0, 1, 2].map((slot) => {
-      const k = indices[slot];
+    const indices = p.medias.images.map((_, k) => k).filter((k) => this.galleryGroupe(p, k) === groupe);
+    const emplacements = groupe === 'supplementaire' ? indices : [0, 1, 2];
+    const cases = emplacements.map((slot, position) => {
+      const k = groupe === 'supplementaire' ? slot : indices[slot];
       if (k === undefined) {
         return '<span class="media-slot media-slot--empty">Image à confirmer</span>';
       }
       const m = p.medias.images[k];
-      return `<button type="button" class="thumb-btn media-slot${k === i ? ' is-active' : ''}" data-image-index="${k}" aria-label="${titres[groupe]} ${slot + 1}"><img src="${sanitizeHTML(m.fichier)}" alt="" loading="lazy"></button>`;
+      return `<button type="button" class="thumb-btn media-slot${k === i ? ' is-active' : ''}" data-image-index="${k}" aria-label="${titres[groupe]} ${position + 1}"><img src="${sanitizeHTML(m.fichier)}" alt="" loading="lazy"></button>`;
     }).join('');
+    const compte = groupe === 'supplementaire' ? `${indices.length} présente(s)` : `${indices.length}/3 présentes`;
     return `
       <div class="media-group">
-        <h5 class="media-group-title">${titres[groupe]} <span>${indices.length}/3 présentes</span></h5>
+        <h5 class="media-group-title">${titres[groupe]} <span>${compte}</span></h5>
         <div class="media-group-grid">${cases}</div>
       </div>`;
   }
@@ -1151,7 +1183,9 @@ class KiffTech{
       : rights === 'rejected'
         ? '<p class="media-rights-status is-rejected">Validation des droits médias : refusée (cookie).</p>'
         : '<p class="media-rights-status">Validation des droits médias : non définie.</p>';
-    const supplement = p.medias.images.length > 6 ? this.galleryGroupHTML(p, 'supplementaire', i) : '';
+    const supplement = p.medias.images.some((_, k) => this.galleryGroupe(p, k) === 'supplementaire')
+      ? this.galleryGroupHTML(p, 'supplementaire', i)
+      : '';
     return `
       <img class="main-image" src="${sanitizeHTML(media.fichier)}" alt="${sanitizeHTML(media.alt || '')}" loading="lazy">
       <div class="thumbnails">${p.medias.images.map((m, k) => `<button type="button" class="thumb-btn${k === i ? ' is-active' : ''}" data-image-index="${k}" aria-label="Image ${k + 1}"><img src="${sanitizeHTML(m.fichier)}" alt="" loading="lazy"></button>`).join('')}</div>
@@ -1255,6 +1289,9 @@ class KiffTech{
     const prixLigne = prix
       ? `<div><span class="price-label">Prix public officiel</span> <strong>${formatPrice(prix.montant, prix.devise)}</strong> (${sanitizeHTML(prix.marche || '')}${prix.libelle ? ', ' + sanitizeHTML(prix.libelle) : ''})${prix.date ? ', vérifié le ' + this.formatDate(prix.date) : ''} ${this.sourceLink(prix.source)}</div>`
       : '<div><span class="price-label">Prix public officiel</span> Prix officiel à vérifier</div>';
+    const impactLigne = prix && prix.sourceType === 'impact' && typeof prix.prixOriginal === 'number'
+      ? `<div class="price-impact"><span class="price-label">Prix initial impact.com</span> <s>${formatPrice(prix.prixOriginal, prix.devise)}</s>${prix.reduction !== '' && prix.reduction != null ? ` · réduction ${sanitizeHTML(prix.reduction)} %` : ''}</div>`
+      : '';
     const histo = p.prixHistoriqueRevendeur;
     const kt = p.prixKiffTech;
     const histoLigne = histo && kt
@@ -1269,6 +1306,7 @@ class KiffTech{
     return `
       <div class="price-block">
         ${prixLigne}
+        ${impactLigne}
         ${histoLigne}
         ${promoLigne}
         ${dispoLigne}
@@ -1302,10 +1340,13 @@ class KiffTech{
 
   sourcesHTML(p){
     const sources = (p.sourcesVerifiees || []).map(s => `<li>${sanitizeHTML(s.libelle)} : <a href="${sanitizeHTML(s.url)}" target="_blank" rel="noopener">${sanitizeHTML(s.url)}</a> (vérifié le ${this.formatDate(s.date)})</li>`).join('');
+    const flux = p.prix?.sourceType === 'impact' && p.prix?.source
+      ? `<li>Offre impact.com (${sanitizeHTML(p.prix.titre || '')}) : ${this.sourceLink(p.prix.source)}${p.prix.date ? ` — vérifiée le ${this.formatDate(p.prix.date)}` : ''}</li>`
+      : '';
     const manquants = (p.manquants || []).map(m => `<li>${sanitizeHTML(m)}</li>`).join('');
     return `
       <h5>Sources officielles consultées</h5>
-      <ul class="link-list">${sources || '<li>Information à confirmer</li>'}</ul>
+      <ul class="link-list">${[sources, flux].filter(Boolean).join('') || '<li>Information à confirmer</li>'}</ul>
       <p class="media-credit">Année de sortie officielle : ${p.annee}${p.sourceAnnee ? ` · ${this.sourceLink(p.sourceAnnee.url)}` : ''}</p>
       ${manquants ? `<h5>Informations manquantes</h5><ul class="link-list">${manquants}</ul>` : ''}`;
   }
