@@ -1,3 +1,9 @@
+var SMART_BANNER_HTML = `<div id="smartBanner" class="smart-banner" data-cos="SMART1" data-smart-banner="preloaded" role="button" tabindex="0" aria-label="Bannière intelligente">
+	<span class="smart-banner-emoji" aria-hidden="true">😀</span>
+	<strong class="smart-banner-title">Bannière intelligente</strong>
+	<span class="smart-banner-info">COS + HTML · clic · sons · animations · BLM</span>
+</div>`;
+window.COS_SMART_BANNER = SMART_BANNER_HTML;
 window.COS_SOURCES = Object.freeze({
 	classic: `<!DOCTYPE html>
 <html lang="fr">
@@ -259,4 +265,5 @@ window.COS_SOURCES = Object.freeze({
 		<co> C1 ↔️ P1 </co>
 	</cos>
 `
+	,smartBanner: SMART_BANNER_HTML
 });

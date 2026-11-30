@@ -132,6 +132,9 @@
     </div>
   </div>
   <script src="./cos-hello-world.sources.js"></script>
+  <script src="./src/cos-alnum.js"></script>
+  <script src="./src/cos-mini.js"></script>
+  <script src="./src/cos-dialect.js"></script>
   <script src="./src/registre-corps.js"></script>
   <script src="./src/recyclor-pwa.js"></script>
   <script src="./src/detection-langue.js"></script>
@@ -284,13 +287,22 @@
       var htmlCode = sources.classic || '';
       var htmlCosCode = sources.cos || '';
       var cosCode = sources.cosBlock || '';
+      // Bannière intelligente préchargée + injectée dans l'éditeur COS + HTML classique.
+      if (sources.smartBanner && htmlCosCode.indexOf('smartBanner') === -1) {
+        if (/<body\b[^>]*>/i.test(htmlCosCode)) htmlCosCode = htmlCosCode.replace(/<body\b[^>]*>/i, function (m) { return m + '\n' + sources.smartBanner + '\n'; });
+        else htmlCosCode = sources.smartBanner + '\n' + htmlCosCode;
+      }
+      // Dialectisation COS : connexions, data-cos, scripts typés, BLM/Co/Cos et bibliothèques ; rien n'est cassé.
+      if (window.COSDialect && window.COSDialect.dialectize) htmlCosCode = window.COSDialect.dialectize(htmlCosCode, { injectSmartBanner: true });
       if (editorClassic) editorClassic.value = htmlCode;
       if (editorCos) editorCos.value = htmlCosCode;
       window.CosCockpitContext.htmlCode = htmlCode;
       window.CosCockpitContext.htmlCosCode = htmlCosCode;
       window.CosCockpitContext.cosCode = cosCode;
       window.CosCockpitContext.updatePreview();
-      logTerminal('Sources hellow world chargées : ' + new Blob([htmlCode]).size + ' o classique, ' + new Blob([htmlCosCode]).size + ' o COS');
+      window.CosCockpitDialect = window.COSDialect ? window.COSDialect.analyze(htmlCosCode) : null;
+      window.CosCockpitDialectJS = window.COSMini ? window.COSMini.toJS(window.COSMini.parse(htmlCosCode)) : '';
+      logTerminal('Sources hellow world chargées : ' + new Blob([htmlCode]).size + ' o classique, ' + new Blob([htmlCosCode]).size + ' o COS + SMART1');
     };
     window.injecterExemple();
     // Bouton injecter
