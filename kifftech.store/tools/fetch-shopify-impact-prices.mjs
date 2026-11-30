@@ -203,13 +203,18 @@ function scoreCorrespondanceImpact(composant, produit, offre) {
 
 function meilleureOffreImpact(composant, donnees) {
   const candidats = [];
+  // Le site affiche ses prix en EUR : on écarte les offres en GBP/CHF/USD plutôt
+  // que d'inventer une conversion non vérifiée (et de mélanger les devises dans un pack).
+  const seuil = composant.marque === 'KiffTech' ? 1 : 0.75;
   for (const produit of donnees.Results || []) {
     for (const offre of (Array.isArray(produit.Offers) ? produit.Offers : [])) {
+      const devise = offre.Currency || produit.Currency || '';
+      if (devise && devise !== 'EUR') continue;
       const prix = montant(offre.CurrentPrice) ?? montant(produit.BestPrice);
       if (prix === null) continue;
       const score = scoreCorrespondanceImpact(composant, produit, offre);
       // On n'affiche que les offres dont le nom/description correspond au composant.
-      if (score < 0.6) continue;
+      if (score < seuil) continue;
       candidats.push({ produit, offre, prix, score });
     }
   }
@@ -221,11 +226,24 @@ function meilleureOffreImpact(composant, donnees) {
   return candidats[0] || null;
 }
 
+function imagesImpact(offre, produit) {
+  const brut = [
+    offre.ImageUrl,
+    produit.ImageUrl,
+    ...(Array.isArray(offre.AdditionalImageUrls)
+      ? offre.AdditionalImageUrls
+      : String(offre.AdditionalImageUrls || '').split(/\s+/))
+  ];
+  return [...new Set(brut.flatMap((valeur) => String(valeur || '').split(/\s+/))
+    .filter((valeur) => /^https?:\/\//i.test(valeur)))].slice(0, 6);
+}
+
 function entreeImpact(composant, produit, offre, prix, score, base) {
   const titre = offre.Name || produit.Name || composant.modele;
   const marque = offre.Program?.Name || produit.Manufacturer?.Name || composant.marque || '';
-  const url = offre.Url || offre.OriginalUrl || (offre.Uri ? `https://api.impact.com${offre.Uri}` : base);
-  const images = [offre.ImageUrl || produit.ImageUrl, ...(Array.isArray(offre.AdditionalImageUrls) ? offre.AdditionalImageUrls : [])].filter(Boolean);
+  // GenerateTrackingLink=false : OriginalUrl est la page produit de la marque, sans paramètres d'affiliation.
+  const url = offre.OriginalUrl || offre.Url || (offre.Uri ? `https://api.impact.com${offre.Uri}` : base);
+  const images = imagesImpact(offre, produit);
   const promotions = (Array.isArray(offre.Promotions) ? offre.Promotions : []).map((p) => ({
     titre: p.Title || '',
     code: p.RedemptionCode || '',
@@ -289,7 +307,7 @@ async function prixImpact() {
         const choix = meilleureOffreImpact(composant, donnees);
         if (choix) {
           entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, base));
-          console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), 1 offer retenue.`);
+          console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), offers retenue ${Math.round(choix.score * 100)}%.`);
           break;
         }
         console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), aucune offre conforme.`);
