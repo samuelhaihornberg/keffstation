@@ -649,7 +649,7 @@ if(pReloadBtn)pReloadBtn.onclick=function(){
 botsById={};cfg.bots.forEach(function(x){botsById[x.id]=x;});
 // Duos siamois : paires de bots qui peuvent répondre ensemble dans une même conversation.
 // GuideoPlan reste seul (hors duos). Chaque duo est un tableau d'identifiants de bots.
-var DUOS=[['via','theo'],['geeko','geekette'],['golemotor','btb'],['guideoplan']];
+var DUOS=[['via','theo'],['geeko','geekette'],['golemotor','btb','semanti'],['guideoplan']];
 function duoDe(botId){
   for(var d=0;d<DUOS.length;d++)if(DUOS[d].indexOf(botId)>=0)return DUOS[d];
   return [botId];
@@ -1427,7 +1427,8 @@ function orchestrerBLM(texte,bot,h){
   // COS-MOTEURS : sélection inactive par défaut (spec établie = langage, pas
   // de correspondance BLM↔moteur) ; repli existant conservé.
   try{if(window.BLMCos&&BLMCos.selectionner&&window.BLMCos.estActif&&BLMCos.estActif()){var pl0=null;try{if(window.BLMRoutage&&BLMRoutage.planifierBlocs)pl0=BLMRoutage.planifierBlocs(e.intention,{perimetre:e.perimetre});}catch(x){}var bes0={fournisseur:(typeof eng!=='undefined'&&eng.provider)||'local',ollamaUrl:(typeof eng!=='undefined'&&eng.baseUrl)||'',gpuDemande:false,bot:e.botId};var sel0=BLMCos.selectionner(e,pl0||{motif:'routage-absent'},null,bes0);if(sel0){e.moteurs=sel0;if(window.BLMContrat){BLMContrat.tracer(e,'routage','cos-'+(sel0.map(function(m){return m.id;}).join(',')||'repli'),e.intention||'nulle');BLMContrat.tracer(e,'route','route-'+sel0[0].id,sel0[0].motif);}}else if(window.BLMContrat){BLMContrat.tracer(e,'routage','cos-inactif','repli-existant-conserve');}}else if(window.BLMContrat){BLMContrat.tracer(e,'routage','cos-inactif','repli-existant-conserve');}}catch(err){}
-  if(window.BLMContrat){var chk=BLMContrat.valider(e);if(!chk.ok&&window.console&&console.warn)console.warn('[BLM-contrat] '+chk.problemes.join(','));try{window.__dernierEtat=chk.etat||e;if(window.console&&window.console.info&&window.__dernierEtat.cosLiens)window.console.info('[BLM+COS] intention='+(window.__dernierEtat.intention||'?')+' cosLiens='+window.__dernierEtat.cosLiens.join(' '));}catch(_){}return chk.etat||e;}
+  if(window.BLMContrat){var chk=BLMContrat.valider(e);if(!chk.ok&&window.console&&console.warn)console.warn('[BLM-contrat] '+chk.problemes.join(','));try{window.__dernierEtat=chk.etat||e;if(window.console&&window.console.info&&window.__dernierEtat.cosLiens)window.console.info('[BLM+COS] intention='+(window.__dernierEtat.intention||'?')+' cosLiens='+window.__dernierEtat.cosLiens.join(' '));}catch(_){}if(window.ViaSemanti&&window.ViaSemanti.applyToState)return window.ViaSemanti.applyToState(chk.etat||e);return chk.etat||e;}
+  if(window.ViaSemanti&&window.ViaSemanti.applyToState)return window.ViaSemanti.applyToState(e);
   return e;
 }
 // Formulation de l'entrée moteur : SEUL le contexte classé est transmis, jamais
@@ -1463,7 +1464,7 @@ function preparerEntreeMoteur(etat, texte, bot){
     // toujours pas : seuls les souvenirs classés ci-dessus sont transmis.
     var _bot=bot||((typeof botsById!=='undefined'&&etat&&etat.botId&&botsById[etat.botId])?botsById[etat.botId]:{id:'via',name:'ViA',specialty:'',personality:''});
     var _sys='';
-    try{if(typeof ViaProviders!=='undefined'&&ViaProviders.sysPrompt)_sys=ViaProviders.sysPrompt(_bot);}catch(xSys){}
+    try{if(typeof ViaProviders!=='undefined'&&ViaProviders.sysPrompt)_sys=ViaProviders.sysPrompt(_bot,texte);}catch(xSys){}
     if(!_sys){_sys=instructionLangue(texte)+'\n\nTu es '+(_bot.name||'ViA')+', personnage simulé sans conscience réelle. '+(_bot.specialty||'')+' '+(_bot.personality||'')+' Réponds de façon courte dans la langue détectée, sans changer de langue. Tutoie toujours, jamais de « vous ».';}
     if(_sys.indexOf(INSTRUCTION_LANGUE_SYSTEME)<0)_sys=instructionLangue(texte)+'\n'+_sys;
     msgs=messagesAvecLangue(msgs,texte);
@@ -1487,6 +1488,15 @@ function preparerEntreeMoteur(etat, texte, bot){
       msgs=[{role:'system',content:_sys+(_ctxTxt?'\n'+_ctxTxt:'')}].concat(msgs);
     }
     if(window.BLMBudget&&window.BLMBudget.appliquerEnveloppe)msgs=window.BLMBudget.appliquerEnveloppe(msgs,env.maxTokens);
+    // Sémanti : injection universelle non destructive, compatible BLM + Co / Cos + tous les Superbots.
+    try{if(window.ViaSemanti&&window.ViaSemanti.injectIntoMessages&&window.ViaSemanti.isActive())msgs=window.ViaSemanti.injectIntoMessages(msgs,_bot,texte,{lens:window.ViaSemanti.getSecondaryLens().key});}catch(xSemanti){}
+    // Économie de tokens : plafond alloué suivi par tokenEconomyManager ; surplus 50 % savedTokensPool + 50 % Bonus Sémanti.
+    try{
+      var _allocated=+env.maxTokens||0;
+      var _promptTokens=(window.BLMBudget&&window.BLMBudget.estimerMessages)?window.BLMBudget.estimerMessages(msgs):0;
+      if(etat){etat.semantiAllocatedTokens=_allocated;etat.semantiPromptTokens=_promptTokens;etat.semantiTokenCeiling=_allocated;}
+      if(window.tokenEconomyManager&&window.tokenEconomyManager.allocate)window.tokenEconomyManager.allocate(_allocated,{botId:etat&&etat.botId,source:'preparerEntreeMoteur'});
+    }catch(xTokens){}
     // Orchestrateur de synthèse (065) : résultats rassemblés avant génération ;
     // LLM partagé pour formuler (068, consigne unique).
     try{relierEtape(etat,'002','065','orchestrateur-synthese');if(window.BLMContrat){BLMContrat.tracer(etat,'parcours','synthese-065','entree-classee-prete');BLMContrat.tracer(etat,'parcours','llm-partage-formulation',etat.botId||'?');}}catch(xS){}
@@ -1567,6 +1577,19 @@ function blmCorrigerReponse(etat,rep){
 }
 function verifierFinaleBLM(etat,rep){
   var s=String(rep||'').trim(),fr=etat.langue==='fr';
+  var _semantiEconomy=null;
+  // Sémanti : compter le surplus réel/estimé vs plafond, 50 % savedTokensPool + 50 % Bonus Sémanti.
+  try{
+    if(etat&&(+etat.semantiAllocatedTokens||+etat.semantiTokenCeiling||+etat.maxTokens)&&window.tokenEconomyManager&&window.tokenEconomyManager.recordLLMCall){
+      var _alloc=+etat.semantiAllocatedTokens||+etat.semantiTokenCeiling||+etat.maxTokens||0;
+      var _in=+etat.semantiPromptTokens||((window.BLMBudget&&window.BLMBudget.estimerTokens)?window.BLMBudget.estimerTokens(etat.texte||''):0);
+      var _out=(window.BLMBudget&&window.BLMBudget.estimerTokens)?window.BLMBudget.estimerTokens(String(rep||'')):Math.ceil(String(rep||'').length/4);
+      _semantiEconomy=window.tokenEconomyManager.recordLLMCall({allocatedTokens:_alloc,inputTokens:_in,outputTokens:_out,actualTokens:_in+_out,botId:etat.botId,language:(window.ViaSemanti&&window.ViaSemanti.resolveLanguage?window.ViaSemanti.resolveLanguage(etat.texte,etat.langue):(etat.langue||'fr')),response:String(rep||''),source:'verifierFinaleBLM'});
+      etat.semantiEconomy=_semantiEconomy;
+      if(window.BLMContrat&&_semantiEconomy)window.BLMContrat.tracer(etat,'couts','semanti-token-economy',(_semantiEconomy.surplusTokens||0)+' surplus ; '+(_semantiEconomy.savedTokensAdded||0)+' saved ; '+(_semantiEconomy.bonusTokens||0)+' bonus');
+    }
+  }catch(xSemantiEconomy){}
+  function semantiOut(txt){try{if(window.ViaSemanti&&window.ViaSemanti.appendBonus)return window.ViaSemanti.appendBonus(txt,etat,_semantiEconomy);}catch(eSem){}return txt;}
   // Orchestrateur de réponse (087) : un seul texte final.
   // Traçabilité requête→réponse : requestId porté par l'item, le bot et la
   // conversation (h) ; le journal consigne motif=requestId.
@@ -1626,8 +1649,8 @@ function verifierFinaleBLM(etat,rep){
   // existant (027/tronque), pas un optimum.
   try{if(s.length>2000){tropLong=true;if(window.BLMContrat)window.BLMContrat.tracer(etat,'registre','059-longueur-pave-signale',String(s.length));}}catch(e){}
   var motifsEcart=(coh.motifs.concat(v.problemes).concat(perso?['personnification']:[]).concat(fuite?['fuite']:[]).concat(tropLong?['longueur']:[]).concat(vecu?['vecu-simule']:[]));
-  if(coh.verdict==='incoherent'||!v.ok||etat.contradictions.length||perso||fuite||tropLong||vecu){demanderReanalyse(etat,{bloc:'formulation',motif:motifsEcart.join(',')||'reponse-écartée'});if(window.console&&console.warn)console.warn('[BLM] incohérent ('+motifsEcart.join(',')+') : modèle vérifié (tentative unique).');try{if(window.ViaFallbackLocal&&ViaFallbackLocal.repondre)return ViaFallbackLocal.repondre(etat.texte,{langue:etat.langue||detecterLangueMessage(etat.texte).code});}catch(eFb){}if(etat.intention==='salutation')return reponseSalutation(etat.texte);return nettoyerFlux(s,etat.langue);}
-  return s;
+  if(coh.verdict==='incoherent'||!v.ok||etat.contradictions.length||perso||fuite||tropLong||vecu){demanderReanalyse(etat,{bloc:'formulation',motif:motifsEcart.join(',')||'reponse-écartée'});if(window.console&&console.warn)console.warn('[BLM] incohérent ('+motifsEcart.join(',')+') : modèle vérifié (tentative unique).');try{if(window.ViaFallbackLocal&&ViaFallbackLocal.repondre)return semantiOut(ViaFallbackLocal.repondre(etat.texte,{langue:etat.langue||detecterLangueMessage(etat.texte).code||'fr'}));}catch(eFb){}if(etat.intention==='salutation')return semantiOut(reponseSalutation(etat.texte));return semantiOut(nettoyerFlux(s,etat.langue));}
+  return semantiOut(s);
 }
 form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;add('me',v);input.value='';// Nouveau parcours : moteur de génération (bloc 1) — prend le relais si moteur prêt ou salutation
   if (window.ViaParcoursGeneration && typeof window.ViaParcoursGeneration.executerParcours === 'function') {

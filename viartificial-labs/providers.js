@@ -104,6 +104,7 @@
       }
     }
     base += ' Ne déduis jamais le genre de la personne à qui tu parles et n’attribue aucune identité de genre à l’utilisateur sans qu’il ou elle l’ait dite.';
+    if (global.ViaSemanti && global.ViaSemanti.buildSystemPrompt) base += '\n\n' + global.ViaSemanti.buildSystemPrompt(bot, texteUtilisateur || '', { botId: bot && bot.id });
     return base;
   }
   async function chat(cfg, bot, history, signal, sessionKey, ctx) {

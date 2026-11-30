@@ -4,7 +4,7 @@
 'use strict';
 (function (global) {
   var MODE_KEY = 'via-mode-multi-bot';
-  var BOTS_MULTI = ['via', 'golemotor', 'btb', 'theo', 'guideoplan'];
+  var BOTS_MULTI = ['via', 'golemotor', 'btb', 'theo', 'guideoplan', 'semanti'];
 
   // Spécialités par bot pour le routage
   var SPECIALITES = {
@@ -12,7 +12,8 @@
     golemotor: { domaines: ['code', 'mecanique', 'ingenierie', 'architecture'], role: 'code, mécanismes et ingénierie' },
     btb: { domaines: ['science', 'physique', 'analyse', 'technique'], role: 'science, physique et analyse technique' },
     theo: { domaines: ['lecture', 'narration', 'explication', 'traduction', 'education'], role: 'lecture, narration, explication ou traduction' },
-    guideoplan: { domaines: ['planification', 'projet', 'loisir', 'organisation', 'suivi'], role: 'planification personnelle, professionnelle, projets et loisirs' }
+    guideoplan: { domaines: ['planification', 'projet', 'loisir', 'organisation', 'suivi'], role: 'planification personnelle, professionnelle, projets et loisirs' },
+    semanti: { domaines: ['semantique', 'mots-cles', 'phrases-cles', 'langue', 'culture', 'doctrine', 'tokens', 'cos', 'blm'], role: 'couche sémantique transversale connectée à Golem Motor, B.T.B. et tous les Superbots du routeur BLM' }
   };
 
   function estActif() {
@@ -59,7 +60,8 @@
       prompt: ctx + (global.ViaDetectionLangue && global.ViaDetectionLangue.instructionPour ? global.ViaDetectionLangue.instructionPour(texte) : (global.ViaDetectionLangue ? global.ViaDetectionLangue.REGLE_ABSOLUE : "RÈGLE ABSOLUE : Identifie la langue exacte du dernier message de l'utilisateur et réponds exclusivement dans cette langue, même s'il contient des abréviations ou fautes de frappe. Ne mélange jamais deux langues.")) +
         '\nTu es ' + (bot.name || botId) + '. ' + (bot.specialty || '') + ' ' + (bot.personality || '') +
         ' Réponds en 2-3 phrases dans la langue détectée, sans changer de langue. ' + specialite + '. ' +
-        'Appuie-toi sur ce qui précède, apporte un élément distinct, ne répète pas les autres.',
+        'Appuie-toi sur ce qui précède, apporte un élément distinct, ne répète pas les autres.' +
+        ((global.ViaSemanti && global.ViaSemanti.buildSystemPrompt) ? '\n' + global.ViaSemanti.buildSystemPrompt(bot, texte, { botId: botId }) : ''),
       contextePrecedent: contextePrecedent
     };
   }

@@ -195,7 +195,7 @@ var NOMS_BLOCS = {
 };
 
 // Blocs hors vagues (statut documenté)
-var NON_AFFECTES = { strategie: ['002'], surDemande: ['042'], passives: ['086'], docSeule: ['088'], runnerDirect: ['089', '090', '091', '092'], definisNonCables: [] };
+var NON_AFFECTES = { strategie: ['002'], surDemande: ['042'], passives: ['086'], docSeule: ['088'], runnerDirect: ['089', '090', '091', '092'], definisNonCables: [], transversalSemanti: ['Sémanti'] };
 
 // Familles mobilisées par vague
 var FAMILLES_PAR_VAGUE = {
@@ -216,7 +216,7 @@ var EQUIPES = {
   repli: { blocs: ['019', '028'], moteur: false, motif: 'hors-perimetre',
     vagues: [{ nom: 'comprendre', mode: 'porte', blocs: ['019'] }, { nom: 'perimetre', mode: 'porte', blocs: ['028'] }] },
   standard: { blocs: STANDARD_BLOCS, moteur: true, motif: 'parcours-complet-192',
-    vagues: VAGUES, transversaux: ['002', '042', '086', '088', '089', '090', '091', '092'] }
+    vagues: VAGUES, transversaux: ['002', '042', '086', '088', '089', '090', '091', '092', 'Sémanti'] }
 };
 
 function composer(intention, perimetre) {

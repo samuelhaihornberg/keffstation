@@ -49,6 +49,7 @@
     <h1>COS Cockpit — ViArtificial Labs</h1>
     <div style="display:flex;gap:4px;flex-wrap:wrap;">
       <button id="btnInjecter" class="cockpit-btn">Injecter hellow world</button>
+      <button id="semantiTab" class="cockpit-btn" type="button" role="tab" aria-controls="w8" aria-selected="false" onclick="toggleMax('w8'); var w8=document.getElementById('w8'); if(w8){w8.scrollIntoView({block:'nearest'});}">Sémanti</button>
       <button onclick="resetGrid()" class="cockpit-btn">Réinitialiser</button>
       <a href="./conversation.html" class="cockpit-btn" style="text-decoration:none;">Conversation</a>
     </div>
@@ -109,6 +110,15 @@
         </div>
       </div>
     </div>
+    <!-- Fenêtre 8 : Sémanti transversal -->
+    <div class="cockpit-window" id="w8" role="tabpanel" aria-label="Sémanti">
+      <div class="cockpit-header"><span class="cockpit-title">🧩 Sémanti</span><div class="cockpit-controls"><button onclick="toggleMax('w8')">□</button></div></div>
+      <div class="cockpit-body" id="w8-body" style="display:flex;flex-direction:column;gap:6px;">
+        <p style="margin:0 0 4px 0;font-size:.72rem;line-height:1.4;">Couche sémantique transversale connectée à Golem Motor, B.T.B. et tous les Superbots du routeur BLM. Français par défaut, langue utilisateur respectée, parser BLM + Co / Cos préservés.</p>
+        <div id="semantiPrompt"></div>
+        <p id="semantiEconomy" role="status" style="margin:4px 0 0 0;font-size:.72rem;color:#b84dff;">tokenEconomyManager : savedTokensPool + Bonus Sémanti 50 % / 50 %.</p>
+      </div>
+    </div>
     <!-- Fenêtre 7 : Chatbot -->
     <div class="cockpit-window" id="w7">
       <div class="cockpit-header"><span class="cockpit-title">💬 Chatbot</span><div class="cockpit-controls"><button onclick="toggleMax('w7')">□</button></div></div>
@@ -127,6 +137,7 @@
   <script src="./src/detection-langue.js"></script>
   <script src="./blmStreamParser.js"></script>
   <script src="./src/fallback-local.js"></script>
+  <script src="./src/semanti.js"></script>
   <script src="./src/typage-etat.js"></script>
   <script src="./src/merkaba-orchestrateur.js"></script>
   <script>
