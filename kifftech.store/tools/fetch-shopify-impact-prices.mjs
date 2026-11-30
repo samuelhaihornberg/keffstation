@@ -47,23 +47,16 @@ function shopifyShopDepuisEnv() {
   return `${brut}.myshopify.com`;
 }
 
-async function prixShopify() {
-  const shop = shopifyShopDepuisEnv();
-  const token = process.env.SHOPIFY_KEY || (process.env.SHOPIFY_ID?.includes('.') ? null : process.env.SHOPIFY_ID);
-  if (!shop || !token) {
-    console.log('Shopify : identifiants absents ou incomplets, flux ignoré.');
-    return { entrees: [], source: null };
-  }
+async function prixShopifyAdmin(shop, token) {
   const entrees = [];
   let pageInfo = null;
   do {
-    const params = new URLSearchParams({ limit: '250', fields: 'id,title,handle,variants,images,status' });
+    const params = new URLSearchParams({ limit: '250', fields: 'id,title,handle,variants,status' });
     if (pageInfo) params.set('page_info', pageInfo);
     const url = `https://${shop}/admin/api/${API_VERSION}/products.json?${params}`;
     const donnees = await getJSON(url, { 'X-Shopify-Access-Token': token });
     for (const produit of donnees.products || []) {
-      const variantes = produit.variants || [];
-      const premiere = variantes[0] || {};
+      const premiere = (produit.variants || [])[0] || {};
       const prix = montant(premiere.price);
       if (prix === null) continue;
       entrees.push({
@@ -78,12 +71,65 @@ async function prixShopify() {
     const match = link.match(/page_info=([^&>]+)/);
     pageInfo = match ? decodeURIComponent(match[1]) : null;
   } while (pageInfo);
+  return entrees;
+}
 
-  console.log(`Shopify : ${entrees.length} variante(s) avec prix récupérée(s).`);
-  return {
-    entrees,
-    source: { nom: 'Shopify Admin API', shop, apiVersion: API_VERSION, url: `https://${shop}/admin/api/${API_VERSION}/products.json` }
-  };
+async function prixShopifyStorefront(shop, token) {
+  const reponse = await fetch(`https://${shop}/api/${API_VERSION}/graphql.json`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': token },
+    body: JSON.stringify({ query: '{ products(first: 250) { edges { node { title handle variants(first: 1) { edges { node { price sku currencyCode } } } } } } }' }),
+    signal: AbortSignal.timeout(TIMEOUT_MS)
+  });
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status} pour /api/${API_VERSION}/graphql.json`);
+  const donnees = await reponse.json();
+  if (donnees.errors?.length) throw new Error('GraphQL Storefront : requête refusée');
+  return (donnees.data?.products?.edges || []).map(({ node }) => {
+    const premiere = node.variants?.edges?.[0]?.node || {};
+    const prix = montant(premiere.price);
+    return prix === null ? null : {
+      cle: [premiere.sku, node.title, `${shop}/${node.handle}`].filter(Boolean).map(normaliser),
+      montant: prix,
+      devise: premiere.currencyCode || 'EUR',
+      titre: node.title,
+      url: `https://${shop}/products/${node.handle}`
+    };
+  }).filter(Boolean);
+}
+
+async function prixShopify() {
+  const shop = shopifyShopDepuisEnv();
+  const candidats = [
+    ['Admin API (SHOPIFY_ID)', 'admin', process.env.SHOPIFY_ID],
+    ['Admin API (SHOPIFY_KEY)', 'admin', process.env.SHOPIFY_KEY],
+    ['Storefront API (SHOPIFY_KEY)', 'storefront', process.env.SHOPIFY_KEY],
+    ['Storefront API (SHOPIFY_ID)', 'storefront', process.env.SHOPIFY_ID]
+  ].filter(([, , valeur]) => valeur && !valeur.includes('.myshopify.com'));
+  if (!shop || candidats.length === 0) {
+    console.log('Shopify : identifiants absents ou incomplets, flux ignoré.');
+    return { entrees: [], source: null };
+  }
+  for (const [libelle, type, token] of candidats) {
+    try {
+      const entrees = type === 'admin'
+        ? await prixShopifyAdmin(shop, token)
+        : await prixShopifyStorefront(shop, token);
+      console.log(`Shopify : ${libelle} — ${entrees.length} variante(s) avec prix récupérée(s).`);
+      return {
+        entrees,
+        source: {
+          nom: type === 'admin' ? 'Shopify Admin API' : 'Shopify Storefront API',
+          identifiant: libelle,
+          shop,
+          apiVersion: API_VERSION,
+          url: type === 'admin' ? `https://${shop}/admin/api/${API_VERSION}/products.json` : `https://${shop}/api/${API_VERSION}/graphql.json`
+        }
+      };
+    } catch (erreur) {
+      console.log(`Shopify : ${libelle} non utilisable (${erreur.message}).`);
+    }
+  }
+  return { entrees: [], source: null };
 }
 
 async function prixImpact() {
@@ -94,17 +140,34 @@ async function prixImpact() {
     return { entrees: [], source: null };
   }
   const auth = `Basic ${Buffer.from(`${sid}:${token}`).toString('base64')}`;
-  const base = `https://api.impact.com/${IMPACT_ROLE}/${encodeURIComponent(sid)}`;
   const catalogueId = process.env.IMPACT_CATALOG_ID;
+  let base = null;
   let id = catalogueId;
-  if (!id) {
-    const catalogues = await getJSON(`${base}/Catalogs?Status=ACTIVE`, { Authorization: auth });
-    const actif = (catalogues.Catalogs || [])[0];
-    if (!actif) {
-      console.log('Impact : aucun catalogue actif trouvé.');
-      return { entrees: [], source: null };
+  for (const role of [...new Set([IMPACT_ROLE, 'Brands', 'Advertisers'])]) {
+    const tentative = `https://api.impact.com/${role}/${encodeURIComponent(sid)}`;
+    try {
+      if (!id) {
+        for (const suffixe of ['/Catalogs?Status=ACTIVE', '/Catalogs']) {
+          const catalogues = await getJSON(`${tentative}${suffixe}`, { Authorization: auth });
+          const liste = catalogues.Catalogs || [];
+          if (liste.length) {
+            id = liste[0].Id;
+            console.log(`Impact : rôle ${role} — ${liste.length} catalogue(s) visible(s).`);
+            break;
+          }
+        }
+      } else {
+        // Un ID fourni suffit à valider le rôle.
+        await getJSON(`${tentative}/Catalogs/${encodeURIComponent(id)}/Items?PageSize=1`, { Authorization: auth });
+      }
+      if (id) { base = tentative; break; }
+    } catch (erreur) {
+      console.log(`Impact : rôle ${role} non utilisable (${erreur.message}).`);
     }
-    id = actif.Id;
+  }
+  if (!base || !id) {
+    console.log('Impact : aucun catalogue exploitable trouvé.');
+    return { entrees: [], source: null };
   }
   const donnees = await getJSON(`${base}/Catalogs/${encodeURIComponent(id)}/Items`, { Authorization: auth });
   const entrees = (donnees.Items || []).map((item) => ({
@@ -118,7 +181,7 @@ async function prixImpact() {
   console.log(`Impact : ${entrees.length} article(s) avec prix récupéré(s).`);
   return {
     entrees,
-    source: { nom: 'impact.com Brand API', role: IMPACT_ROLE, catalogId: String(id), url: `${base}/Catalogs/${encodeURIComponent(id)}/Items` }
+    source: { nom: 'impact.com Brand API', base, catalogId: String(id), url: `${base}/Catalogs/${encodeURIComponent(id)}/Items` }
   };
 }
 
