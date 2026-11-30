@@ -1,7 +1,7 @@
 // Généré par tools/fetch-shopify-impact-prices.mjs — ne pas éditer.
 export const PRIX_BOUTIQUES = {
   "schema": "kifftech-prix-boutiques v2 — généré par tools/fetch-shopify-impact-prices.mjs. Ne jamais éditer à la main.",
-  "genere_le": "2026-11-30T08:13:32.538Z",
+  "genere_le": "2026-11-30T08:49:17.183Z",
   "sources": [
     {
       "nom": "impact.com Marketplace API",
@@ -9,34 +9,36 @@ export const PRIX_BOUTIQUES = {
       "url": "https://api.impact.com/Mediapartners/IRRpmAEiRPFk8354167AU9QhXS49prrgE1/Marketplace/Products.json",
       "typeCompte": "Mediapartners",
       "type": "impact",
-      "dateVerification": "2026-11-30T08:13:32.538Z"
+      "dateVerification": "2026-11-30T08:49:17.183Z"
     }
   ],
   "prix": {
     "kifftech-casque-bluetooth-anc": {
-      "montant": 34,
+      "montant": 23.14,
       "devise": "EUR",
       "source": "impact",
-      "titre": "Casque circum-auriculaire Bluetooth Philips TAH2020 avec ANC Profond",
-      "url": "https://www.joom.com/fr/products/6a99fa312e47f701e5b08c4c?currency=EUR&utm_productid=6a99fa312e47f701e5b08c4c&utm_freeze_token=eyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY1MjAzMDAsInIiOiJCRSIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjZhOTlmYTMxMmU0N2Y3MDFlNWIwOGM0YyIsInYiOiI2YTk5ZmEzMTJlNDdmN2Y0ZTViMDhjNTAiLCJjIjozNC4wfV19.HI8AsV6MVbnrsI_ONboQz5xWTT13M1nnYC3XbS7ooxUuOaviP270_9kC1f_eLUVXd7sNtKX1s0B5JCu_70lBkw&variant_id=6a99fa312e47f7f4e5b08c50&gsAttrs=eyJyZWdpb24iOiJCRSJ9&country=BE&utm_audienceid=advertising_web_impact_2d&utm_feed_id=865755734402262727&utm_feed_date=2026-11-29",
+      "titre": "Kopfhörer Bluetooth ANC Drahtlose Bluetooth-Kopfhörer LED Sichtbar Taktil Drahtloses Bluetooth-Headset TWS 16 Sprachen SportEarbud schwarz",
+      "url": "https://www.joom.com/de/products/667122ef406294011c81f59d?currency=EUR&utm_productid=667122ef406294011c81f59d&utm_freeze_token=eyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6IkVTMjU2In0.eyJleHAiOjE3OTY2MDY2NjYsInIiOiJBVCIsImMiOiJFVVIiLCJ2Ijp0cnVlLCJwcyI6W3sicCI6IjY2NzEyMmVmNDA2Mjk0MDExYzgxZjU5ZCIsInYiOiI2NjcxMjJlZjQwNjI5NDM2MWM4MWY1YTAiLCJjIjoyMy4xNH1dfQ.cbkql2PRU_RIl03AzH29DdJmcSwM6L8OlqIoQaFBT1ZBcHRScGE_wkyHf8PmeK60Q-fwtxs8607ZbgdVDR0A4Q&variant_id=667122ef406294361c81f5a0&gsAttrs=eyJyZWdpb24iOiJBVCJ9&country=AT&utm_audienceid=advertising_web_impact_2d&utm_feed_id=285098435550973237&utm_feed_date=2026-11-30",
       "dateVerification": "2026-11-30",
-      "description": "Casque circum-auriculaire Bluetooth Philips TAH2020 avec ANC Profond.Découvrez un son immersif avec le Philips TAH2020, le dernier modèle 2026 doté d'une suppression active du bruit profonde.. Ces écouteurs Bluetooth circum-auriculaires délivrent un son haute-fidélité, parfaits pour les jeux, la musique et les activités sportives.",
+      "description": "Kopfhörer Bluetooth ANC Drahtlose Bluetooth-Kopfhörer LED Sichtbar Taktil Drahtloses Bluetooth-Headset TWS 16 Sprachen SportEarbud schwarz.Merkmale: 1. Zweifache Rauschunterdrückung (ANC aktive Geräuschunterdrückung + ENC Anrufgeräuschunterdrückung) 2. Touchscreen + 13 Funktionen Musiksteuerung, Lautstärkeregelung, Umschalten des Rauschunterdrückungsmodus, Umschalten des Balancemodus, Weckereinstellung, Anpassung der Bildschirmhelligkeit, Umschalten zwischen 16 Sprachen, Umschalten des Hintergru",
       "images": [
-        "https://img.joomcdn.net/a4ce8eb075851be2d1afe8d0e9e93d928cb9e2ec_original.jpeg",
-        "https://img.joomcdn.net/48d857c9da705293b82b767c92b1df657505b54f_original.jpeg",
-        "https://img.joomcdn.net/64c01b0cc24b0910fe0e12a3a94747a4f36d9a0a_original.jpeg",
-        "https://img.joomcdn.net/a9e3f490609cf6f03873fc701fbf3b88e9e47400_original.jpeg",
-        "https://img.joomcdn.net/392feef7b808f1691a8874c08197e54965a32641_original.jpeg",
-        "https://img.joomcdn.net/80754db29092403d38a6dd48dce7b29a4f69f8dd_original.jpeg"
+        "https://img.joomcdn.net/b62286279a6509e56921a551f7965daf7ee996a8_original.jpeg",
+        "https://img.joomcdn.net/429ed6b2b8ad3580b597fbc40623a8e13750008f_original.jpeg",
+        "https://img.joomcdn.net/7316b8714bd312643ab17dc08774b13d63af254f_original.jpeg",
+        "https://img.joomcdn.net/0bbc5d36b39885120ffb21e375679c213987c7d7_original.jpeg",
+        "https://img.joomcdn.net/4acddaf8e41655a99828bb0cb0aaaf1babbc653b_original.jpeg",
+        "https://img.joomcdn.net/4d0d890bba7eccb75a21a7be0cc3cbff7fa79174_original.jpeg"
       ],
       "promotions": [],
-      "prixOriginal": 34,
+      "prixOriginal": 23.14,
       "reduction": 0,
       "marque": "Joom",
       "categorie": "electronics > audio > audio components > headphones & headsets",
-      "sku": "6a99fa312e47f701e5b08c4c",
+      "sku": "667122ef406294361c81f5a0",
       "programme": "Joom",
-      "confiance": 100
+      "confiance": 100,
+      "similaire": false,
+      "referenceExacte": false
     },
     "kifftech-clavier-bluetooth": {
       "montant": 9.5,
@@ -54,7 +56,9 @@ export const PRIX_BOUTIQUES = {
       "marque": "Joom",
       "sku": "670e3747acd17c535e8d9559",
       "programme": "Joom",
-      "confiance": 100
+      "confiance": 100,
+      "similaire": false,
+      "referenceExacte": false
     },
     "kifftech-souris-bluetooth": {
       "montant": 4.3,
@@ -72,7 +76,9 @@ export const PRIX_BOUTIQUES = {
       "marque": "Joom",
       "sku": "63b532b947074936164c6d0b",
       "programme": "Joom",
-      "confiance": 100
+      "confiance": 100,
+      "similaire": false,
+      "referenceExacte": false
     },
     "sony-dualsense-ps5": {
       "montant": 53.98,
@@ -93,7 +99,9 @@ export const PRIX_BOUTIQUES = {
       "categorie": "PlayStation 5",
       "sku": "100092142",
       "programme": "Joybuy",
-      "confiance": 100
+      "confiance": 100,
+      "similaire": false,
+      "referenceExacte": false
     },
     "kifftech-porte-smartphone-magnetique": {
       "montant": 6.99,
@@ -112,7 +120,31 @@ export const PRIX_BOUTIQUES = {
       "marque": "TikTok Shop FR",
       "sku": "1729942629604039273",
       "programme": "TikTok Shop FR",
-      "confiance": 100
+      "confiance": 100,
+      "similaire": false,
+      "referenceExacte": false
+    },
+    "kifftech-station-charge-magnetique-robot": {
+      "montant": 6.94,
+      "devise": "EUR",
+      "source": "impact",
+      "titre": "D02 3-in-1 Wireless Charging Station 15W Fast Charge Stand for Smartphone Apple Watch AirPods",
+      "url": "https://www.tvcmall.com/details/d02-3-in-1-wireless-charging-station-15w-fast-charge-stand-for-smartphone-apple-watch-airpods-sku6630001046a.html?c=EUR",
+      "dateVerification": "2026-11-30",
+      "description": "【Versatile Charging】This 3-in-1 wireless charging station is specially designed for Apple devices, supporting simultaneous charging of multiple devices including phones and watches.   【Fast Charging Technology】Equipped with QC3.0 fast charging protocol, it delivers a maximum output of 15W for phones, with a total power of 23W ensuring efficient charging for all connected devices.   【Wide Compatibility】The universal design is compatible with mainstream models, making it suitable for a variety of devices.   【Safe Charging】Features non-magnetic charging to ensure the safety of your devices during the charging process.   【Sleek Design】The D02 black model boasts a simple and business-like style, perfect for any professional setting.   Specifications:  Material: ABS Phone Output: 15W/10W/7.5W/5W Watch Output: 2.5W (Max) Input: 9V/3A Earphone Output: 3W (Max) Output Interface: Type-C Product Dimensions: 70*122*136mm",
+      "images": [
+        "https://unlogo-img.tvc-mall.com/logo/6630001046A.jpg"
+      ],
+      "promotions": [],
+      "prixOriginal": 6.94,
+      "reduction": 0,
+      "marque": "TVCMALL",
+      "categorie": "electronics > electronics accessories > power > power adapters & chargers",
+      "sku": "6630001046A",
+      "programme": "TVCMALL",
+      "confiance": 100,
+      "similaire": true,
+      "referenceExacte": false
     }
   }
 };
