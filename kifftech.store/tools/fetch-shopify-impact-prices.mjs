@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Récupère les prix des composants de packs depuis Shopify Admin API et impact.com,
-// puis écrit data/prix-boutiques.json avec la source, l'URL et la date de vérification.
+// Récupère les prix des composants de packs depuis Shopify et impact.com,
+// puis écrit data/prix-boutiques.json avec source, URL, description, images et date de vérification.
+// Impact.com est interrogé via le Product Marketplace partenaire, qui ne demande que
+// Account SID + Auth Token (aucun catalogue ni programme à rejoindre).
 // Les secrets ne sont jamais affichés : seuls des compteurs sont journalisés.
 
 import fs from 'node:fs/promises';
@@ -11,8 +13,8 @@ import { PRODUITS_PACK } from '../data/produits-pack.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SORTIE = path.resolve(HERE, '../data/prix-boutiques.json');
 const API_VERSION = process.env.SHOPIFY_API_VERSION || '2026-07';
-const IMPACT_ROLE = process.env.IMPACT_ROLE || 'Advertisers';
 const TIMEOUT_MS = 20000;
+const CHAMPS_IMPACT = ['description', 'images', 'promotions', 'prixOriginal', 'reduction', 'marque', 'categorie', 'sku', 'programme', 'confiance'];
 
 function normaliser(valeur) {
   return String(valeur ?? '')
@@ -132,6 +134,126 @@ async function prixShopify() {
   return { entrees: [], source: null };
 }
 
+// Les secrets fournis sont ceux d'un compte partenaire impact.com.
+// L'endpoint officiel qui lit produits, prix, descriptions et images sans identifiant
+// de catalogue est le Product Marketplace : /Mediapartners/{SID}/Marketplace/Products.json.
+// Un token peut interroger le marketplace même sans programme rejoint.
+
+const MOTS_IGNORES_IMPACT = new Set([
+  'kifftech', 'pour', 'avec', 'universel', 'universelle', 'nouveau', 'nouvelle'
+]);
+
+const SYNONYMES_IMPACT = Object.freeze({
+  manette: ['manette', 'controller', 'gamepad', 'pad'],
+  ps5: ['ps5', 'playstation 5', 'playstation'],
+  bluetooth: ['bluetooth', 'wireless', 'sans fil'],
+  smartphone: ['smartphone', 'telephone', 'phone', 'mobile'],
+  telephone: ['telephone', 'phone', 'smartphone', 'mobile'],
+  portable: ['portable', 'smartphone', 'telephone', 'phone'],
+  clavier: ['clavier', 'keyboard'],
+  souris: ['souris', 'mouse'],
+  silencieuse: ['silencieuse', 'silencieux', 'silent', 'quiet'],
+  casque: ['casque', 'headphone', 'headset'],
+  anc: ['anc', 'noise cancelling', 'reduction de bruit'],
+  charge: ['charge', 'charger', 'charging'],
+  station: ['station', 'dock', 'base'],
+  magnetique: ['magnetique', 'magnetic', 'magsafe'],
+  robot: ['robot', 'robotic'],
+  support: ['support', 'holder', 'mount'],
+  cadeau: ['cadeau', 'gift'],
+  antistress: ['antistress', 'anti stress', 'stress relief']
+});
+
+function jetonsImpact(valeur) {
+  return normaliser(valeur)
+    .split(' ')
+    .filter((jeton) => jeton && jeton.length > 2 && !MOTS_IGNORES_IMPACT.has(jeton));
+}
+
+function contientImpact(texte, expression) {
+  const valeur = normaliser(expression);
+  if (!valeur) return true;
+  return ` ${texte} `.includes(` ${valeur} `) || (valeur.includes(' ') && ` ${texte} `.includes(` ${valeur}`));
+}
+
+function texteOffreImpact(produit, offre) {
+  return normaliser([
+    offre.Name,
+    produit.Name,
+    offre.Description,
+    offre.Program?.Name,
+    produit.Manufacturer?.Name,
+    offre.Sku,
+    offre.CatalogItemId,
+    produit.Category?.Path,
+    ...(Array.isArray(produit.GlobalIdentifiers) ? produit.GlobalIdentifiers : [])
+  ].filter(Boolean).join(' '));
+}
+
+function scoreCorrespondanceImpact(composant, produit, offre) {
+  const jetons = jetonsImpact(composant.modele);
+  if (composant.marque && composant.marque !== 'KiffTech') jetons.push(normaliser(composant.marque));
+  if (!jetons.length) return 0;
+  const texte = texteOffreImpact(produit, offre);
+  const trouves = jetons.filter((jeton) =>
+    (SYNONYMES_IMPACT[jeton] || [jeton]).some((variante) => contientImpact(texte, variante))
+  ).length;
+  return trouves / jetons.length;
+}
+
+function meilleureOffreImpact(composant, donnees) {
+  const candidats = [];
+  for (const produit of donnees.Results || []) {
+    for (const offre of (Array.isArray(produit.Offers) ? produit.Offers : [])) {
+      const prix = montant(offre.CurrentPrice) ?? montant(produit.BestPrice);
+      if (prix === null) continue;
+      const score = scoreCorrespondanceImpact(composant, produit, offre);
+      // On n'affiche que les offres dont le nom/description correspond au composant.
+      if (score < 0.6) continue;
+      candidats.push({ produit, offre, prix, score });
+    }
+  }
+  candidats.sort((a, b) =>
+    b.score - a.score ||
+    a.prix - b.prix ||
+    Number(b.offre.RelationshipIndicator === 'JOINED') - Number(a.offre.RelationshipIndicator === 'JOINED')
+  );
+  return candidats[0] || null;
+}
+
+function entreeImpact(composant, produit, offre, prix, score, base) {
+  const titre = offre.Name || produit.Name || composant.modele;
+  const marque = offre.Program?.Name || produit.Manufacturer?.Name || composant.marque || '';
+  const url = offre.Url || offre.OriginalUrl || (offre.Uri ? `https://api.impact.com${offre.Uri}` : base);
+  const images = [offre.ImageUrl || produit.ImageUrl, ...(Array.isArray(offre.AdditionalImageUrls) ? offre.AdditionalImageUrls : [])].filter(Boolean);
+  const promotions = (Array.isArray(offre.Promotions) ? offre.Promotions : []).map((p) => ({
+    titre: p.Title || '',
+    code: p.RedemptionCode || '',
+    dates: [p.StartDate, p.EndDate].filter(Boolean).join('/'),
+    id: String(p.Id || '')
+  }));
+  const original = montant(offre.OriginalPrice);
+  const reduction = original && original > 0 ? Math.round((1 - prix / original) * 1000) / 10 : '';
+  return {
+    cle: [composant.id, offre.Sku, offre.CatalogItemId, titre, `${marque} ${titre}`, produit.Name]
+      .filter(Boolean).map(normaliser),
+    montant: prix,
+    devise: offre.Currency || produit.Currency || composant.devise || 'EUR',
+    titre,
+    url,
+    description: offre.Description || '',
+    images,
+    promotions,
+    prixOriginal: original,
+    reduction,
+    marque,
+    categorie: produit.Category?.Path || '',
+    sku: offre.Sku || offre.CatalogItemId || '',
+    programme: offre.Program?.Name || '',
+    confiance: Math.round(score * 100)
+  };
+}
+
 async function prixImpact() {
   const sid = process.env.IMPACT_ACCOUNT_SID;
   const token = process.env.IMPACT_AUTH_TOKEN;
@@ -140,59 +262,48 @@ async function prixImpact() {
     return { entrees: [], source: null };
   }
   const auth = `Basic ${Buffer.from(`${sid}:${token}`).toString('base64')}`;
-  const catalogueId = process.env.IMPACT_CATALOG_ID;
-  let base = null;
-  let id = catalogueId;
-  // Rôles officiels impact.com : Advertisers (marque), Mediapartners (partenaire), Agencies.
-  for (const role of [...new Set([IMPACT_ROLE, 'Advertisers', 'Mediapartners', 'Agencies'])]) {
-    const tentative = `https://api.impact.com/${role}/${encodeURIComponent(sid)}`;
-    try {
-      if (!id) {
-        for (const suffixe of ['/Catalogs?Status=ACTIVE', '/Catalogs']) {
-          const catalogues = await getJSON(`${tentative}${suffixe}`, { Authorization: auth });
-          const liste = catalogues.Catalogs || [];
-          if (liste.length) {
-            id = liste[0].Id;
-            console.log(`Impact : rôle ${role} — ${liste.length} catalogue(s) visible(s).`);
-            break;
-          }
-          if (suffixe === '/Catalogs') {
-            let programmes = 0;
-            try {
-              const campagnes = await getJSON(`${tentative}/Campaigns`, { Authorization: auth });
-              programmes = (campagnes.Campaigns || []).length;
-            } catch (e) {
-              programmes = -1;
-            }
-            console.log(`Impact : rôle ${role} — 0 catalogue visible, ${programmes < 0 ? 'programmes non consultables' : `${programmes} programme(s) rejoint(s)`}.`);
-          }
+  const base = `https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}/Marketplace/Products.json`;
+  // Les cadeaux anti-stress ont un prix interne fixe (10 €) : ils ne sont pas cherchés sur le marketplace.
+  const composants = PRODUITS_PACK.filter((c) => !c.id.startsWith('kifftech-antistress-'));
+  const entrees = [];
+  let requetes = 0;
+
+  for (const composant of composants) {
+    const termes = [
+      [composant.marque, composant.modele].filter((morceau) => morceau && morceau !== 'KiffTech').join(' '),
+      composant.modele
+    ].filter((terme, index, liste) => terme && liste.indexOf(terme) === index);
+
+    for (const terme of termes) {
+      const params = new URLSearchParams({
+        Terms: terme,
+        IncludeFacets: 'false',
+        GenerateTrackingLink: 'false',
+        InStockOnly: 'false'
+      });
+      try {
+        const donnees = await getJSON(`${base}?${params}`, { Authorization: auth });
+        requetes += 1;
+        const produits = Array.isArray(donnees.Results) ? donnees.Results : [];
+        const offres = produits.reduce((total, p) => total + (Array.isArray(p.Offers) ? p.Offers.length : 0), 0);
+        const choix = meilleureOffreImpact(composant, donnees);
+        if (choix) {
+          entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, base));
+          console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), 1 offer retenue.`);
+          break;
         }
-      } else {
-        // Un ID fourni suffit à valider le rôle.
-        await getJSON(`${tentative}/Catalogs/${encodeURIComponent(id)}/Items?PageSize=1`, { Authorization: auth });
+        console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s), aucune offre conforme.`);
+      } catch (erreur) {
+        console.log(`Impact Marketplace : requête « ${terme} » non utilisable (${erreur.message}).`);
       }
-      if (id) { base = tentative; break; }
-    } catch (erreur) {
-      console.log(`Impact : rôle ${role} non utilisable (${erreur.message}).`);
     }
   }
-  if (!base || !id) {
-    console.log('Impact : aucun catalogue exploitable trouvé.');
-    return { entrees: [], source: null };
-  }
-  const donnees = await getJSON(`${base}/Catalogs/${encodeURIComponent(id)}/Items`, { Authorization: auth });
-  const entrees = (donnees.Items || []).map((item) => ({
-    cle: [item.CatalogItemId, item.Name, item.Gtin, item.Manufacturer && `${item.Manufacturer} ${item.Name}`].filter(Boolean).map(normaliser),
-    montant: montant(item.CurrentPrice ?? item.Price ?? item.Money1),
-    devise: item.Currency || 'EUR',
-    titre: item.Name || item.CatalogItemId,
-    url: item.Uri ? `https://api.impact.com${item.Uri}` : `${base}/Catalogs/${encodeURIComponent(id)}/Items`
-  })).filter((entree) => entree.montant !== null);
 
-  console.log(`Impact : ${entrees.length} article(s) avec prix récupéré(s).`);
+  console.log(`Impact Marketplace : ${entrees.length}/${composants.length} composant(s) apparié(s), ${requetes} requête(s).`);
+  if (!entrees.length) return { entrees: [], source: null };
   return {
     entrees,
-    source: { nom: 'impact.com Brand API', base, catalogId: String(id), url: `${base}/Catalogs/${encodeURIComponent(id)}/Items` }
+    source: { nom: 'impact.com Marketplace API', base, url: base, typeCompte: 'Mediapartners' }
   };
 }
 
@@ -207,13 +318,18 @@ function resoudre(composants, entrees, nomSource) {
     const cles = [composant.id, composant.modele, `${composant.marque} ${composant.modele}`].map(normaliser);
     const entree = cles.map((cle) => index.get(cle)).find(Boolean);
     if (!entree) continue;
+    const complement = {};
+    for (const champ of CHAMPS_IMPACT) {
+      if (entree[champ] !== undefined && entree[champ] !== '') complement[champ] = entree[champ];
+    }
     resultat[composant.id] = {
       montant: entree.montant,
       devise: entree.devise,
       source: nomSource,
       titre: entree.titre,
       url: entree.url,
-      dateVerification: new Date().toISOString().slice(0, 10)
+      dateVerification: new Date().toISOString().slice(0, 10),
+      ...complement
     };
     trouves += 1;
   }
@@ -237,7 +353,7 @@ for (const [nom, charge] of [['shopify', prixShopify], ['impact', prixImpact]]) 
 }
 
 const contenu = {
-  schema: 'kifftech-prix-boutiques v1 — généré par tools/fetch-shopify-impact-prices.mjs. Ne jamais éditer à la main.',
+  schema: 'kifftech-prix-boutiques v2 — généré par tools/fetch-shopify-impact-prices.mjs. Ne jamais éditer à la main.',
   genere_le: maintenant,
   sources,
   prix
