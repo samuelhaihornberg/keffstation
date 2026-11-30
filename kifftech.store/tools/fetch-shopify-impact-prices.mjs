@@ -143,7 +143,8 @@ async function prixImpact() {
   const catalogueId = process.env.IMPACT_CATALOG_ID;
   let base = null;
   let id = catalogueId;
-  for (const role of [...new Set([IMPACT_ROLE, 'Brands', 'Advertisers'])]) {
+  // Rôles officiels impact.com : Advertisers (marque), Mediapartners (partenaire), Agencies.
+  for (const role of [...new Set([IMPACT_ROLE, 'Advertisers', 'Mediapartners', 'Agencies'])]) {
     const tentative = `https://api.impact.com/${role}/${encodeURIComponent(sid)}`;
     try {
       if (!id) {
