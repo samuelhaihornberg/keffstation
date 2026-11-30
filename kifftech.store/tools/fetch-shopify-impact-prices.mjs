@@ -320,6 +320,8 @@ async function prixImpact() {
   }
   const auth = `Basic ${Buffer.from(`${sid}:${token}`).toString('base64')}`;
   const base = `https://api.impact.com/Mediapartners/${encodeURIComponent(sid)}/Marketplace/Products.json`;
+  // L'Account SID ne doit jamais être écrit dans le dépôt : on publie une URL générique.
+  const baseAffichable = 'https://api.impact.com/Mediapartners/<AccountSID>/Marketplace/Products.json';
   // Les cadeaux anti-stress ont un prix interne fixe (10 €) : ils ne sont pas cherchés sur le marketplace.
   const composants = PRODUITS_PACK.filter((c) => !c.id.startsWith('kifftech-antistress-'));
   const entrees = [];
@@ -359,7 +361,7 @@ async function prixImpact() {
         const offres = produits.reduce((total, p) => total + (Array.isArray(p.Offers) ? p.Offers.length : 0), 0);
         const choix = exact ? premiereOffreEUR(donnees) : meilleureOffreImpact(cible, donnees);
         if (choix) {
-          entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, base, exact, estSimilaire));
+          entrees.push(entreeImpact(composant, choix.produit, choix.offre, choix.prix, choix.score, baseAffichable, exact, estSimilaire));
           const nature = estSimilaire ? ' offre similaire retenue' : exact ? ' référence fournie retenue' : ' offre retenue';
           console.log(`Impact Marketplace : « ${terme} » — ${produits.length} produit(s), ${offres} offre(s),${nature} ${Math.round(choix.score * 100)}%.`);
           break;
@@ -375,7 +377,7 @@ async function prixImpact() {
   if (!entrees.length) return { entrees: [], source: null };
   return {
     entrees,
-    source: { nom: 'impact.com Marketplace API', base, url: base, typeCompte: 'Mediapartners' }
+    source: { nom: 'impact.com Marketplace API', base: baseAffichable, url: baseAffichable, typeCompte: 'Mediapartners' }
   };
 }
 

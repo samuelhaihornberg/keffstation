@@ -1,15 +1,15 @@
 // Généré par tools/fetch-shopify-impact-prices.mjs — ne pas éditer.
 export const PRIX_BOUTIQUES = {
   "schema": "kifftech-prix-boutiques v2 — généré par tools/fetch-shopify-impact-prices.mjs. Ne jamais éditer à la main.",
-  "genere_le": "2026-11-30T08:49:17.183Z",
+  "genere_le": "2026-11-30T08:58:43.363Z",
   "sources": [
     {
       "nom": "impact.com Marketplace API",
-      "base": "https://api.impact.com/Mediapartners/IRRpmAEiRPFk8354167AU9QhXS49prrgE1/Marketplace/Products.json",
-      "url": "https://api.impact.com/Mediapartners/IRRpmAEiRPFk8354167AU9QhXS49prrgE1/Marketplace/Products.json",
+      "base": "https://api.impact.com/Mediapartners/<AccountSID>/Marketplace/Products.json",
+      "url": "https://api.impact.com/Mediapartners/<AccountSID>/Marketplace/Products.json",
       "typeCompte": "Mediapartners",
       "type": "impact",
-      "dateVerification": "2026-11-30T08:49:17.183Z"
+      "dateVerification": "2026-11-30T08:58:43.363Z"
     }
   ],
   "prix": {
