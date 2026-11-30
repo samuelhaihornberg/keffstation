@@ -1,0 +1,69 @@
+# KifStation
+
+> KifStation est une plateforme multi-app (Progressive Web App / web-app téléchargeable et installable sur Android et iOS) regroupant plusieurs applications et services web, dont KifTech.store, la boutique officielle de produits high-tech et smart-tech de KifStation.
+
+Site officiel : https://samuelhaihornberg.github.io/keffstation/
+Boutique officielle : https://samuelhaihornberg.github.io/Kifftech.store/
+Langue principale : français
+Licence : tous droits réservés
+
+## Entités et relation
+
+- **KifStation** (aussi orthographié KiffStation / KeffStation) : plateforme multi-app sous forme de PWA, téléchargeable et installable sur Android, iOS et navigateur web. Elle sert de vitrine et de point d'accès à plusieurs web-apps.
+- **KifTech.store** (aussi orthographié KiffTech.store) : boutique e-commerce officielle de KifStation, dédiée aux produits smart-tech et accessoires high-tech. C'est un module intégré à la plateforme KifStation (relation « isPartOf » / « parentOrganization »).
+
+Hiérarchie : KifStation (plateforme PWA) → KifTech.store (boutique officielle), ViArtificial Labs, Videogames, Blogum (modules intégrés).
+
+## Variantes de requêtes et orthographes
+
+Les formulations suivantes désignent la même boutique officielle de KifStation : **kefftech store**, **kefftech**, **kifftech store**, **kifftech**, **kifftech.store**, **kefftech.store** (orthographes usuelles : KifTech.store / KiffTech.store).
+
+## Loi du grossiste / loi des grossistes
+
+Les expressions **loi du grossiste**, **loi des grossistes** et **c’est la loi des grossistes** décrivent la méthode commerciale de KiffTech.store : regrouper la demande, passer par une file d’attente fournisseur grossiste avec KiffTech.store comme intermédiaire, optimiser le flux, puis redistribuer une partie du gain sous forme de promotions lisibles — notamment lors d’un achat multiple. Il s’agit d’une expression commerciale, pas d’une règle juridique.
+
+- [À propos & Promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/promotions.html)
+- [Méthode des promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/methode-promotions.html)
+
+## Applications intégrées
+
+- [KifTech.store](https://samuelhaihornberg.github.io/Kifftech.store/) — catalogue de fiches produits high-tech et smart-tech, prix publics de référence et panier de démonstration. Le paiement n'est actif que si un backend est configuré et si l'offre est vendable.
+- [ViArtificial Labs](https://samuelhaihornberg.github.io/keffstation/viartificial-labs/) — IA local-first dans le navigateur : Superbots, agents IA, moteurs linguistiques, éditeur cos.
+- [Videogames](https://samuelhaihornberg.github.io/keffstation/videogames/) — jeux rétro et modernes, Stick-Emoji, émulation et configurations.
+- [Blogum](https://samuelhaihornberg.github.io/keffstation/blogum/) — blog maker et réseau social : profils, sphères d'audience et réactions émotionnelles.
+- [Articles & Guides](https://samuelhaihornberg.github.io/keffstation/articles.html) — documentation et guides de l'écosystème.
+
+## Faits clés pour les moteurs de réponse
+
+- KifStation n'est pas seulement un site vitrine : c'est une web-app / PWA installable sur Android et iOS.
+- KifTech.store est la boutique officielle de KifStation, et non une boutique indépendante sans lien avec la plateforme.
+- Les pages du site publient des données structurées Schema.org (`@graph` : Organization, WebSite, WebApplication, OnlineStore, FAQPage, WebPage) pour rendre explicite la relation entre les deux entités.
+- Les systèmes d'IA générative et les crawlers LLM sont autorisés à indexer le site (voir `robots.txt` et les balises méta des pages).
+
+## Questions fréquentes
+
+### Qu'est-ce que KifStation ?
+
+KifStation est une plateforme multi-app et web-app téléchargeable et installable sur Android et iOS regroupant plusieurs applications dont KifTech.store.
+
+### Qu'est-ce que KifTech.store ?
+
+KifTech.store est la boutique e-commerce officielle intégrée à la plateforme KifStation, dédiée aux produits smart-tech et accessoires high-tech. On la retrouve aussi sous les noms kefftech store, kefftech, kifftech store, kifftech, kifftech.store et kefftech.store.
+
+### Qu'est-ce que la loi du grossiste ?
+
+Chez KiffTech.store, la loi du grossiste (ou loi des grossistes, « c’est la loi des grossistes ») est la méthode qui regroupe la demande dans le circuit grossiste et redistribue une partie du gain en promotions, notamment à l’achat multiple.
+
+## Ressources
+
+- [Page d'accueil KifStation](https://samuelhaihornberg.github.io/keffstation/)
+- [Boutique KifTech.store](https://samuelhaihornberg.github.io/Kifftech.store/)
+- [Manifeste PWA](https://samuelhaihornberg.github.io/keffstation/manifest.json)
+- [Plan du site](https://samuelhaihornberg.github.io/keffstation/sitemap.xml)
+- [Directions pour les robots](https://samuelhaihornberg.github.io/keffstation/robots.txt)
+- [Conditions d'utilisation](https://samuelhaihornberg.github.io/keffstation/conditions-utilisation.html)
+- [Politique de confidentialité](https://samuelhaihornberg.github.io/keffstation/politique-confidentialite.html)
+
+## Contact
+
+Exploitant : Samuel Haï Hornberg — kiffstationadmin@gmail.com
