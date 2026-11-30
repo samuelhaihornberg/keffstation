@@ -116,8 +116,11 @@
       // Ignorer si c'est un ancrage sur la même page
       if (href.startsWith('#')) return;
 
+      // Liens gérés par une interaction locale (carrousel, sélection d'app)
+      if (link.hasAttribute('data-no-transition')) return;
+
       // Ignorer si la touche Ctrl/Cmd est pressée (nouvel onglet)
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
       // Ignorer si l'élément a déjà un onclick (évite le double chargement)
       if (link.onclick || link.getAttribute('onclick')) return;

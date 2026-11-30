@@ -1,9 +1,8 @@
 /* ==========================================================================
-   KiffStation — vitrine minimale
-   - sélection de l'application affichée dans le cercle central
+   KiffStation — accueil spatial
+   - carrousel des quatre apps : œuf central, boutons en croix et flèches
    - ouverture du tiroir d'article de référence (contenu statique de index.html)
    - panneau de statistiques locales (window.KeffStats)
-   - miniature vidéo de l'en-tête
    ========================================================================== */
 (function () {
   'use strict';
@@ -13,52 +12,68 @@
       id: 'keftech',
       name: 'Keftech',
       mono: 'KT',
+      subtitle: 'Boutique smart-tech · Kifftech / GifTech',
       icon: './Logo%20KeffTech.png',
       alt: 'Logo Keftech',
-      color: '#1e6bff',
+      color: '#2f8bff',
       article: 'article-keftech',
-      href: './kifftech.store/'
+      href: './kifftech.store/',
+      text: "Keftech est la boutique smart-tech de KiffStation, aussi appelée Kifftech, Kifftech.store ou GifTech. Elle réunit un catalogue de produits suivis de 2020 à 2026 : stations de charge, câbles lumineux, casques de réalité virtuelle, smartphones et ordinateurs sélectionnés pour le quotidien comme pour le jeu. Les offres de lancement vont de −10 % à −25 %, et la liste d’attente des achats groupés permet de regrouper la demande pour déclencher de meilleures conditions. Chaque fiche met en avant les caractéristiques utiles, les médias vérifiés et la disponibilité réelle du produit, avec un panier de démonstration pour préparer sa commande sans mauvaise surprise. Un point d’entrée clair pour équiper son bureau, son salon ou sa configuration gaming."
     },
     {
       id: 'viartificial-labs',
       name: 'ViArtificial Labs',
       mono: 'VA',
+      subtitle: 'IA local-first · cos, SuperBots & BLM',
       icon: './Logo%20ViA.png',
       alt: 'Logo ViArtificial Labs',
       color: '#b84dff',
       article: 'article-viartificial-labs',
-      href: './viartificial-labs/'
+      href: './viartificial-labs/',
+      text: "ViArtificial Labs, aussi appelée Vie Artificielle, est l’écosystème d’intelligence artificielle local-first de KiffStation. Il rassemble le langage déclaratif Co/Cos, les ateliers cos-cockpit et cos-editor, les agents SuperBots et les Matrix Logic Blocks. L’idée directrice est simple : faire tourner les moteurs linguistiques, la tokenisation, les embeddings et la génération contrôlée directement dans le navigateur, sans dépendre d’un serveur d’inférence distant. Vous gardez ainsi la main sur vos données, vos modèles et vos circuits de décision. Les créateurs peuvent prototyper un agent, assembler un pipeline, tester un modèle local ou documenter une logique métier avec des blocs réutilisables. Un terrain de jeu sérieux pour comprendre et construire l’IA de demain, à votre rythme et selon vos propres règles."
     },
     {
       id: 'videogames',
       name: 'Videogames',
       mono: 'VG',
+      subtitle: 'Jeux, émulation & cloud gaming',
       icon: './Logo%20videogames%20keffstation.png',
       alt: 'Logo Videogames',
-      color: '#ff6b00',
+      color: '#ff7a18',
       article: 'article-videogames',
-      href: './videogames/'
+      href: './videogames/',
+      text: "Videogames est le pôle gaming de KiffStation, également écrit Video Games. Il rassemble un catalogue de jeux rétro, indépendants et grands titres, des ressources d’émulation pour console et PC, des repères sur le cloud gaming, des mods et des benchmarks. Chaque fiche aide à passer d’une envie de jeu à une configuration concrète : réglages d’émulateur, shaders, netplay, latence et débit des services cloud, gestion des mods ou mesure des FPS et du frametime. Les comparatifs de matériel et les conseils d’optimisation permettent de tirer le meilleur d’un PC, d’une console ou d’une manette. Que vous cherchiez une pépite rétro, un titre compétitif ou un moyen de jouer sans grosse machine, Videogames sert de point de départ clair et documenté."
     },
     {
       id: 'blogum',
       name: 'Blogum',
       mono: 'BL',
+      subtitle: 'Blog-forum social · sphères & votes',
       icon: './1794400646339.jpg',
       alt: 'Logo Blogum',
       color: '#ff3d9a',
       article: 'article-blogum',
-      href: './blogum/'
+      href: './blogum/',
+      text: "Blogum, aussi orthographié Blogom, est le réseau social hybride de KiffStation. Il combine un blog personnel et un forum communautaire dans un même espace, organisé en plusieurs sphères et en cercles relationnels. Chaque publication peut être adressée à l’audience de votre choix : famille, amis, relations professionnelles, connaissances ou passions communes. Les lecteurs réagissent avec des votes +1 / −1, ce qui fait remonter les contenus utiles et mesure l’intérêt d’un sujet sans algorithme opaque. Les profils évoluent selon le cercle qui les consulte, et les discussions restent reliées aux articles qui les ont déclenchées. Blogum défend un réseau social lisible, où l’on comprend qui voit quoi, où l’écrit garde sa place et où la conversation peut rester éditoriale plutôt que bruyante."
     }
   ];
 
-  var orb = document.getElementById('ks-orb');
-  var orbIcon = document.getElementById('ks-orb-icon');
-  var orbName = document.getElementById('ks-orb-name');
+  /* Ordre visuel de la croix : haut, droite, bas, gauche. */
+  var ORDER = ['keftech', 'blogum', 'viartificial-labs', 'videogames'];
+
+  var egg = document.getElementById('ks-egg');
+  var eggContent = document.getElementById('ks-egg-content');
+  var eggIcon = document.getElementById('ks-egg-icon');
+  var eggName = document.getElementById('ks-egg-name');
+  var eggSub = document.getElementById('ks-egg-sub');
+  var eggKicker = document.getElementById('ks-egg-kicker');
+  var eggText = document.getElementById('ks-egg-text');
+  var eggOpen = document.getElementById('ks-egg-open');
   var learnLink = document.getElementById('ks-learn');
   var prevBtn = document.getElementById('ks-prev');
   var nextBtn = document.getElementById('ks-next');
   var stage = document.getElementById('ks-stage');
-  var dockLinks = Array.prototype.slice.call(document.querySelectorAll('.ks-dock-app'));
+  var appLinks = Array.prototype.slice.call(document.querySelectorAll('.ks-app-btn'));
   var statsBtn = document.getElementById('ks-stats-btn');
 
   var sheet = document.getElementById('ks-sheet');
@@ -89,62 +104,103 @@
     img.alt = app.alt;
   }
 
-  function setApp(id, options) {
-    var index = 0;
+  function indexOf(id) {
     for (var i = 0; i < APPS.length; i++) {
-      if (APPS[i].id === id) { index = i; break; }
+      if (APPS[i].id === id) return i;
     }
+    return 0;
+  }
+
+  function setText(app) {
+    if (!eggText) return;
+    var p = eggText.querySelector('p');
+    if (!p) {
+      p = document.createElement('p');
+      eggText.appendChild(p);
+    }
+    p.textContent = app.text;
+    eggText.scrollTop = 0;
+  }
+
+  function setApp(id, options) {
+    var index = indexOf(id);
     current = index;
     var app = APPS[current];
 
-    if (orb) orb.style.setProperty('--ks-app', app.color);
-    setIcon(orbIcon, app);
-    if (orbName) orbName.textContent = app.name;
+    if (egg) egg.style.setProperty('--ks-app', app.color);
+    setIcon(eggIcon, app);
+    if (eggName) eggName.textContent = app.name;
+    if (eggSub) eggSub.textContent = app.subtitle;
+    if (eggKicker) {
+      var orderIndex = ORDER.indexOf(app.id);
+      var number = String(orderIndex + 1);
+      if (number.length < 2) number = '0' + number;
+      eggKicker.textContent = number + ' / 04 · KiffStation';
+    }
+    setText(app);
+
+    if (eggOpen) {
+      eggOpen.href = app.href;
+      eggOpen.setAttribute('aria-label', 'Ouvrir ' + app.name);
+      eggOpen.title = 'Ouvrir ' + app.name;
+    }
 
     if (learnLink) {
       learnLink.href = '#' + app.article;
-      learnLink.setAttribute('aria-label', 'En savoir plus sur ' + app.name);
+      learnLink.setAttribute('aria-label', 'Lire l’article de référence ' + app.name);
       learnLink.title = 'Lire l’article de référence ' + app.name;
     }
 
-    dockLinks.forEach(function (link) {
+    appLinks.forEach(function (link) {
       var active = link.getAttribute('data-app') === app.id;
       link.classList.toggle('is-active', active);
       if (active) {
-        link.setAttribute('data-active', 'true');
         link.setAttribute('aria-current', 'true');
       } else {
-        link.removeAttribute('data-active');
         link.removeAttribute('aria-current');
       }
     });
 
-    if (orb && !(options && options.silent)) {
-      orb.classList.remove('is-changing');
-      void orb.offsetWidth;
-      orb.classList.add('is-changing');
+    if (eggContent && !(options && options.silent)) {
+      eggContent.classList.remove('is-changing');
+      void eggContent.offsetWidth;
+      eggContent.classList.add('is-changing');
     }
 
     return app;
   }
 
   function step(delta) {
-    var next = (current + delta + APPS.length) % APPS.length;
-    setApp(APPS[next].id);
+    var position = ORDER.indexOf(APPS[current].id);
+    var nextId = ORDER[(position + delta + ORDER.length) % ORDER.length];
+    setApp(nextId);
   }
 
   if (prevBtn) prevBtn.addEventListener('click', function () { step(-1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { step(1); });
 
-  dockLinks.forEach(function (link) {
-    link.addEventListener('mouseenter', function () { setApp(link.getAttribute('data-app')); });
-    link.addEventListener('focus', function () { setApp(link.getAttribute('data-app')); });
+  appLinks.forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      if (event.defaultPrevented) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (typeof event.button === 'number' && event.button !== 0) return;
+      var id = link.getAttribute('data-app');
+      if (event.detail === 0) {
+        /* Activation clavier : on met à jour l'œuf puis on laisse le lien s'ouvrir. */
+        setApp(id, { silent: true });
+        return;
+      }
+      event.preventDefault();
+      setApp(id);
+    });
   });
 
   document.addEventListener('keydown', function (event) {
     if (sheet && sheet.classList.contains('is-open')) return;
-    var tag = (event.target && event.target.tagName) || '';
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (event.target && event.target.isContentEditable)) return;
+    var target = event.target;
+    var tag = (target && target.tagName) || '';
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (target && target.isContentEditable)) return;
+    if (target && target.closest && target.closest('.ks-egg-text')) return;
     if (event.key === 'ArrowLeft') { event.preventDefault(); step(-1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); step(1); }
   });
@@ -154,6 +210,7 @@
     var touchStartY = null;
     stage.addEventListener('touchstart', function (event) {
       if (!event.touches || event.touches.length !== 1) return;
+      if (event.target && event.target.closest && event.target.closest('.ks-egg-text')) return;
       touchStartX = event.touches[0].clientX;
       touchStartY = event.touches[0].clientY;
     }, { passive: true });
@@ -350,35 +407,6 @@
   }
 
   if (statsBtn) statsBtn.addEventListener('click', openStats);
-
-  var video = document.getElementById('ks-header-video');
-  var videoToggle = document.getElementById('ks-video-toggle');
-
-  function syncVideoButton() {
-    if (!video || !videoToggle) return;
-    var playing = !video.paused && !video.ended;
-    videoToggle.classList.toggle('is-playing', playing);
-    videoToggle.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    videoToggle.textContent = playing ? '❚❚' : '▶';
-    videoToggle.setAttribute('aria-label', playing ? 'Mettre la vidéo de présentation en pause' : 'Lire la vidéo de présentation');
-    videoToggle.title = playing ? 'Mettre la vidéo en pause' : 'Lire la vidéo de présentation';
-  }
-
-  if (video && videoToggle) {
-    videoToggle.addEventListener('click', function () {
-      if (video.paused || video.ended) {
-        var play = video.play();
-        if (play && typeof play.catch === 'function') play.catch(function () {});
-      } else {
-        video.pause();
-      }
-      syncVideoButton();
-    });
-    video.addEventListener('play', syncVideoButton);
-    video.addEventListener('pause', syncVideoButton);
-    video.addEventListener('ended', syncVideoButton);
-    syncVideoButton();
-  }
 
   window.addEventListener('hashchange', openFromHash);
 

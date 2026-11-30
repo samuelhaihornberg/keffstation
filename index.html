@@ -314,60 +314,92 @@
       <h1 class="ks-brand-name">KiffStation</h1>
     </a>
 
-    <div class="ks-header-video">
-      <video id="ks-header-video" poster="./header-poster.png" muted loop playsinline preload="metadata" aria-label="Vidéo de présentation de KiffStation">
-        <source src="./header.mp4" type="video/mp4">
-      </video>
-      <button class="ks-video-toggle" id="ks-video-toggle" type="button" aria-label="Lire la vidéo de présentation" aria-pressed="false" title="Lire la vidéo de présentation">▶</button>
-    </div>
-
     <div class="ks-header-actions">
-      <button class="ks-chip" id="ks-stats-btn" type="button" aria-label="Afficher les statistiques de KiffStation" aria-haspopup="dialog" aria-controls="ks-sheet" title="Statistiques de KiffStation">Stats</button>
-      <a class="ks-icon-btn" href="./articles.html" aria-label="Réseau KiffStation — articles et guides des applications" title="Réseau KiffStation — articles et guides">
+      <button class="ks-icon-btn ks-icon-btn--stats" id="ks-stats-btn" type="button" aria-label="Afficher les statistiques de KiffStation" aria-haspopup="dialog" aria-controls="ks-sheet" title="Statistiques de KiffStation">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="12" r="9"></circle>
-          <path d="M3 12h18M12 3c2.6 2.5 4 5.7 4 9s-1.4 6.5-4 9M12 3c-2.6 2.5-4 5.7-4 9s1.4 6.5 4 9"></path>
+          <defs>
+            <linearGradient id="ks-grad-stats" x1="3" y1="21" x2="21" y2="3" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#00ffa3"></stop>
+              <stop offset=".45" stop-color="#00d4ff"></stop>
+              <stop offset="1" stop-color="#ff3d9a"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="3.5" y="12.5" width="4.2" height="8" rx="1.4" fill="url(#ks-grad-stats)"></rect>
+          <rect x="9.9" y="7.5" width="4.2" height="13" rx="1.4" fill="url(#ks-grad-stats)"></rect>
+          <rect x="16.3" y="3.5" width="4.2" height="17" rx="1.4" fill="url(#ks-grad-stats)"></rect>
+        </svg>
+      </button>
+      <a class="ks-icon-btn ks-icon-btn--globe" href="./articles.html" aria-label="Réseau KiffStation — articles et guides des applications" title="Réseau KiffStation — articles et guides">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="ks-grad-globe" cx="35%" cy="28%" r="80%">
+              <stop offset="0" stop-color="#a8f7ff"></stop>
+              <stop offset=".45" stop-color="#22a7ff"></stop>
+              <stop offset="1" stop-color="#123a8a"></stop>
+            </radialGradient>
+          </defs>
+          <circle cx="12" cy="12" r="9" fill="url(#ks-grad-globe)"></circle>
+          <g fill="none" stroke="rgba(5,20,50,.55)" stroke-width="1">
+            <path d="M3 12h18M12 3c2.6 2.5 4 5.7 4 9s-1.4 6.5-4 9M12 3c-2.6 2.5-4 5.7-4 9s1.4 6.5 4 9"></path>
+          </g>
+          <ellipse cx="9" cy="8" rx="3.4" ry="2.1" fill="rgba(255,255,255,.42)" transform="rotate(-28 9 8)"></ellipse>
         </svg>
       </a>
     </div>
   </header>
 
   <main class="ks-stage" id="ks-stage">
-    <section class="ks-hero" id="ks-hero" aria-label="Application sélectionnée">
-      <div class="ks-orb" id="ks-orb">
-        <div class="ks-orb-inner">
-          <img class="ks-orb-icon" id="ks-orb-icon" src="./Logo%20KeffTech.png" alt="Logo Keftech" width="94" height="94" loading="eager" decoding="async">
-          <h2 class="ks-orb-name" id="ks-orb-name" aria-live="polite" aria-atomic="true">Keftech</h2>
-          <a class="ks-learn" id="ks-learn" href="#article-keftech" aria-label="En savoir plus sur Keftech" aria-haspopup="dialog" aria-controls="ks-sheet" title="Lire l'article de référence Keftech">En savoir plus</a>
-          <span class="ks-badge">4 APPS</span>
-        </div>
+    <section class="ks-system" id="ks-hero" aria-label="Les quatre applications KiffStation">
+      <div class="ks-rings" aria-hidden="true">
+        <span class="ks-ring ks-ring--outer"></span>
+        <span class="ks-ring ks-ring--inner"></span>
       </div>
 
-      <button class="ks-arrow ks-arrow-prev" id="ks-prev" type="button" aria-label="Application précédente" title="Application précédente">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"></path></svg>
-      </button>
-      <button class="ks-arrow ks-arrow-next" id="ks-next" type="button" aria-label="Application suivante" title="Application suivante">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"></path></svg>
-      </button>
+      <a class="ks-app-btn ks-app-btn--top is-active" href="./kifftech.store/" data-no-transition data-app="keftech" aria-current="true" aria-label="Keftech — boutique smart-tech de KiffStation" title="Keftech — sélectionner (Ctrl+clic pour ouvrir)">
+        <span class="ks-app-mono" aria-hidden="true">KT</span>
+      </a>
+
+      <div class="ks-app-cluster ks-app-cluster--left">
+        <button class="ks-step" id="ks-prev" type="button" aria-label="Application précédente" title="Application précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"></path></svg>
+        </button>
+        <a class="ks-app-btn ks-app-btn--word" href="./videogames/" data-no-transition data-app="videogames" aria-label="Videogames — jeux, émulation et cloud gaming" title="Videogames — sélectionner (Ctrl+clic pour ouvrir)">
+          <span class="ks-app-word" aria-hidden="true">Videogames</span>
+        </a>
+      </div>
+
+      <div class="ks-app-cluster ks-app-cluster--right">
+        <a class="ks-app-btn ks-app-btn--word" href="./blogum/" data-no-transition data-app="blogum" aria-label="Blogum — réseau social blog et forum" title="Blogum — sélectionner (Ctrl+clic pour ouvrir)">
+          <span class="ks-app-word ks-app-word--lower" aria-hidden="true">blogum</span>
+        </a>
+        <button class="ks-step" id="ks-next" type="button" aria-label="Application suivante" title="Application suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+
+      <a class="ks-app-btn ks-app-btn--bottom" href="./viartificial-labs/" data-no-transition data-app="viartificial-labs" aria-label="ViArtificial Labs — écosystème IA local-first" title="ViArtificial Labs — sélectionner (Ctrl+clic pour ouvrir)">
+        <span class="ks-app-mono" aria-hidden="true">VA</span>
+      </a>
+
+      <div class="ks-egg" id="ks-egg">
+        <div class="ks-egg-content" id="ks-egg-content">
+          <div class="ks-egg-icon-wrap">
+            <img class="ks-egg-icon" id="ks-egg-icon" src="./Logo%20KeffTech.png" alt="Logo Keftech" width="72" height="72" loading="eager" decoding="async">
+          </div>
+          <p class="ks-egg-kicker" id="ks-egg-kicker">01 / 04 · KiffStation</p>
+          <h2 class="ks-egg-title" id="ks-egg-name" aria-live="polite" aria-atomic="true">Keftech</h2>
+          <p class="ks-egg-sub" id="ks-egg-sub">Boutique smart-tech · Kifftech / GifTech</p>
+          <div class="ks-egg-text" id="ks-egg-text" tabindex="0" aria-label="Présentation de l’application sélectionnée">
+            <p>Keftech est la boutique smart-tech de KiffStation, aussi appelée Kifftech, Kifftech.store ou GifTech. Elle réunit un catalogue de produits suivis de 2020 à 2026 : stations de charge, câbles lumineux, casques de réalité virtuelle, smartphones et ordinateurs sélectionnés pour le quotidien comme pour le jeu. Les offres de lancement vont de −10 % à −25 %, et la liste d’attente des achats groupés permet de regrouper la demande pour déclencher de meilleures conditions. Chaque fiche met en avant les caractéristiques utiles, les médias vérifiés et la disponibilité réelle du produit, avec un panier de démonstration pour préparer sa commande sans mauvaise surprise.</p>
+          </div>
+          <div class="ks-egg-actions">
+            <a class="ks-egg-open" id="ks-egg-open" href="./kifftech.store/" aria-label="Ouvrir Keftech" title="Ouvrir Keftech">Ouvrir</a>
+            <a class="ks-learn" id="ks-learn" href="#article-keftech" aria-label="Lire l’article de référence Keftech" aria-haspopup="dialog" aria-controls="ks-sheet" title="Lire l’article de référence Keftech">Article</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-
-  <nav class="ks-dock" aria-label="Les quatre applications KiffStation">
-    <div class="ks-dock-pill">
-      <a class="ks-dock-app is-active" href="./kifftech.store/" data-app="keftech" aria-label="Keftech — ouvrir la boutique smart-tech de KiffStation" title="Keftech — boutique smart-tech (Kifftech, GifTech)">
-        <span class="ks-dock-mono" aria-hidden="true">KT</span>
-      </a>
-      <a class="ks-dock-app" href="./viartificial-labs/" data-app="viartificial-labs" aria-label="ViArtificial Labs — ouvrir l'écosystème IA local-first" title="ViArtificial Labs — IA, cos, SuperBots et BLM">
-        <span class="ks-dock-mono" aria-hidden="true">VA</span>
-      </a>
-      <a class="ks-dock-app" href="./videogames/" data-app="videogames" aria-label="Videogames — ouvrir le catalogue jeux, émulation et cloud gaming" title="Videogames — jeux, émulation, cloud gaming, mods et benchmarks">
-        <span class="ks-dock-mono ks-dock-mono--word" aria-hidden="true">Videogames</span>
-      </a>
-      <a class="ks-dock-app" href="./blogum/" data-app="blogum" aria-label="Blogum — ouvrir le réseau social blog et forum" title="Blogum — blog-forum social, sphères et votes">
-        <span class="ks-dock-mono ks-dock-mono--word" aria-hidden="true">blogum</span>
-      </a>
-    </div>
-  </nav>
 
   <!-- Catalogue statique : présent dès le premier chargement pour les moteurs de recherche classiques et IA. -->
   <section class="sr-only" id="catalogue-applications" aria-label="Catalogue des applications KiffStation">
