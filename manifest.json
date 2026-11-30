@@ -1,12 +1,12 @@
 {
   "name": "KiffStation",
   "short_name": "KiffStation",
-  "description": "KiffStation est une vitrine multi-apps qui réunit notamment KiffTech (démonstration de boutique high-tech), ViArtificial Labs, Videogames et Blogum.",
+  "description": "KiffStation réunit quatre applications : Keftech (boutique smart-tech, aussi Kifftech / GifTech), ViArtificial Labs (IA local-first, cos, SuperBots, BLM), Videogames (jeux, émulation, cloud gaming) et Blogum (blog-forum social).",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#070816",
-  "theme_color": "#070816",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
   "icons": [
     {
       "src": "https://samuelhaihornberg.github.io/keffstation/logo%20kiffstation.png",
@@ -23,7 +23,14 @@
   },
   "shortcuts": [
     {
-      "name": "ViArtificial labs",
+      "name": "Keftech",
+      "short_name": "Keftech",
+      "description": "Boutique smart-tech — Kifftech, GifTech",
+      "url": "./kifftech.store/",
+      "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle'%3E🛍️%3C/text%3E%3C/svg%3E" }]
+    },
+    {
+      "name": "ViArtificial Labs",
       "short_name": "ViArtificial",
       "description": "cos, SuperBots, BLM, BLSM",
       "url": "./viartificial-labs/",
@@ -32,9 +39,16 @@
     {
       "name": "Videogames",
       "short_name": "Videogames",
-      "description": "Jeux & emulation",
+      "description": "Jeux, émulation et cloud gaming",
       "url": "./videogames/",
       "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle'%3E🎮%3C/text%3E%3C/svg%3E" }]
+    },
+    {
+      "name": "Blogum",
+      "short_name": "Blogum",
+      "description": "Blog-forum social, sphères et votes",
+      "url": "./blogum/",
+      "icons": [{ "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='65' font-size='60' text-anchor='middle'%3E📝%3C/text%3E%3C/svg%3E" }]
     }
   ]
 }

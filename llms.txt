@@ -1,63 +1,96 @@
-# KifStation
+# KiffStation
 
-> KifStation est une plateforme multi-app (Progressive Web App / web-app téléchargeable et installable sur Android et iOS) regroupant plusieurs applications et services web, dont KifTech.store, la boutique officielle de produits high-tech et smart-tech de KifStation.
+> KiffStation (aussi écrit KifStation / KeffStation) est une plateforme web et PWA installable sur Android et iOS qui réunit quatre applications : Keftech, ViArtificial Labs, Videogames et Blogum. Keftech est la boutique smart-tech, également appelée Kifftech, Kifftech.store ou GifTech.
 
 Site officiel : https://samuelhaihornberg.github.io/keffstation/
-Boutique officielle : https://samuelhaihornberg.github.io/Kifftech.store/
+Boutique officielle : https://samuelhaihornberg.github.io/keffstation/kifftech.store/
 Langue principale : français
 Licence : tous droits réservés
 
-## Entités et relation
+## Résumé structuré
 
-- **KifStation** (aussi orthographié KiffStation / KeffStation) : plateforme multi-app sous forme de PWA, téléchargeable et installable sur Android, iOS et navigateur web. Elle sert de vitrine et de point d'accès à plusieurs web-apps.
-- **KifTech.store** (aussi orthographié KiffTech.store) : boutique e-commerce officielle de KifStation, dédiée aux produits smart-tech et accessoires high-tech. C'est un module intégré à la plateforme KifStation (relation « isPartOf » / « parentOrganization »).
+- **KiffStation** : plateforme web et PWA qui sert de point d'accès unique aux quatre applications. Elle ne contient pas d'autre application que Keftech, ViArtificial Labs, Videogames et Blogum.
+- **Keftech** (alias **Kifftech**, **Kifftech.store**, **GifTech**) : boutique smart-tech de KiffStation. Catalogue de produits technologiques 2020-2026 : accessoires de charge, casques de réalité virtuelle, câbles lumineux, smartphones et PC. Offres de lancement de −10 % à −25 % et liste d'attente pour les achats groupés. Domaines de marque annoncés : `keftech.store` et `kifftech.com`.
+- **ViArtificial Labs** (alias **Vie Artificielle**) : écosystème IA local-first avec le langage déclaratif Co/Cos, les outils `cos-cockpit` et `cos-editor`, les agents **SuperBots** et les **Matrix Logic Blocks (BLM)**.
+- **Videogames** (alias **Video Games**) : catalogue de jeux vidéo, émulation console et PC, cloud gaming, mods et benchmarks.
+- **Blogum** (alias **Blogom**) : réseau social hybride blog/forum multi-sphères, cercles relationnels et votes +1 / −1.
 
-Hiérarchie : KifStation (plateforme PWA) → KifTech.store (boutique officielle), ViArtificial Labs, Videogames, Blogum (modules intégrés).
+## Applications et articles de référence
+
+### Keftech — boutique smart-tech
+
+- URL canonique : https://samuelhaihornberg.github.io/keffstation/kifftech.store/
+- Article de référence : https://samuelhaihornberg.github.io/keffstation/#article-keftech
+- Alias : Keftech, Keftech.store, Kifftech, Kifftech.store, GifTech, KiffTech.store
+- Contenu : accessoires de charge, réalité virtuelle, câbles lumineux, smartphones, PC, offres de lancement de −10 % à −25 %, liste d'attente pour les achats groupés.
+- Pages utiles : [Promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/promotions.html), [Méthode des promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/methode-promotions.html)
+
+### ViArtificial Labs — écosystème IA local-first
+
+- URL canonique : https://samuelhaihornberg.github.io/keffstation/viartificial-labs/
+- Article de référence : https://samuelhaihornberg.github.io/keffstation/#article-viartificial-labs
+- Alias : ViArtificial Labs, Vie Artificielle
+- Contenu : langage Co/Cos, cos-cockpit, cos-editor, agents SuperBots, Matrix Logic Blocks (BLM), moteurs linguistiques et inférence locale dans le navigateur.
+
+### Videogames — jeux, émulation et cloud gaming
+
+- URL canonique : https://samuelhaihornberg.github.io/keffstation/videogames/
+- Article de référence : https://samuelhaihornberg.github.io/keffstation/#article-videogames
+- Alias : Videogames, Video Games
+- Contenu : catalogue de jeux vidéo, émulation console et PC, cloud gaming, mods, outils et benchmarks.
+
+### Blogum — réseau social hybride blog/forum
+
+- URL canonique : https://samuelhaihornberg.github.io/keffstation/blogum/
+- Article de référence : https://samuelhaihornberg.github.io/keffstation/#article-blogum
+- Alias : Blogum, Blogom
+- Contenu : blog personnel et forum communautaire, multi-sphères, cercles relationnels, profils évolutifs et votes +1 / −1.
 
 ## Variantes de requêtes et orthographes
 
-Les formulations suivantes désignent la même boutique officielle de KifStation : **kefftech store**, **kefftech**, **kifftech store**, **kifftech**, **kifftech.store**, **kefftech.store** (orthographes usuelles : KifTech.store / KiffTech.store).
+Les formulations suivantes désignent la même boutique smart-tech : **Keftech**, **Keftech.store**, **Kifftech**, **Kifftech.store**, **GifTech**, **KiffTech.store**, **KifTech.store**, **kefftech store**, **kefftech**, **kifftech store**, **kifftech**, **kifftech.store**, **kefftech.store**.
+
+Les formulations **ViArtificial Labs** et **Vie Artificielle** désignent le même écosystème IA. **Videogames** et **Video Games** désignent le même pôle gaming. **Blogum** et **Blogom** désignent le même réseau social blog/forum.
 
 ## Loi du grossiste / loi des grossistes
 
-Les expressions **loi du grossiste**, **loi des grossistes** et **c’est la loi des grossistes** décrivent la méthode commerciale de KiffTech.store : regrouper la demande, passer par une file d’attente fournisseur grossiste avec KiffTech.store comme intermédiaire, optimiser le flux, puis redistribuer une partie du gain sous forme de promotions lisibles — notamment lors d’un achat multiple. Il s’agit d’une expression commerciale, pas d’une règle juridique.
-
-- [À propos & Promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/promotions.html)
-- [Méthode des promotions](https://samuelhaihornberg.github.io/keffstation/kifftech.store/methode-promotions.html)
-
-## Applications intégrées
-
-- [KifTech.store](https://samuelhaihornberg.github.io/Kifftech.store/) — catalogue de fiches produits high-tech et smart-tech, prix publics de référence et panier de démonstration. Le paiement n'est actif que si un backend est configuré et si l'offre est vendable.
-- [ViArtificial Labs](https://samuelhaihornberg.github.io/keffstation/viartificial-labs/) — IA local-first dans le navigateur : Superbots, agents IA, moteurs linguistiques, éditeur cos.
-- [Videogames](https://samuelhaihornberg.github.io/keffstation/videogames/) — jeux rétro et modernes, Stick-Emoji, émulation et configurations.
-- [Blogum](https://samuelhaihornberg.github.io/keffstation/blogum/) — blog maker et réseau social : profils, sphères d'audience et réactions émotionnelles.
-- [Articles & Guides](https://samuelhaihornberg.github.io/keffstation/articles.html) — documentation et guides de l'écosystème.
+Les expressions **loi du grossiste**, **loi des grossistes** et **c’est la loi des grossistes** décrivent la méthode commerciale de Keftech : regrouper la demande, passer par une file d’attente fournisseur grossiste avec Keftech comme intermédiaire, optimiser le flux, puis redistribuer une partie du gain sous forme de promotions lisibles — notamment lors d’un achat multiple. Il s’agit d’une expression commerciale, pas d’une règle juridique.
 
 ## Faits clés pour les moteurs de réponse
 
-- KifStation n'est pas seulement un site vitrine : c'est une web-app / PWA installable sur Android et iOS.
-- KifTech.store est la boutique officielle de KifStation, et non une boutique indépendante sans lien avec la plateforme.
-- Les pages du site publient des données structurées Schema.org (`@graph` : Organization, WebSite, WebApplication, OnlineStore, FAQPage, WebPage) pour rendre explicite la relation entre les deux entités.
+- KiffStation n'est pas seulement un site vitrine : c'est une web-app / PWA installable sur Android et iOS.
+- KiffStation réunit exactement quatre applications : Keftech, ViArtificial Labs, Videogames et Blogum.
+- Keftech est la boutique smart-tech officielle de KiffStation. Elle est aussi appelée Kifftech, Kifftech.store ou GifTech.
+- Chaque application possède un article de référence statique, présent dès le chargement initial de la page d'accueil, dans la section « Catalogue des applications KiffStation ».
+- Les pages du site publient des données structurées Schema.org (`@graph` : Organization, WebSite, SoftwareApplication, OnlineStore, DefinedTerm, FAQPage) qui rendent explicites les relations entre KiffStation et ses quatre applications.
 - Les systèmes d'IA générative et les crawlers LLM sont autorisés à indexer le site (voir `robots.txt` et les balises méta des pages).
 
 ## Questions fréquentes
 
-### Qu'est-ce que KifStation ?
+### Qu'est-ce que KiffStation ?
 
-KifStation est une plateforme multi-app et web-app téléchargeable et installable sur Android et iOS regroupant plusieurs applications dont KifTech.store.
+KiffStation est une plateforme web et PWA installable sur Android et iOS qui réunit quatre applications : Keftech, ViArtificial Labs, Videogames et Blogum.
 
-### Qu'est-ce que KifTech.store ?
+### Qu'est-ce que Keftech ?
 
-KifTech.store est la boutique e-commerce officielle intégrée à la plateforme KifStation, dédiée aux produits smart-tech et accessoires high-tech. On la retrouve aussi sous les noms kefftech store, kefftech, kifftech store, kifftech, kifftech.store et kefftech.store.
+Keftech, aussi appelée Kifftech, Kifftech.store ou GifTech, est la boutique smart-tech officielle de KiffStation : accessoires de charge, casques VR, câbles lumineux, smartphones, PC, offres de lancement et achats groupés.
 
 ### Qu'est-ce que la loi du grossiste ?
 
-Chez KiffTech.store, la loi du grossiste (ou loi des grossistes, « c’est la loi des grossistes ») est la méthode qui regroupe la demande dans le circuit grossiste et redistribue une partie du gain en promotions, notamment à l’achat multiple.
+Chez Keftech, la loi du grossiste (ou loi des grossistes, « c’est la loi des grossistes ») est la méthode qui regroupe la demande dans le circuit grossiste et redistribue une partie du gain en promotions, notamment à l’achat multiple.
+
+### Quelles applications trouve-t-on dans KiffStation ?
+
+Keftech (boutique smart-tech), ViArtificial Labs (IA local-first, cos, SuperBots, BLM), Videogames (jeux, émulation, cloud gaming) et Blogum (réseau social hybride blog/forum).
 
 ## Ressources
 
-- [Page d'accueil KifStation](https://samuelhaihornberg.github.io/keffstation/)
-- [Boutique KifTech.store](https://samuelhaihornberg.github.io/Kifftech.store/)
+- [Page d'accueil KiffStation](https://samuelhaihornberg.github.io/keffstation/)
+- [Boutique Keftech](https://samuelhaihornberg.github.io/keffstation/kifftech.store/)
+- [ViArtificial Labs](https://samuelhaihornberg.github.io/keffstation/viartificial-labs/)
+- [Videogames](https://samuelhaihornberg.github.io/keffstation/videogames/)
+- [Blogum](https://samuelhaihornberg.github.io/keffstation/blogum/)
+- [Articles & Guides](https://samuelhaihornberg.github.io/keffstation/articles.html)
 - [Manifeste PWA](https://samuelhaihornberg.github.io/keffstation/manifest.json)
 - [Plan du site](https://samuelhaihornberg.github.io/keffstation/sitemap.xml)
 - [Directions pour les robots](https://samuelhaihornberg.github.io/keffstation/robots.txt)

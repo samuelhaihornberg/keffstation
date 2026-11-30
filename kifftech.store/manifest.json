@@ -1,7 +1,7 @@
 {
-  "name": "KiffTech",
-  "short_name": "KiffTech",
-  "description": "Démonstration de boutique high-tech : catalogue fictif, sans paiement ni commande réelle.",
+  "name": "Keftech",
+  "short_name": "Keftech",
+  "description": "Keftech (aussi Kifftech, Kifftech.store ou GifTech) : boutique smart-tech de KiffStation — accessoires de charge, VR, câbles lumineux, smartphones, PC, offres de lancement et achats groupés.",
   "start_url": "./",
   "scope": "./",
   "id": "./",
