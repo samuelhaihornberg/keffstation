@@ -108,10 +108,11 @@
     register: register, registerFn: registerFn, block: register, connect: connect, on: on, off: off, emit: emit,
     call: call, run: run, parse: parse, toJS: toJS,
     functions: functions, values: values, attributes: attributes, tasks: tasks, patterns: patterns, blocks: blocks, connections: connections, listeners: listeners,
-    setValue: setValue, getValue: getValue,
-    // Alias exact C1↔P1 : C1 est une fonction appelable, P1 une valeur/élément/attribut.
-    C1: function (data) { return call('C1', data); }, P1: function () { return values.P1; }
+    setValue: setValue, getValue: getValue
   };
+  // C1/P1 ne sont pas des raccourcis cachés : C1 expose la vraie JS enregistrée, P1 la valeur réelle.
+  Object.defineProperty(api, 'C1', { enumerable: true, get: function () { return functions.C1 || null; } });
+  Object.defineProperty(api, 'P1', { enumerable: true, get: function () { return values.P1; } });
   global.CosEvents = api; global.COSConnect = api; global.CosConnect = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : global);
