@@ -1,5 +1,5 @@
 // src/cos-mini.js — COS Mini : bibliothèque ultra courte de COS.
-// <cos><co>A1->B2</co></cos> + <script_LANG(A1)>code</script_LANG(A1)>.
+// <cos>A1->B2</cos> + <script_LANG(A1)>code</script_LANG(A1)>.
 // Blocs multi-langages connectés par IDs alphanumériques ; rien n'est exécuté caché.
 'use strict';
 (function (global) {

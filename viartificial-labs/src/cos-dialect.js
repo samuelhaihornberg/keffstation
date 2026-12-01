@@ -101,7 +101,7 @@
       acyclic: graph.acyclic,
       defs: graph.defs || {},
       smartBanner: /id=["']smartBanner["']/.test(source),
-      preserves: ['<attribut>', '<fonction>', '<co>', '<cos>', 'data-cos', 'script_*', 'script_Alphanumerotation(aconnecter)', 'BLM', 'BLLM', 'Co/Cos', 'HTML', 'CSS', 'JS'],
+      preserves: ['<attribut>', '<fonction>', '<cos>', 'data-cos', 'script_*', 'script_Alphanumerotation(aconnecter)', 'BLM', 'BLLM', 'Co/Cos', 'HTML', 'CSS', 'JS'],
       cosMini: !!COSMini,
       cosAlnum: !!global.CosAlnum
     };
@@ -122,7 +122,7 @@
     (g.blocks || []).forEach(function (b) {
       lines.push('  <script_' + String(b.language || 'TXT').toUpperCase() + '(' + b.id + ')>' + (b.code || '') + '</script_' + String(b.language || 'TXT').toUpperCase() + '(' + b.id + ')>');
     });
-    (g.links || []).forEach(function (l) { lines.push('  <co> ' + l.from + '->' + l.to + ' </co>'); });
+    (g.links || []).forEach(function (l) { lines.push('  ' + l.from + '->' + l.to); });
     lines.push('</cos>'); return lines.join('\n');
   }
 

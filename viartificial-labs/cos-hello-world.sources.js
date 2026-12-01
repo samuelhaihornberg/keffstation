@@ -187,14 +187,14 @@ window.COS_SOURCES = Object.freeze({
 	</div>
 
 	<cos>
-		<co> BTN1 ↔️ JS1 </co>
-		<co> BTN1 ↔️ FX1 </co>
-		<co> BTN1 ↔️ AU1 </co>
-		<co> JS1 ↔️ C1 </co>
-		<co> C1 ↔️ BODY1 </co>
-		<co> C1 ↔️ BOX1 </co>
-		<co> C1 ↔️ H1 </co>
-		<co> C1 ↔️ P1 </co>
+		 BTN1 ↔️ JS1
+		 BTN1 ↔️ FX1
+		 BTN1 ↔️ AU1
+		 JS1 ↔️ C1
+		 C1 ↔️ BODY1
+		 C1 ↔️ BOX1
+		 C1 ↔️ H1
+		 C1 ↔️ P1
 	</cos>
 
 	<script>
@@ -255,14 +255,14 @@ window.COS_SOURCES = Object.freeze({
 </html>
 `,
 	cosBlock: `<cos>
-		<co> BTN1 ↔️ JS1 </co>
-		<co> BTN1 ↔️ FX1 </co>
-		<co> BTN1 ↔️ AU1 </co>
-		<co> JS1 ↔️ C1 </co>
-		<co> C1 ↔️ BODY1 </co>
-		<co> C1 ↔️ BOX1 </co>
-		<co> C1 ↔️ H1 </co>
-		<co> C1 ↔️ P1 </co>
+		 BTN1 ↔️ JS1
+		 BTN1 ↔️ FX1
+		 BTN1 ↔️ AU1
+		 JS1 ↔️ C1
+		 C1 ↔️ BODY1
+		 C1 ↔️ BOX1
+		 C1 ↔️ H1
+		 C1 ↔️ P1
 	</cos>
 `
 	,smartBanner: SMART_BANNER_HTML
