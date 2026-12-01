@@ -255,7 +255,11 @@
       editorClassic.addEventListener('keydown', handleTab);
       editorClassic.addEventListener('input', function () {
         window.CosCockpitContext.htmlCode = editorClassic.value;
-        window.CosCockpitContext.updatePreview();
+        // Version V1 : plus lourde mais plus réactive. V2 expérimentale : COSMini/CosAlnum léger, sans COS dans HTML classique.
+      window.COS_COCKPIT_VERSION = 'V1';
+      window.COS_COCKPIT_V1 = { name: 'V1', classic: htmlCode, cos: htmlCosCode, reactive: true };
+      window.COS_COCKPIT_V2 = { name: 'V2', engine: 'COSMini+CosAlnum+COSConnect', classicNoCos: true, cosMini: !!window.COSMini, cosAlnum: !!window.CosAlnum, reactive: true, lightweight: true, scryptographie: 'CSS+JS+COS+HTML alphanumérique' };
+      window.CosCockpitContext.updatePreview();
         logTerminal('HTML classique updated (' + editorClassic.value.length + ' chars)');
       });
     }
