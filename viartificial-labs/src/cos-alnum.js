@@ -26,7 +26,8 @@
     var s = String(src || '').replace(/[︎️]/g, '');
     s.replace(BLOCK_RE, function (_, language, name, attrsSrc, body) {
       var attrs = parseAttrs(attrsSrc || '');
-      var blockId = id(attrs.id || attrs.name || name || attrs.nom || attrs.attribut || attrs.valeur || attrs.value, 'X' + out.length);
+      var inferredName = /^(JS|C|FX|AU|SHOCK|WAVE|DOM|P|STAT|BTN|BOX|BODY|H|FX|VALUE|TASK|FUNCTION|ATTRIBUTE)(\d+)?$/i.test(language + '') ? null : null;
+      var blockId = id(attrs.id || attrs.name || name || attrs.nom || attrs.attribut || attrs.valeur || attrs.value, language.toUpperCase());
       out.push({
         id: blockId,
         name: blockId,
