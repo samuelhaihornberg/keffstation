@@ -85,14 +85,14 @@
 		}
 	</style>
 </head>
-<body >
+<body>
 	<canvas id="fx" ></canvas>
 
-	<div class="box"  title="Cliquez sur la bannière pour booster les ondes">
-		<h1 >hello world</h1>
-		<p >HTML ↔️ CSS ↔️ JS</p>
-		<div class="stats" >Synergies déclenchées : 0</div>
-		<button id="btn" >Déclencher</button>
+	<div class="box" id="BOX1" title="Cliquez sur la bannière pour booster les ondes">
+		<h1 id="H1">hello world</h1>
+		<p id="P1">HTML ↔️ CSS ↔️ JS</p>
+		<div class="stats" id="STAT1">Synergies déclenchées : 0</div>
+		<button id="BTN1">Déclencher</button>
 	</div>
 
 
@@ -110,9 +110,8 @@
 		let wavePhase = 0, waveSpeed = 0.025, waveBoost = 0;
 
 		const nodes = {};
-		document.querySelectorAll("#fx, .box, h1, p, .stats, button").forEach(el => {
-			nodes[(el.id || el.tagName).toUpperCase()] = el;
-		});
+		const BTN1=document.getElementById("BTN1"), BOX1=document.getElementById("BOX1"), H1=document.getElementById("H1"), P1=document.getElementById("P1"), STAT1=document.getElementById("STAT1");
+		[fx, BOX1, H1, P1, STAT1, BTN1].filter(Boolean).forEach(el => { nodes[el.id ? el.id.toUpperCase() : el.tagName] = el; });
 
 		function getAudioContext() {
 			if (!ac) {
@@ -144,6 +143,34 @@
 			}
 		}
 
+
+		function applyTheme() {
+			root.style.setProperty("--bg", stateOn ? "radial-gradient(circle at 50% 30%, #240b36, #060913 75%, #010204)" : "radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204)");
+			root.style.setProperty("--bd", stateOn ? "#facc15" : "#38bdf8");
+			root.style.setProperty("--glow", stateOn ? "rgba(250, 204, 21, 0.35)" : "rgba(56, 189, 248, 0.25)");
+			root.style.setProperty("--sub", stateOn ? "#fde047" : "#7dd3fc");
+		}
+		function titleScale() { root.style.setProperty("--sc", stateOn ? "1.08" : "1"); }
+		function updateStatus() { if (P1) P1.textContent = stateOn ? "FEUX & SON ACTIFS · SYNERGIE MAXIMALE" : "HTML ↔️ CSS ↔️ JS"; }
+		function updateCounter() { if (STAT1) STAT1.textContent = "Synergies déclenchées : " + synergyCount; }
+		function boostWave() { waveBoost = Math.min(waveBoost + 0.22, 0.55); }
+		function shockwave() { if (!BOX1) return; BOX1.classList.add("shockwave"); setTimeout(() => BOX1.classList.remove("shockwave"), 180); }
+		function playSound(wave, f1, f2, dur, gainVal, delay) {
+			const audio = getAudioContext(); if (!audio) return;
+			const startTime = audio.currentTime + (delay || 0), osc = audio.createOscillator(), gain = audio.createGain();
+			osc.type = wave; osc.frequency.setValueAtTime(f1, startTime); osc.frequency.exponentialRampToValueAtTime(f2, startTime + dur);
+			gain.gain.setValueAtTime(0.001, startTime); gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+			osc.connect(gain); gain.connect(audio.destination); osc.start(startTime); osc.stop(startTime + dur + 0.02);
+		}
+		function classicTrigger(payload) {
+			const x = payload.x || innerWidth / 2, y = payload.y || innerHeight / 2;
+			stateOn = !stateOn; synergyCount++;
+			applyTheme(); titleScale(); updateStatus(); updateCounter();
+			spawnFirework(x, y, 90, 7.5, 0.09, 4.5); boostWave();
+			setTimeout(() => spawnFirework(x + (Math.random() - 0.5) * 140, y + (Math.random() - 0.5) * 90, 55, 11, 0.14, 2.5), 140);
+			playSound("sawtooth", 330, 880, 0.28, 0.12, 0); playSound("triangle", 495, 1320, 0.35, 0.10, 0.06); shockwave();
+			spawnFirework(x, y, 28, 4.5, 0.05, 3); playSound("sine", 260, 520, 0.14, 0.08, 0); boostWave();
+		}
 
 		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
 		addEventListener("resize", resize);
@@ -211,9 +238,9 @@
 			y: e.clientY || innerHeight / 2
 		});
 
-		document.getElementById("btn").addEventListener("click", e => {
+		BTN1.addEventListener("click", e => {
 			e.stopPropagation();
-			getAudioContext();
+			classicTrigger(getCoords(e));
 		});
 
 
