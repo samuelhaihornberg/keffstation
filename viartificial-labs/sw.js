@@ -1,4 +1,4 @@
-const CACHE = 'viartificial-labs-v43'; // v43 : COS Cockpit sans Sémanti.
+const CACHE = 'viartificial-labs-v44'; // v44 : COS sans <co>, <cos_...>, sans Sémanti.
 const ASSETS = ['./', './index.html', './xsstream.html', './conversation.html', './bots.json', './providers.js', './memory.js', './actions.js', './local-engine.js', './local-wasm.js', './local-wasm-worker.js', './responsive.css', './capabilities.js', './manifest.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 // Ne JAMAIS purger les caches de modèles IA (transformers/onnx/webllm/mlc) :
