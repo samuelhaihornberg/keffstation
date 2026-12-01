@@ -1,10 +1,10 @@
 // src/cos-alnum.js — CosAlnum : JavaScript alphanumérique pour connexions COS.
-// Un bloc : <script_LANG(NOM)...>code</script_LANG(NOM)> ; NOM alphanumérique.
+// Un bloc : <script_LANG(NOM)...>...</script_LANG(NOM)> ou <cos_LANG(NOM)...>...</cos_LANG(NOM)> ; NOM alphanumérique.
 // Un lien : A1->B2, A1 to B2, A1➡️B2, A1⬅️B2, A1↔B2. Aucun script exécuté ici.
 'use strict';
 (function (global) {
   var ID_RE = /^[A-Za-z0-9]+$/;
-  var BLOCK_RE = /<script_([A-Za-z0-9]+)(?:\(([A-Za-z0-9]+)\))?([^>]*)>([\s\S]*?)<\/script_\1(?:\(\2\))?>/gi;
+  var BLOCK_RE = /<(?:script|cos)_([A-Za-z0-9]+)(?:\(([A-Za-z0-9]+)\))?([^>]*)>([\s\S]*?)<\/(?:script|cos)_\1(?:\(\2\))?>/gi;
   var CONN_RE = /([A-Za-z0-9]+)\s*(->|=>|→|➡️|➡|to|⬅️|⬅|←|<-|↔)\s*([A-Za-z0-9]+)/gi;
 
   function clean(s) { return String(s == null ? '' : s).replace(/[^A-Za-z0-9]/g, ''); }
@@ -23,7 +23,7 @@
 
   function parseBlocks(src) {
     var out = [];
-    var s = String(src || '');
+    var s = String(src || '').replace(/[︎️]/g, '');
     s.replace(BLOCK_RE, function (_, language, name, attrsSrc, body) {
       var attrs = parseAttrs(attrsSrc || '');
       var blockId = id(attrs.id || attrs.name || name || attrs.nom || attrs.attribut || attrs.valeur || attrs.value, 'X' + out.length);
@@ -32,6 +32,7 @@
         name: blockId,
         language: lang(attrs.lang || attrs.language || language),
         tag: 'script_' + lang(attrs.lang || attrs.language || language) + '(' + blockId + ')',
+        cosTag: 'cos_' + lang(attrs.lang || attrs.language || language) + '(' + blockId + ')',
         attrs: attrs,
         code: String(body || '').trim(),
         content: String(body || '').trim()
@@ -53,7 +54,7 @@
 
   function parseConnections(src) {
     var out = [];
-    var s = stripBlocks(src);
+    var s = stripBlocks(src).replace(/[︎️]/g, '');
     var coRe = /<co[^>]*>([\s\S]*?)<\/co>/gi;
     var used = {};
     function addFrom(text) {
@@ -68,8 +69,8 @@
     var insideCo = [];
     s = s.replace(coRe, function (_, inner) { insideCo.push(inner); return ' '; });
     insideCo.forEach(addFrom);
-    // Hors <co>, accepter un lien par ligne / point-virgule, sans analyser le code interne.
-    s.replace(/<cos[^>]*>|<\/cos>/gi, ' ').split(/\n|;/).forEach(addFrom);
+    // Hors balises script/cos_, accepter un lien par ligne / point-virgule, sans analyser le code interne.
+    s.replace(/<\/?cos(?:_[A-Za-z0-9]+(?:\([A-Za-z0-9]+\))?)?[^>]*>|<\/cos>/gi, ' ').split(/\n|;/).forEach(addFrom);
     return out;
   }
 
