@@ -272,15 +272,19 @@
       if (term) term.innerHTML += '<br>$ ' + msg;
     }
     // Injecter exemple hellow world
-    window.injecterExemple = function injecterExemple() {
+    window.injecterExemple = async function injecterExemple() {
       var sources = window.COS_SOURCES || {};
       var htmlCode = sources.classic || '';
       var htmlCosCode = sources.cos || '';
       var cosCode = sources.cosBlock || '';
+      // Cos v2.2 : même code précis que Cos/index.html ; classic = même HTML sans langage COS.
+      try { var classicResponse = await fetch('./cos-index-classic.html'); if (classicResponse.ok) htmlCode = await classicResponse.text(); } catch (e) {}
+      try { var cosResponse = await fetch('./cos-index.html'); if (cosResponse.ok) htmlCosCode = await cosResponse.text(); } catch (e) {}
       // Bannière intelligente préchargée + injectée dans l'éditeur COS + HTML classique.
-      if (sources.smartBanner && htmlCosCode.indexOf('smartBanner') === -1) {
-        if (/<body\b[^>]*>/i.test(htmlCosCode)) htmlCosCode = htmlCosCode.replace(/<body\b[^>]*>/i, function (m) { return m + '\n' + sources.smartBanner + '\n'; });
-        else htmlCosCode = sources.smartBanner + '\n' + htmlCosCode;
+      var smartBanner = sources.smartBanner || window.COS_SMART_BANNER || '';
+      if (smartBanner && htmlCosCode.indexOf('smartBanner') === -1) {
+        if (/<body\b[^>]*>/i.test(htmlCosCode)) htmlCosCode = htmlCosCode.replace(/<body\b[^>]*>/i, function (m) { return m + '\n' + smartBanner + '\n'; });
+        else htmlCosCode = smartBanner + '\n' + htmlCosCode;
       }
       // Dialectisation COS : connexions, data-cos, scripts typés, BLM/Co/Cos et bibliothèques ; rien n'est cassé.
       if (window.COSDialect && window.COSDialect.dialectize) htmlCosCode = window.COSDialect.dialectize(htmlCosCode, { injectSmartBanner: true });

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>hello world — COS v2.2 (Synergie Complète)</title>
+	<style>
+		:root {
+			--bg: radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204);
+			--bd: #38bdf8;
+			--glow: rgba(56, 189, 248, 0.25);
+			--sc: 1;
+			--sub: #7dd3fc;
+		}
+		* { box-sizing: border-box; margin: 0; padding: 0; }
+
+		body {
+			min-height: 100vh;
+			display: grid;
+			place-items: center;
+			background: var(--bg);
+			color: #fff;
+			font-family: monospace;
+			overflow: hidden;
+			transition: background 0.4s ease;
+		}
+		.box {
+			position: relative;
+			z-index: 2;
+			width: min(92vw, 720px);
+			padding: 36px 24px;
+			border-radius: 16px;
+			background: rgba(7, 10, 18, 0.85);
+			backdrop-filter: blur(10px);
+			border: 2px solid var(--bd);
+			text-align: center;
+			cursor: pointer;
+			box-shadow: 0 20px 55px rgba(0, 0, 0, 0.9), 0 0 32px var(--glow);
+			transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
+		}
+		.box.shockwave {
+			transform: scale(1.03);
+		}
+		h1 {
+			font-size: clamp(28px, 6vw, 52px);
+			letter-spacing: 3px;
+			background: linear-gradient(90deg, #38bdf8, #f472b6, #facc15, #4ade80, #c084fc);
+			-webkit-background-clip: text;
+			background-clip: text;
+			color: transparent;
+			transform: scale(var(--sc));
+			transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+		}
+		p { margin-top: 10px; color: var(--sub); font-size: 13px; transition: color 0.3s ease; }
+		.stats {
+			margin-top: 12px;
+			font-size: 11px;
+			color: #64748b;
+			letter-spacing: 1px;
+		}
+		button {
+			margin-top: 22px;
+			padding: 12px 26px;
+			border: 0;
+			border-radius: 8px;
+			background: linear-gradient(90deg, #ec4899, #facc15, #06b6d4);
+			color: #030508;
+			font-family: inherit;
+			font-weight: 900;
+			font-size: 14px;
+			letter-spacing: 1px;
+			cursor: pointer;
+			box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
+			transition: transform 0.12s ease, filter 0.2s ease;
+		}
+		button:hover { filter: brightness(1.12); }
+		button:active { transform: scale(0.95); }
+		canvas {
+			position: fixed;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			pointer-events: none;
+			z-index: 1;
+		}
+	</style>
+</head>
+<body data-cos="BODY1">
+	<canvas id="fx" data-cos="FX1"></canvas>
+
+	<div class="box" data-cos="BOX1" title="Cliquez sur la bannière pour booster les ondes">
+		<h1 data-cos="H1">hello world</h1>
+		<p data-cos="P1">HTML ↔️ CSS ↔️ JS · COS v2.2</p>
+		<div class="stats" data-cos="STAT1">Synergies déclenchées : 0</div>
+		<button id="btn" data-cos="BTN1">Déclencher</button>
+	</div>
+
+	
+	
+
+	<script>
+		/* =========================================================
+		   1. BIBLIOTHÈQUE COS_LIB v2.2 (Audio débloqué + Feux d'artifice)
+		   ========================================================= */
+		const root = document.documentElement;
+		const fx = document.getElementById("fx");
+		const ctx = fx.getContext("2d");
+		const pts = [];
+		let stateOn = false;
+		let synergyCount = 0;
+		let ac = null;
+		let wavePhase = 0, waveSpeed = 0.025, waveBoost = 0;
+
+		const nodes = {};
+		document.querySelectorAll("[data-cos]").forEach(el => {
+			nodes[el.dataset.cos.trim().toUpperCase()] = el;
+		});
+
+		function getAudioContext() {
+			if (!ac) {
+				const AudioCtx = window.AudioContext || window.webkitAudioContext;
+				if (AudioCtx) ac = new AudioCtx();
+			}
+			if (ac && ac.state === "suspended") {
+				ac.resume();
+			}
+			return ac;
+		}
+
+		function spawnFirework(x, y, count, maxSpeed, gravity, size) {
+			const cols = ["#ff2a85", "#00f5d4", "#fee440", "#9b5de5", "#4ade80", "#fb923c", "#ffffff"];
+			for (let i = 0; i < count; i++) {
+				const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+				const velocity = 1.8 + Math.random() * maxSpeed;
+				pts.push({
+					x,
+					y,
+					vx: Math.cos(angle) * velocity,
+					vy: Math.sin(angle) * velocity,
+					gravity,
+					size,
+					life: 1,
+					decay: 0.012 + Math.random() * 0.012,
+					color: cols[Math.floor(Math.random() * cols.length)]
+				});
+			}
+		}
+
+		const COS_LIB = {
+			// Logique & Compteur
+			JS: ({ value, attributs, tasks }) => {
+				if (value === "toggle") stateOn = !stateOn;
+				if (attributs.counter) synergyCount++;
+				return tasks;
+			},
+
+			// Styles CSS dynamiques
+			C: ({ value, attributs, tasks }) => {
+				if (value === "themeSync") {
+					root.style.setProperty("--bg", stateOn
+						? "radial-gradient(circle at 50% 30%, #240b36, #060913 75%, #010204)"
+						: "radial-gradient(circle at 50% 30%, #0b0f1d, #030508 75%, #010204)");
+					root.style.setProperty("--bd", stateOn ? (attributs.bdOn || "#facc15") : (attributs.bdOff || "#38bdf8"));
+					root.style.setProperty("--glow", stateOn ? attributs.glowOn : attributs.glowOff);
+					root.style.setProperty("--sub", stateOn ? "#fde047" : "#7dd3fc");
+				}
+				if (value === "titleScale") {
+					root.style.setProperty("--sc", stateOn ? (attributs.scaleOn || "1.08") : (attributs.scaleOff || "1"));
+				}
+				return tasks;
+			},
+
+			// Feux d'artifice multi-salves
+			FX: ({ attributs, tasks, payload }) => {
+				const count = parseInt(attributs.count || "60", 10);
+				const speed = parseFloat(attributs.speed || "6");
+				const gravity = parseFloat(attributs.gravity || "0.08");
+				const size = parseFloat(attributs.size || "4");
+				const delay = parseInt(attributs.delay || "0", 10);
+
+				const launch = () => {
+					const offsetX = delay > 0 ? (Math.random() - 0.5) * 140 : 0;
+					const offsetY = delay > 0 ? (Math.random() - 0.5) * 90 : 0;
+					spawnFirework(payload.x + offsetX, payload.y + offsetY, count, speed, gravity, size);
+				};
+
+				if (delay > 0) setTimeout(launch, delay);
+				else launch();
+
+				return tasks;
+			},
+
+			// Accélération des fils ondulatoires
+			WAVE: ({ attributs, tasks }) => {
+				const boost = parseFloat(attributs.boost || "0.18");
+				const maxBoost = parseFloat(attributs.maxBoost || "0.5");
+				waveBoost = Math.min(waveBoost + boost, maxBoost);
+				return tasks;
+			},
+
+			// Synthèse Audio polyphonique
+			AU: ({ attributs, tasks }) => {
+				const audio = getAudioContext();
+				if (!audio) return tasks;
+
+				const delay = parseFloat(attributs.delay || "0");
+				const dur = parseFloat(attributs.dur || "0.25");
+				const f1 = parseFloat(attributs.f1 || "340");
+				const f2 = parseFloat(attributs.f2 || "920");
+				const gainVal = parseFloat(attributs.gain || "0.1");
+				const wave = attributs.wave || "sawtooth";
+
+				const startTime = audio.currentTime + delay;
+				const osc = audio.createOscillator();
+				const gain = audio.createGain();
+
+				osc.type = wave;
+				osc.frequency.setValueAtTime(f1, startTime);
+				osc.frequency.exponentialRampToValueAtTime(f2, startTime + dur);
+
+				gain.gain.setValueAtTime(0.001, startTime);
+				gain.gain.linearRampToValueAtTime(gainVal, startTime + 0.02);
+				gain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+				osc.connect(gain);
+				gain.connect(audio.destination);
+				osc.start(startTime);
+				osc.stop(startTime + dur + 0.02);
+
+				return tasks;
+			},
+
+			// Onde de choc CSS sur la bannière
+			SHOCK: ({ attributs, tasks }) => {
+				const box = nodes.BOX1;
+				if (box) {
+					const cls = attributs.class || "shockwave";
+					const duration = parseInt(attributs.duration || "180", 10);
+					box.classList.add(cls);
+					setTimeout(() => box.classList.remove(cls), duration);
+				}
+				return tasks;
+			},
+
+			// Textes & Compteurs DOM
+			DOM: ({ targetId, value, attributs, tasks }) => {
+				const el = nodes[targetId];
+				if (!el) return tasks;
+				if (value === "statusText") {
+					el.textContent = stateOn ? attributs.on : attributs.off;
+				} else if (value === "counterText") {
+					el.textContent = (attributs.prefix || "") + synergyCount;
+				} else if (value && value !== "none" && value !== "trigger" && value !== "pulse") {
+					el.textContent = value;
+				}
+				return tasks;
+			}
+		};
+
+		/* =========================================================
+		   2. PARSEUR  value ↔️ attributs ↔️ tasks 
+		   ========================================================= */
+		function parseAttributs(raw) {
+			const attrs = {};
+			if (!raw || raw === "none" || raw === "-") return attrs;
+			raw.split(",").forEach(pair => {
+				const eqIdx = pair.indexOf("=");
+				if (eqIdx === -1) {
+					const k = pair.trim();
+					if (k) attrs[k] = true;
+				} else {
+					const k = pair.slice(0, eqIdx).trim();
+					const v = pair.slice(eqIdx + 1).trim();
+					if (k) attrs[k] = v;
+				}
+			});
+			return attrs;
+		}
+
+		function compilerCOS() {
+			const matrixEl = document.getElementById("cos-matrix");
+			const source = matrixEl ? matrixEl.textContent : "";
+			const graphe = {};
+			const regexTag = /<cos_([a-z0-9_]+)>([\s\S]*?)<\/cos_\1>/gi;
+			let match;
+
+			while ((match = regexTag.exec(source)) !== null) {
+				const sourceId = match[1].toUpperCase();
+				const contenu = match[2].trim();
+				const [valRaw, attrRaw, tasksRaw] = contenu.split("↔️").map(s => s.trim());
+
+				const tasks = (tasksRaw && tasksRaw !== "none")
+					? tasksRaw.split(/[\s,>+]+/).map(t => t.trim().toUpperCase()).filter(Boolean)
+					: [];
+
+				(graphe[sourceId] ||= []).push({
+					targetId: sourceId,
+					value: valRaw || "none",
+					attributs: parseAttributs(attrRaw),
+					tasks
+				});
+			}
+			return graphe;
+		}
+
+		function getTypeFromId(id) {
+			const prefix = id.replace(/[0-9]+$/, "");
+			return COS_LIB[prefix] ? prefix : "DOM";
+		}
+
+		const grapheSynergie = compilerCOS();
+
+		function executerSynergie(nodeId, payload, path = new Set()) {
+			if (path.has(nodeId)) return;
+			const nextPath = new Set(path);
+			nextPath.add(nodeId);
+
+			const regles = grapheSynergie[nodeId] || [];
+			regles.forEach(regle => {
+				const libType = getTypeFromId(nodeId);
+				const handler = COS_LIB[libType];
+				const nextTasks = handler ? handler({ ...regle, payload }) : regle.tasks;
+
+				(nextTasks || []).forEach(nextId => {
+					executerSynergie(nextId, payload, nextPath);
+				});
+			});
+		}
+
+		/* =========================================================
+		   3. MOTEUR GRAPHIQUE (Ondes + Traînées Feux d'artifice)
+		   ========================================================= */
+		const resize = () => { fx.width = innerWidth; fx.height = innerHeight; };
+		addEventListener("resize", resize);
+		resize();
+
+		function drawWaves() {
+			const waveCount = 8;
+			wavePhase += waveSpeed + waveBoost;
+			waveBoost *= 0.965;
+
+			for (let w = 0; w < waveCount; w++) {
+				ctx.beginPath();
+				const baseY = (fx.height / (waveCount + 1)) * (w + 1);
+				const amp = 20 + w * 6 + waveBoost * 95;
+				const freq = 0.004 + w * 0.0008;
+
+				ctx.strokeStyle = w % 2 === 0
+					? `rgba(56, 189, 248, ${0.15 + waveBoost * 0.45})`
+					: `rgba(244, 114, 182, ${0.13 + waveBoost * 0.45})`;
+				ctx.lineWidth = 1.6;
+
+				for (let x = 0; x <= fx.width; x += 12) {
+					const y = baseY + Math.sin(x * freq + wavePhase + w * 0.9) * amp;
+					if (x === 0) ctx.moveTo(x, y);
+					else ctx.lineTo(x, y);
+				}
+				ctx.stroke();
+			}
+		}
+
+		(function loop() {
+			// Effet de traînée lumineuse pour les feux d'artifice
+			ctx.fillStyle = "rgba(3, 5, 8, 0.25)";
+			ctx.fillRect(0, 0, fx.width, fx.height);
+
+			drawWaves();
+
+			for (let i = pts.length - 1; i >= 0; i--) {
+				const p = pts[i];
+				p.x += p.vx;
+				p.y += p.vy;
+				p.vx *= 0.97;
+				p.vy = p.vy * 0.97 + p.gravity;
+				p.life -= p.decay;
+
+				if (p.life <= 0) {
+					pts.splice(i, 1);
+					continue;
+				}
+
+				ctx.save();
+				ctx.globalAlpha = Math.max(p.life, 0);
+				ctx.fillStyle = p.color;
+				ctx.shadowBlur = 12;
+				ctx.shadowColor = p.color;
+				ctx.fillRect(p.x, p.y, p.size, p.size);
+				ctx.restore();
+			}
+
+			requestAnimationFrame(loop);
+		})();
+
+		const getCoords = e => ({
+			x: e.clientX || innerWidth / 2,
+			y: e.clientY || innerHeight / 2
+		});
+
+		nodes.BTN1.addEventListener("click", e => {
+			e.stopPropagation();
+			getAudioContext();
+			executerSynergie("BTN1", getCoords(e));
+		});
+
+		nodes.BOX1.addEventListener("click", e => {
+			getAudioContext();
+			executerSynergie("BOX1", getCoords(e));
+		});
+	</script>
+</body>
+</html>
