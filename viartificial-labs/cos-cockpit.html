@@ -182,6 +182,12 @@
           var red = Math.round((1 - cosSize / htmlSize) * 100);
           if (reduction) reduction.textContent = red + '%';
           if (boost) boost.textContent = (red > 0 ? '+' + red : red) + '%';
+          window.COS_COCKPIT_METRICS = {
+            cosBytes: cosSize, classicBytes: htmlSize, cosKo: cosSize / 1024, classicKo: htmlSize / 1024,
+            reductionPercent: red, boostPercent: red, sourceBytesExact: true,
+            fps: null, renderedObjects: null, errors: [], activeEntities: null, synergies: null,
+            note: 'FPS/rendered/active/synergies non mesurables sans navigateur WebGL/Three.js ; aucune valeur inventée.'
+          };
         }
       }
     };
