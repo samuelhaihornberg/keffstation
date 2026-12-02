@@ -63,7 +63,7 @@ const APPS = [
   {
     num: "Videogames",
     title: "Videogames",
-    desc: "Catalogue jeux, emulation, cloud gaming, mods, benchmarks. PAWAW, Rollspunch, indés, retro, AAA.",
+    desc: "Catalogue jeux, emulation, cloud gaming, mods, benchmarks. PAWAW, Rolls-Crash-punch : Stick-Emojis, indés, retro, AAA.",
     short: "Catalogue jeux, émulation, cloud gaming, mods et benchmarks.",
     tags: ["Jeux", "Gaming", "Emulation", "Cloud"],
     appUrl: "./videogames/",
@@ -72,7 +72,7 @@ const APPS = [
     color: "#ff6b00",
     subArticles: [
       { title: "PAWAW", desc: "Plateforme arcade web, high-scores, tournois, replays, modding, cross-platform, PWA installable.", tags: ["PAWAW", "Arcade", "Web"] },
-      { title: "Rollspunch", desc: "RPG tactique tour par tour, éditeur de campagnes, multijoueur async, IA maître de jeu.", tags: ["Rollspunch", "RPG", "Tactique"] },
+      { title: "Rolls-Crash-punch : Stick-Emojis", desc: "RPG tactique tour par tour, éditeur de campagnes, multijoueur async, IA maître de jeu.", tags: ["Rolls-Crash-punch : Stick-Emojis", "RPG", "Tactique"] },
       { title: "Cloud Gaming", desc: "GeForce Now, Xbox Cloud, Luna, Shadow, Boosteroid — comparatif latence/prix/bitrate.", tags: ["Cloud", "Streaming", "Latence"] },
       { title: "Emulation Station", desc: "RetroArch, Dolphin, PCSX2, Ryujinx, Cemu, PPSSPP — configs optimisées, shaders, netplay.", tags: ["Emulation", "Retro", "Shaders"] },
       { title: "Benchmarks GPU/CPU", desc: "FPS, frametime, 1% low, 0.1% low, consommation, DLSS/FSR/XeSS, frame gen.", tags: ["Benchmark", "Performance", "Upscaling"] },

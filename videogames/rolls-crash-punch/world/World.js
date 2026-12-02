@@ -1,0 +1,1 @@
+export const WORLD={name:'terrain tout-terrain',floor:'sol test',zones:['plaines','montagnes','rivières','lacs','volcan','parkour','campements'],parkour:['saut','slide','mur','double saut','balancier','course'],biomes:['plaine','montagne','eau','volcan']};

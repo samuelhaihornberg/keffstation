@@ -1,0 +1,1 @@
+export class HUD{constructor(el){this.el=el}render(s){if(this.el)this.el.textContent=`♥ ${s.hp}  ⚡ ${s.stamina}  🍗 ${s.hunger}`}}export class ClassPicker{options(list){return list.map(c=>({id:c.id,label:c.path.join('->'),locked:c.locked,lockReason:c.lockReason||null}))}}

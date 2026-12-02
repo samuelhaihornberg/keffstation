@@ -1,0 +1,1 @@
+export class Physics2D{constructor(){this.gravity=900;this.bodies=[]}step(dt){this.bodies.forEach(b=>{b.vx=b.vx||0;b.vy=b.vy||0;b.vy+=this.gravity*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.y>b.floor){b.y=b.floor;b.vy=0;b.grounded=true}else b.grounded=false})}}

@@ -1,0 +1,3 @@
+// Rolls-Crash-punch : Stick-Emojis — game loop 60fps + états.
+const STATES={MENU:'menu',PLAY:'play',PAUSE:'pause'};export class State{constructor(){this.value=STATES.MENU;this.data={hp:100,stamina:100,hunger:100,synergies:0,quests:[]}}set(v){this.value=v}}
+export class GameLoop{constructor(tick){this.tick=tick;this.running=false;this.raf=0;this.last=0;this.acc=0;this.dt=1/60}start(){this.running=true;this.last=performance.now();this.raf=requestAnimationFrame(this.frame)}stop(){this.running=false;cancelAnimationFrame(this.raf)}frame=(now)=>{if(!this.running)return;const delta=Math.min(.25,(now-this.last)/1000);this.last=now;this.acc+=delta;while(this.acc>=this.dt){this.tick(this.dt);this.acc-=this.dt}this.raf=requestAnimationFrame(this.frame)}};

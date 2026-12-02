@@ -1,7 +1,7 @@
 {
   "name": "Videogames Hub",
   "short_name": "Videogames",
-  "description": "PAWAW, Rollspunch, Cloud Gaming, Emulation, Benchmarks",
+  "description": "PAWAW, Rolls-Crash-punch : Stick-Emojis, Cloud Gaming, Emulation, Benchmarks",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#070816",

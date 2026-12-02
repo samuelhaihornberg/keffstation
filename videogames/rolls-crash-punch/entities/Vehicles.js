@@ -1,0 +1,1 @@
+export const VEHICLES=['quad','moto','rollers','sliders','drone-porteur','shoesjump','vtt','bmx'];export const VEHICLE_LABELS={quad:'Quad',moto:'Moto',rollers:'Rollers',sliders:'Sliders','drone-porteur':'Drone porteur',shoesjump:'Shoesjump',vtt:'VTT',bmx:'BMX'};

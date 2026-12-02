@@ -18,7 +18,7 @@ Interface "cube des applications" en HTML/CSS/JS pur (sans framework). Chaque fa
 |------|-----|-----|-------------|
 | **KiffTech** | KiffTech.store (sous-app locale) | `./kifftech.store/` (déploiement autonome possible : https://samuelhaihornberg.github.io/Kifftech.store/) | Catalogue PWA jeux vidéo & smart tech : fiches produits, médias vérifiés, panier. Paiement PayPal/carte via backend Node (`server.js`) lorsque configuré et offres vendables. |
 | **ViArtificial** | ViArtificial | https://samuelhaihornberg.github.io/ViArtificial/ | Superbots, conversation, NLP/LLM local, assistants IA. |
-| **Videogames** | Videogames | https://samuelhaihornberg.github.io/videogames/ | Jeux rétro, émulation, configurations, roms. Stick-Emoji : RollsPunch, Police-Criminal-homeoflaw. |
+| **Videogames** | Videogames | https://samuelhaihornberg.github.io/videogames/ | Jeux rétro, émulation, configurations, roms. Stick-Emoji : Rolls-Crash-punch : Stick-Emojis, Police-Criminal-homeoflaw. |
 | **Blogum** | Blogum | https://samuelhaihornberg.github.io/keffstation/blogum/ | Blog maker, profil social network, rencontres, sphères d'audience, réactions émotionnelles. |
 
 ## Identification des sources
