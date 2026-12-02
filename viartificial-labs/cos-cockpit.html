@@ -49,6 +49,7 @@
     <h1>COS Cockpit — ViArtificial Labs</h1>
     <div style="display:flex;gap:4px;flex-wrap:wrap;">
       <button id="btnInjecter" class="cockpit-btn">Injecter hellow world</button>
+      <button id="btnInjecter3D" class="cockpit-btn" type="button">Injecter Jeu 3D Survie RPG (PWA)</button>
       <button onclick="resetGrid()" class="cockpit-btn">Réinitialiser</button>
       <a href="./conversation.html" class="cockpit-btn" style="text-decoration:none;">Conversation</a>
     </div>
@@ -104,8 +105,8 @@
           <div style="margin-bottom:4px;"><strong>HTML classique :</strong> <span id="tailleHtml">0</span> octets / <span id="tailleHtmlKo">0</span> Ko</div>
           <div style="margin-bottom:4px;"><strong>Réduction :</strong> <span id="reduction">0%</span></div>
           <div style="margin-bottom:8px;"><strong>Boost :</strong> <span id="boost">0%</span></div>
-          <button onclick="telechargerCos()" class="cockpit-btn" style="margin:2px;">Télécharger COS</button>
-          <button onclick="telechargerHtml()" class="cockpit-btn" style="margin:2px;">Télécharger HTML</button>
+          <button onclick="telechargerCos()" class="cockpit-btn" style="margin:2px;">Télécharger COS PWA</button><button onclick="telechargerCos()" class="cockpit-btn" style="margin:2px;">Télécharger COS (PWA)</button>
+          <button onclick="telechargerHtml()" class="cockpit-btn" style="margin:2px;">Télécharger HTML PWA</button><button onclick="telechargerHtml()" class="cockpit-btn" style="margin:2px;">Télécharger HTML (PWA)</button>
         </div>
       </div>
     </div>
@@ -126,6 +127,7 @@
   <script src="./src/cos-mini.js"></script>
   <script src="./src/cos-dialect.js"></script>
   <script src="./src/cos-events.js"></script>
+  <script src="./src/cos-v4.js"></script>
   <script src="./src/registre-corps.js"></script>
   <script src="./src/recyclor-pwa.js"></script>
   <script src="./src/detection-langue.js"></script>
@@ -316,6 +318,12 @@
         if (typeof window.injecterExemple === 'function') window.injecterExemple();
       });
     }
+    var btnInjecter3D = document.getElementById('btnInjecter3D');
+    if (btnInjecter3D) {
+      btnInjecter3D.addEventListener('click', function () {
+        if (typeof window.injecterExemple === 'function') window.injecterExemple();
+      });
+    }
     // Chatbot
     function envoyerChat() {
       var input = document.getElementById('chatInput');
@@ -343,15 +351,17 @@
       return sante.byteHealth.critique ? '' : code;
     }
     function telechargerCos() {
-      var blob = new Blob([codeValide(window.CosCockpitContext.cosCode, 'download-cos')], {type: 'text/plain'});
+      var source = window.CosCockpitContext.htmlCosCode || window.CosCockpitContext.cosCode || '';
+      var blob = new Blob([codeValide(source, 'download-cos-pwa')], {type: 'text/html'});
       var url = URL.createObjectURL(blob);
-      var a = document.createElement('a'); a.href = url; a.download = 'cos-code.cos'; a.click();
+      var a = document.createElement('a'); a.href = url; a.download = 'cos-pwa.html'; a.click();
       URL.revokeObjectURL(url);
     }
     function telechargerHtml() {
-      var blob = new Blob([codeValide(window.CosCockpitContext.htmlCode, 'download-html')], {type: 'text/html'});
+      var source = window.CosCockpitContext.htmlCode || '';
+      var blob = new Blob([codeValide(source, 'download-html-pwa')], {type: 'text/html'});
       var url = URL.createObjectURL(blob);
-      var a = document.createElement('a'); a.href = url; a.download = 'host.html'; a.click();
+      var a = document.createElement('a'); a.href = url; a.download = 'html-pwa.html'; a.click();
       URL.revokeObjectURL(url);
     }
     function envoyerSuperBot() {
