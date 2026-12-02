@@ -1,0 +1,2 @@
+// src/data/classes.js — 6 classes progressives.
+export const CLASSES=[{id:'guardian',path:['Gardien','Soldat'],requiresSubscription:false},{id:'engineer',path:['Ingénieur','Physicien'],requiresSubscription:false},{id:'alchemist',path:['Alchimiste','Docteur'],requiresSubscription:false},{id:'psychiatrist',path:['Psychiatre','Mentaliste'],requiresSubscription:false},{id:'fighter',path:['Fighter','Lutteur'],requiresSubscription:false},{id:'hybrid',path:['Hybride','Hybride'],requiresSubscription:true}];export default CLASSES;

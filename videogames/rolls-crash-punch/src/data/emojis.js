@@ -1,0 +1,2 @@
+// src/data/emojis.js — profils Emoji : vitesse, élasticité, courbe d'animation.
+export const EMOJI_PROFILES={'😎':{name:'Cool',speed:190,elasticity:1.05,animation:'cool-idle'},'😡':{name:'Rage',speed:225,elasticity:.9,animation:'rage-stomp'},'🤪':{name:'Chaotique',speed:210,elasticity:1.35,animation:'chaotic-bounce'},'🤖':{name:'Mécanique',speed:175,elasticity:.75,animation:'mechanical'},'🥷':{name:'Ninja',speed:240,elasticity:1.2,animation:'ninja-sneak'}};export const EMOJIS=Object.keys(EMOJI_PROFILES);export default EMOJI_PROFILES;
