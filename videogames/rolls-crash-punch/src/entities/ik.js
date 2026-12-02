@@ -1,0 +1,4 @@
+// src/entities/ik.js — IK 2D 2 segments + spring-damper.
+export function solve2(root,target,a,b,bend=1){let dx=target.x-root.x,dy=target.y-root.y;let d=Math.hypot(dx,dy)||1e-6;let max=a+b-1e-6,min=Math.abs(a-b)+1e-6;d=Math.max(min,Math.min(max,d));const ca=(d*d+a*a-b*b)/(2*d*a);const a1=Math.atan2(dy,dx)+Math.acos(Math.max(-1,Math.min(1,ca)))*-bend;const joint={x:root.x+Math.cos(a1)*a,y:root.y+Math.sin(a1)*a};const cb=Math.atan2(target.y-joint.y,target.x-joint.x);const end={x:joint.x+Math.cos(cb)*b,y:joint.y+Math.sin(cb)*b};return{joint,end}}
+export function spring(current,target,velocity,stiffness=12,damping=6,dt=1/60,fluidity=1){const k=stiffness*(2-fluidity),d=damping+(1-fluidity)*8;const a=(target-current)*k-velocity*d;velocity+=a*dt;current+=velocity*dt;return{value:current,velocity}}
+export const finite=(v,f=0)=>Number.isFinite(v)?v:f;

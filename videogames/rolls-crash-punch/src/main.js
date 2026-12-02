@@ -1,2 +1,39 @@
-// Rolls-Crash-punch : Stick-Emojis — entrée PWA, tactile + manette Bluetooth.
-import {GameLoop} from './core/GameLoop.js';import {Physics2D} from './core/Physics2D.js';import {Stickman} from './entities/Stickman.js';import {VEHICLES} from './entities/Vehicles.js';import {CLASSES} from './classes/Classes.js';import {WORLD} from './world/World.js';const canvas=document.getElementById('canvas'),home=document.getElementById('home'),play=document.getElementById('play'),hud=document.getElementById('hud');const ctx=canvas.getContext('2d');const player=new Stickman('😀','guardian','quad');const physics=new Physics2D();let keys=new Set(),touch=null;function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}function input(){const pad=navigator.getGamepads?.()[0];let dx=0;if(keys.has('ArrowLeft')||keys.has('a'))dx-=1;if(keys.has('ArrowRight')||keys.has('d'))dx+=1;if(pad){dx+=pad.axes[0]||0;if(pad.buttons[0]?.pressed)attack();if(pad.buttons[1]?.pressed)block(true)}if(touch)dx=touch.dx;player.vx=dx*180;if(keys.has(' ')||keys.has('Space'))attack();player.block=keys.has('Shift')}let lastAttack=0;function attack(){const n=performance.now();if(n-lastAttack>140){player.combo=(player.combo+1)%3;lastAttack=n}}function block(v){player.block=v}function tick(dt){input();player.animate(dt);physics.bodies=[player];player.floor=innerHeight*.58+42;physics.step(dt)}function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);const g=ctx.createLinearGradient(0,0,0,innerHeight);g.addColorStop(0,'#05060f');g.addColorStop(1,'#10142e');ctx.fillStyle=g;ctx.fillRect(0,0,innerWidth,innerHeight);player.draw(ctx,innerWidth,innerHeight);requestAnimationFrame(draw)}const loop=new GameLoop(tick);addEventListener('resize',resize);addEventListener('keydown',e=>keys.add(e.key));addEventListener('keyup',e=>keys.delete(e.key));addEventListener('pointerdown',e=>touch={x:e.clientX,y:e.clientY,dx:e.clientX<innerWidth/2?-1:1});addEventListener('pointerup',()=>touch=null);if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});play?.addEventListener('click',()=>{home.hidden=true;canvas.hidden=false;hud.hidden=false;resize();loop.start();draw();document.documentElement.requestFullscreen?.().catch(()=>{});});console.info('Rolls-Crash-punch',VEHICLES,CLASSES.length,WORLD.floor);
+// Rolls-Crash-punch : Stick-Emojis — PWA Canvas 2D, fixed-step + smoke test.
+import { Engine } from './core/engine.js';
+import { Stickman } from './entities/stickman.js';
+import { EMOJI_PROFILES } from './data/emojis.js';
+import { VEHICLES } from './data/vehicles.js';
+import { CLASSES } from './data/classes.js';
+import { drawArena, mountEmojiPicker } from './ui/hud.js';
+
+const canvas = document.getElementById('canvas');
+const home = document.getElementById('home');
+const play = document.getElementById('play');
+const hud = document.getElementById('hud');
+let profile = EMOJI_PROFILES['😎'];
+const player = new Stickman('😎', profile);
+let width = innerWidth, height = innerHeight, floor = height * .72 + 42;
+
+const engine = new Engine({
+  canvas,
+  onTick: (dt, input) => {
+    player.update(dt, input, width, height, floor);
+  },
+  onDraw: (ctx, w, h) => {
+    width = w; height = h; floor = drawArena(ctx, w, h);
+    player.x ||= w / 2; player.y ||= floor; player.draw(ctx);
+  }
+});
+
+engine.on('resize', ({ width: w, height: h }) => { width = w; height = h; floor = h * .72 + 42; });
+
+function start() {
+  home.hidden = true; canvas.hidden = false; hud.hidden = false;
+  engine.resize(); player.x = width / 2; player.y = floor; engine.start();
+  document.documentElement.requestFullscreen?.().catch(() => {});
+}
+
+mountEmojiPicker(hud, EMOJI_PROFILES, '😎', (emoji, p) => { profile = p; player.setEmoji(emoji, p); });
+play?.addEventListener('click', start);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+console.info('Rolls-Crash-punch', { vehicles: VEHICLES.length, classes: CLASSES.length });
