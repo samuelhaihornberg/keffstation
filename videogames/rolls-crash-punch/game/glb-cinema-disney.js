@@ -1,0 +1,10 @@
+// game/glb-cinema-disney.js — GLB Cinema × Disney 3D PBR + IK + Superstar + variantes + Téléportal.
+import * as THREE from 'https://unpkg.com/three@0.170.0/build/three.module.js';
+import {GLTFExporter}from'https://unpkg.com/three@0.170.0/examples/jsm/exporters/GLTFExporter.js';
+import {GLTFLoader}from'https://unpkg.com/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
+export const STYLE='Film × Dessin Animé Disney 3D';export const ANCHORS=['root','hips','spine','head_emoji','hand_L','hand_R','foot_L','foot_R','superstar_anchor','wheel_*','fx_socket_*'];export const PBR=['roughness','metalness','normalMap','relief','subsurfaceScattering','translucency','rimLight','dynamicShadows','postProcessing'];export const STICK_PALETTES=['classicVivid','retro','postModern'];export const VEHICLES=['Quad','Moto','Rollers','Sliders','Drone-porteur','ShoesJump','VTT','BMX'];export const CLASSES=['Gardien -> Soldat','Ingenieur -> Physicien','Alchimiste -> Docteur','Psychiatre -> Mentaliste','Fighter -> Lutteur','Hybride'];
+const loader=new GLTFLoader();
+export function normalizeGLB(root){root.scale.setScalar(1);root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.geometry?.computeVertexNormals();const m=o.material;if(m){m.envMapIntensity=m.envMapIntensity??1;m.roughness=m.roughness??.45;m.metalness=m.metalness??0;m.needsUpdate=true}}});return root}
+export function loadGLB(url){return new Promise((res,rej)=>loader.load(url,g=>res(normalizeGLB(g.scene)),undefined,rej))}
+export async function exportGLB(group,name='rolls-crash-punch'){const exporter=new GLTFExporter();const data=await exporter.parseAsync(group,{binary:true});const blob=new Blob([data],{type:'model/gltf-binary'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name+'.glb';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return blob}
+export function material(color=0xffffff){return new THREE.MeshPhysicalMaterial({color,roughness:.42,metalness:.08,clearcoat:.14,sheen:.08,transmission:0,envMapIntensity:1})}

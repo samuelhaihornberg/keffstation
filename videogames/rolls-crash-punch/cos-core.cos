@@ -1,0 +1,32 @@
+<!-- cos-core.cos — COS Connections of Synergy ; ViArtificial Labs + BLM + LLM + Superbots + Mini-Studio + VideoGames. -->
+<cos id="rolls-crash-punch-core">
+  <Value>
+    <RCP1>ViArtificial Labs↔️COS↔️Rolls-Crash-punch : Stick-Emojis</RCP1>
+    <RCP1>KiffStation Video Games↔️RCP1↔️Keftech/ViArtificial Labs/Video Games/Blogum</RCP1>
+    <BLM1>Sémanti↔️dialogues quêtes objets classes noms fr↔️QST1,HUD1</BLM1>
+    <MXA1>Matrixia↔️stats classes véhicules Paragon loot↔️MX1,VH1</MXA1>
+    <CXA1>Connexia↔️PNJ quêtes portails Téléportal courses persistance↔️NPC1,QST1,TP1</CXA1>
+    <EYE1>L'Œil↔️caméra TPS lisibilité scènes défauts↔️CAM1,ST1</EYE1>
+    <LLM1>LLM ViArtificial Labs↔️fallback fr↔️BLM1,SUP1</LLM1>
+    <SUP1>Superbot↔️BtB+Golemotor↔️Guideoplan/GeekoGeekette/ViA/RythmOca/FxImpact↔️STUDIO1,GAME1</SUP1>
+    <BTB1>BtB↔️physique arcade IK drift parkour↔️GOLE1</BTB1>
+    <GOLE1>Golemotor↔️3D GLB monde↔️BTB1</GOLE1>
+    <GOLE1>Golemotor↔️BtB siamois indissociable↔️BTB1</GOLE1>
+    <GUIDE1>Guideoplan↔️plans priorités↔️STUDIO1,GAME1</GUIDE1>
+    <GG1>GeekoGeekette↔️UX TPS emoji mobile manette↔️HUD1,CTL1</GG1>
+    <VIA1>ViA↔️complice fédérateur↔️BLM1,LLM1,SUP1</VIA1>
+    <RYTH1>RythmOca↔️zones intensité tempo↔️AU1</RYTH1>
+    <FX1>FxImpact↔️SFX combo flag loot↔️AU1</FX1>
+    <STUDIO1>Mini-Studio multi-fenêtres↔️GLB JSON scène test↔️GAME1,ST1</STUDIO1>
+    <GAME1>Video Games↔️moteur Canvas/Three.js↔️RCP1,STUDIO1</GAME1>
+    <ST1>COS v4↔️COSLangage COSMini CosAlnum COSConnect↔️STUDIO1,GAME1</ST1>
+    <ATK1>clic↔️1 action/coup ou 2 combo/double↔️FX1,MX1,SST1</ATK1>
+    <SST1>Superstar↔️balance Paragon rotation oscillation↔️ATK1,HUD1</SST1>
+    <DATA1>libraries.json↔️8 véhicules 6 classes↔️CHR1,VH1,MX1</DATA1>
+    <CRS1>courses.json↔️7 Courses↔️C1,C2,C3,C4,C5,C6,C7</CRS1>
+    <CITY1>city-districts.json↔️7 quartiers 140 rues↔️C1,C2,C3,C4,C5,C6,C7</CITY1>
+    <CHR1>character-creator↔️6 temps sauvegarde↔️CHR1,DATA1,STUDIO1</CHR1>
+    <MOB1>Samsung A56 tactile↔️Bluetooth gamepad↔️CTL1,HUD1</MOB1>
+    <TP1>Téléportal↔️zone course tactique flag rule↔️CXA1,C4</TP1>
+  </Value>
+</cos>
