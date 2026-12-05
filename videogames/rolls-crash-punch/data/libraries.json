@@ -1,1 +1,332 @@
-{"version":"1.0.0","project":"Rolls-Crash-punch : Stick-Emojis","stickColors":{"classicVivid":[{"id":"red-vivid","name":"Rouge vif","hex":"#ff1f3d"},{"id":"cobalt","name":"Bleu cobalt","hex":"#0b5fff"},{"id":"yellow-primary","name":"Jaune primaire","hex":"#ffd400"}],"retro":[{"id":"synthwave","name":"Néon rétro synthwave","hex":"#ff2d95"},{"id":"cyan-crt","name":"Cyan CRT","hex":"#00f5d4"},{"id":"violet-retro","name":"Violet rétro","hex":"#8a4fff"}],"postModern":[{"id":"pastel","name":"Pastel","hex":"#ffc6c6"},{"id":"chrome","name":"Chrome","hex":"#d7dce5"},{"id":"ink","name":"Noir lisible","hex":"#111111"}]},"stickEmojis":{"heads":["😎","😡","🤪","🤖","🥷"],"expressions":{"neutral":"neutre","combat":"concentré/combat","euphoric":"euphorique/figure","surprised":"surpris/choc","boost":"vénère/boost"}},"classes":[{"id":"guardian","name":"Gardien","stage2":"Soldat","evolution":"Gardien -> Soldat","weaponStuffTree":"guardian","classPower":"Protection / Parade"},{"id":"engineer","name":"Ingenieur","stage2":"Physicien","evolution":"Ingenieur -> Physicien","weaponStuffTree":"engineer","classPower":"Construction / Physique"},{"id":"alchemist","name":"Alchimiste","stage2":"Docteur","evolution":"Alchimiste -> Docteur","weaponStuffTree":"alchemist","classPower":"Elixir / Soin"},{"id":"psychiatrist","name":"Psychiatre","stage2":"Mentaliste","evolution":"Psychiatre -> Mentaliste","weaponStuffTree":"psychiatrist","classPower":"Mental / Contrôle"},{"id":"fighter","name":"Fighter","stage2":"Lutteur","evolution":"Fighter -> Lutteur","weaponStuffTree":"fighter","classPower":"Combat / Lutte"},{"id":"hybrid","name":"Hybride","stage2":"Hybride","evolution":"Hybride","weaponStuffTree":"hybrid","classPower":"Hybride","requiresSubscription":true}],"vehicles":[{"id":"quad","name":"Quad","power":"Quad Turbo","variants":["stock","offroad","neon"]},{"id":"moto","name":"Moto","power":"Moto Drift","variants":["stock","speed","neon"]},{"id":"rollers","name":"Rollers","power":"Roller Slide","variants":["stock","rail","neon"]},{"id":"sliders","name":"Sliders","power":"Slider Glide","variants":["stock","ice","neon"]},{"id":"drone-porteur","name":"Drone-porteur","power":"Drone Lift","variants":["stock","shield","neon"]},{"id":"shoesjump","name":"ShoesJump","power":"Jump Boost","variants":["stock","double","neon"]},{"id":"vtt","name":"VTT","power":"VTT Offroad","variants":["stock","dirt","neon"]},{"id":"bmx","name":"BMX","power":"BMX Flip","variants":["stock","grind","neon"]}],"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true,"notInterchangeableDuringRun":true,"unlockClassWeaponsStuff":true,"unlockVehicleVariantsSameType":true}}
+{
+  "version": "1.0.0",
+  "project": "Rolls-Crash-punch : Stick-Emojis",
+  "stickColors": {
+    "classicVivid": [
+      {
+        "id": "red-vivid",
+        "name": "Rouge vif",
+        "hex": "#ff1f3d"
+      },
+      {
+        "id": "cobalt",
+        "name": "Bleu cobalt",
+        "hex": "#0b5fff"
+      },
+      {
+        "id": "yellow-primary",
+        "name": "Jaune primaire",
+        "hex": "#ffd400"
+      }
+    ],
+    "retro": [
+      {
+        "id": "synthwave",
+        "name": "Néon rétro synthwave",
+        "hex": "#ff2d95"
+      },
+      {
+        "id": "cyan-crt",
+        "name": "Cyan CRT",
+        "hex": "#00f5d4"
+      },
+      {
+        "id": "violet-retro",
+        "name": "Violet rétro",
+        "hex": "#8a4fff"
+      }
+    ],
+    "postModern": [
+      {
+        "id": "pastel",
+        "name": "Pastel",
+        "hex": "#ffc6c6"
+      },
+      {
+        "id": "chrome",
+        "name": "Chrome",
+        "hex": "#d7dce5"
+      },
+      {
+        "id": "ink",
+        "name": "Noir lisible",
+        "hex": "#111111"
+      }
+    ]
+  },
+  "stickEmojis": {
+    "heads": [
+      "😎",
+      "😡",
+      "🤪",
+      "🤖",
+      "🥷"
+    ],
+    "expressions": {
+      "neutral": "neutre",
+      "combat": "concentré/combat",
+      "euphoric": "euphorique/figure",
+      "surprised": "surpris/choc",
+      "boost": "vénère/boost"
+    }
+  },
+  "classes": [
+    {
+      "id": "guardian",
+      "name": "Gardien",
+      "stage2": "Soldat",
+      "evolution": "Gardien -> Soldat",
+      "weaponStuffTree": "guardian",
+      "classPower": "Protection / Parade"
+    },
+    {
+      "id": "engineer",
+      "name": "Ingenieur",
+      "stage2": "Physicien",
+      "evolution": "Ingenieur -> Physicien",
+      "weaponStuffTree": "engineer",
+      "classPower": "Construction / Physique"
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchimiste",
+      "stage2": "Docteur",
+      "evolution": "Alchimiste -> Docteur",
+      "weaponStuffTree": "alchemist",
+      "classPower": "Elixir / Soin"
+    },
+    {
+      "id": "psychiatrist",
+      "name": "Psychiatre",
+      "stage2": "Mentaliste",
+      "evolution": "Psychiatre -> Mentaliste",
+      "weaponStuffTree": "psychiatrist",
+      "classPower": "Mental / Contrôle"
+    },
+    {
+      "id": "fighter",
+      "name": "Fighter",
+      "stage2": "Lutteur",
+      "evolution": "Fighter -> Lutteur",
+      "weaponStuffTree": "fighter",
+      "classPower": "Combat / Lutte"
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybride",
+      "stage2": "Hybride",
+      "evolution": "Hybride",
+      "weaponStuffTree": "hybrid",
+      "classPower": "Hybride",
+      "requiresSubscription": true
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "quad",
+      "name": "Quad",
+      "power": "Quad Turbo",
+      "variants": [
+        "stock",
+        "offroad",
+        "neon",
+        "armor"
+      ],
+      "type": "Quad",
+      "speed": 1.05,
+      "acceleration": 0.9,
+      "handling": 0.9,
+      "jumpBounce": 0.8,
+      "weightImpact": 1.1,
+      "superstarStability": 1.05,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "moto",
+      "name": "Moto",
+      "power": "Moto Drift",
+      "variants": [
+        "stock",
+        "speed",
+        "neon",
+        "rider"
+      ],
+      "type": "Moto",
+      "speed": 1.25,
+      "acceleration": 1.15,
+      "handling": 1.15,
+      "jumpBounce": 0.95,
+      "weightImpact": 0.85,
+      "superstarStability": 0.9,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "rollers",
+      "name": "Rollers",
+      "power": "Roller Slide",
+      "variants": [
+        "stock",
+        "rail",
+        "neon",
+        "skate"
+      ],
+      "type": "Rollers",
+      "speed": 1.1,
+      "acceleration": 1.05,
+      "handling": 1.25,
+      "jumpBounce": 1.15,
+      "weightImpact": 0.8,
+      "superstarStability": 1.0,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "sliders",
+      "name": "Sliders",
+      "power": "Slider Glide",
+      "variants": [
+        "stock",
+        "ice",
+        "neon",
+        "hover"
+      ],
+      "type": "Sliders",
+      "speed": 1.0,
+      "acceleration": 0.95,
+      "handling": 1.3,
+      "jumpBounce": 1.0,
+      "weightImpact": 0.85,
+      "superstarStability": 1.05,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "drone-porteur",
+      "name": "Drone-porteur",
+      "power": "Drone Lift",
+      "variants": [
+        "stock",
+        "shield",
+        "neon",
+        "fast"
+      ],
+      "type": "Drone-porteur",
+      "speed": 0.95,
+      "acceleration": 1.0,
+      "handling": 1.05,
+      "jumpBounce": 1.25,
+      "weightImpact": 0.9,
+      "superstarStability": 0.95,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "shoesjump",
+      "name": "ShoesJump",
+      "power": "Jump Boost",
+      "variants": [
+        "stock",
+        "double",
+        "neon",
+        "spring"
+      ],
+      "type": "ShoesJump",
+      "speed": 0.9,
+      "acceleration": 1.1,
+      "handling": 1.1,
+      "jumpBounce": 1.45,
+      "weightImpact": 0.8,
+      "superstarStability": 0.95,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true,
+      "perfectLanding": true,
+      "verticalShockwave": true,
+      "landingTiming": "perfect landing",
+      "groundBounceTiming": "perfect landing",
+      "shockwave": "vertical",
+      "note": "ShoesJump : timing de rebond au sol perfect landing + onde de choc verticale."
+    },
+    {
+      "id": "vtt",
+      "name": "VTT",
+      "power": "VTT Offroad",
+      "variants": [
+        "stock",
+        "dirt",
+        "neon",
+        "dualSuspension"
+      ],
+      "type": "VTT",
+      "speed": 1.1,
+      "acceleration": 1.0,
+      "handling": 1.1,
+      "jumpBounce": 1.1,
+      "weightImpact": 1.05,
+      "superstarStability": 1.1,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    },
+    {
+      "id": "bmx",
+      "name": "BMX",
+      "power": "BMX Flip",
+      "variants": [
+        "stock",
+        "grind",
+        "neon",
+        "light"
+      ],
+      "type": "BMX",
+      "speed": 1.15,
+      "acceleration": 1.05,
+      "handling": 1.2,
+      "jumpBounce": 1.2,
+      "weightImpact": 0.95,
+      "superstarStability": 1.0,
+      "shortcuts": true,
+      "holes": true,
+      "floors": true,
+      "narrowPassages": true,
+      "exclusiveShortcuts": true,
+      "vehicleAdapted": true
+    }
+  ],
+  "identity": {
+    "oneClassOnly": true,
+    "oneVehicleTypeOnly": true,
+    "notInterchangeableDuringRun": true,
+    "unlockClassWeaponsStuff": true,
+    "unlockVehicleVariantsSameType": true,
+    "unlockVehicleVariantsSameTypeOnly": true
+  }
+}
