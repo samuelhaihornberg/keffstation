@@ -1,0 +1,20 @@
+{
+"id":"conquete-base",
+"name":"Conquête de base",
+"type":"Course",
+"district":"conquete-base",
+"streetCountInDistrict":140,
+"scale":{"mainAxisStreets":1,"mainAxisMax":10,"kinds":["petite","moyenne","grande"],"adjacentCrossingStreets":true,"crossingsActive":true},
+"route":{"streetTypes":["petite","moyenne","grande"],"adjacentCrossings":true,"crossings":["X1A","X1B"],"captureControlZones":true,"vehicleAdaptedPassages":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"parkourShortcuts":true},
+"variants":{
+"1A":{"id":"1A","freeZone":"zone-1A","participants":"solo","crossings":"few","streetCount":4},
+"1B":{"id":"1B","freeZone":"zone-1B","participants":"duel","crossings":"medium","streetCount":6},
+"1C":{"id":"1C","freeZone":"zone-1C","participants":"equipe","crossings":"many","streetCount":8}
+},
+"combat":{"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true,"paragon":true,"superstar":"longDiamondRotatingOscillating","superstarStability":true},
+"loot":{"run":["speed","attack","defense","hp","critical","ultime","comboPoints","rallongeurs","raccourcis"],"special":["special","persistent","progression"]},
+"render":"Simpson x Disney",
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"vehicles":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true}
+}
