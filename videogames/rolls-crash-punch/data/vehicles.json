@@ -1,0 +1,10 @@
+[
+{"id":"quad","name":"Quad","speed":1.05,"drift":1.15,"parkourJump":0.8,"meleeDamage":0.9,"rangeDamage":1.05,"offroad":1.2},
+{"id":"moto","name":"Moto","speed":1.25,"drift":1.0,"parkourJump":0.9,"meleeDamage":1.0,"rangeDamage":1.1,"offroad":0.85},
+{"id":"rollers","name":"Rollers","speed":1.1,"drift":1.25,"parkourJump":1.15,"meleeDamage":0.85,"rangeDamage":1.0,"offroad":0.9},
+{"id":"sliders","name":"Sliders","speed":1.0,"drift":1.3,"parkourJump":1.0,"meleeDamage":0.9,"rangeDamage":0.95,"offroad":1.15},
+{"id":"drone-porteur","name":"Drone-porteur","speed":0.95,"drift":1.05,"parkourJump":1.25,"meleeDamage":0.9,"rangeDamage":1.05,"offroad":1.0},
+{"id":"shoesjump","name":"ShoesJump","speed":0.9,"drift":0.95,"parkourJump":1.45,"meleeDamage":1.05,"rangeDamage":1.0,"offroad":1.0},
+{"id":"vtt","name":"VTT","speed":1.1,"drift":1.1,"parkourJump":1.1,"meleeDamage":1.05,"rangeDamage":1.0,"offroad":1.25},
+{"id":"bmx","name":"BMX","speed":1.15,"drift":1.2,"parkourJump":1.2,"meleeDamage":1.1,"rangeDamage":0.95,"offroad":1.1}
+]

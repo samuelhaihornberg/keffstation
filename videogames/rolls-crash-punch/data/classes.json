@@ -1,0 +1,8 @@
+[
+{"id":"guardian","stage1":"Gardien","stage2":"Soldat","requiresSubscription":false,"speed":0.95,"drift":1.0,"parkourJump":1.0,"meleeDamage":1.1,"rangeDamage":0.9},
+{"id":"engineer","stage1":"Ingénieur","stage2":"Physicien","requiresSubscription":false,"speed":1.0,"drift":1.05,"parkourJump":1.15,"meleeDamage":0.95,"rangeDamage":1.1},
+{"id":"alchemist","stage1":"Alchimiste","stage2":"Docteur","requiresSubscription":false,"speed":0.95,"drift":1.0,"parkourJump":1.05,"meleeDamage":0.95,"rangeDamage":1.15},
+{"id":"psychiatrist","stage1":"Psychiatre","stage2":"Mentaliste","requiresSubscription":false,"speed":1.0,"drift":1.0,"parkourJump":1.05,"meleeDamage":0.9,"rangeDamage":1.15},
+{"id":"fighter","stage1":"Fighter","stage2":"Lutteur","requiresSubscription":false,"speed":1.05,"drift":1.0,"parkourJump":1.1,"meleeDamage":1.25,"rangeDamage":1.0},
+{"id":"hybrid","stage1":"Hybride","stage2":"Hybride","requiresSubscription":true,"speed":1.15,"drift":1.15,"parkourJump":1.15,"meleeDamage":1.15,"rangeDamage":1.15}
+]
