@@ -1,0 +1,16 @@
+{
+"id":"capture-drapeaux",
+"name":"Bataille / Capture de drapeaux",
+"type":"Course",
+"district":"capture-drapeaux",
+"streetCountInDistrict":140,
+"scale":{"mainAxisStreets":1,"mainAxisMax":10,"kinds":["petite","moyenne","grande"],"adjacentCrossingStreets":true,"crossingsActive":true},
+"route":{"basesCamps":true,"attackCorridors":true,"combatLines":true,"crossings":true,"holes":true,"narrowPassages":true,"vehicleAdaptedPassages":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"parkourShortcuts":true},
+"variants":{"4A":{"id":"4A","freeZone":"zone-4A","participants":"duel","crossings":"few","streetCount":4},"4B":{"id":"4B","freeZone":"zone-4B","participants":"equipe","crossings":"medium","streetCount":6},"4C":{"id":"4C","freeZone":"zone-4C","participants":"championnat","crossings":"many","streetCount":8}},
+"flagRules":{"adverseFlagCanReturnOnlyIfOwnFlagNotCaptured":true,"ownFlagMustNotBeCaptured":true,"recoverDefendOwnFlag":true,"flagCarrierCannotUseLongDistanceTeleportalToFinalCamp":true,"teleportalFlagCarrierRestriction":true},
+"combat":{"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true,"paragon":true,"superstar":"longDiamondRotatingOscillating"},
+"loot":{"run":["speed","attack","defense","hp","critical","ultime","comboPoints","rallongeurs","raccourcis"],"special":["special","persistent","progression"]},
+"render":"Simpson x Disney",
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true}
+}
