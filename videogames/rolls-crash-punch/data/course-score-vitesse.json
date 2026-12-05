@@ -1,0 +1,16 @@
+{
+"id":"score-vitesse",
+"name":"Score de vitesse",
+"type":"Course",
+"district":"score-vitesse",
+"streetCountInDistrict":140,
+"scale":{"mainAxisStreets":1,"mainAxisMax":10,"kinds":["petite","moyenne","grande"],"adjacentCrossingStreets":true,"crossingsActive":true},
+"route":{"smallTechnicalStreets":true,"highSpeedLargeStreets":true,"riskCrossings":true,"chronoWindows":true,"speedLines":true,"temporaryRallongeurs":true,"vehicleExclusiveShortcuts":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"kinds":["petite","moyenne","grande"]},
+"variants":{"3A":{"id":"3A","freeZone":"zone-3A","participants":"solo","crossings":"few","streetCount":4},"3B":{"id":"3B","freeZone":"zone-3B","participants":"duel","crossings":"medium","streetCount":6},"3C":{"id":"3C","freeZone":"zone-3C","participants":"equipe","crossings":"many","streetCount":8}},
+"dynamics":{"progressiveFov":true,"drift":true,"superstarBoosts":true,"combatInCourse":true,"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true,"paragon":true},
+"loot":{"run":["speed","temporaryRallongeurs","raccourcis","combo"],"special":["persistent","progression"]},
+"render":"Simpson x Disney",
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true},
+"vehicles":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"]
+}
