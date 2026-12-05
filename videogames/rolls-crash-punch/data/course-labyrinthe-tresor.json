@@ -1,0 +1,16 @@
+{
+"id":"labyrinthe-tresor",
+"name":"Recherche de trésor en labyrinthe",
+"type":"Course",
+"district":"labyrinthe-tresor",
+"streetCountInDistrict":140,
+"scale":{"stepsPerStage":1,"stepsMax":10,"kinds":["petite","moyenne","grande"],"multipleCrossings":true},
+"route":{"urbanArchitecturalMaze":true,"smallStreets":true,"impasses":true,"narrowHoles":true,"mediumStreets":true,"largeAvenues":true,"squares":true,"crossings":true,"treasuresChests":true,"vehicleAdaptedPassages":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"parkourShortcuts":true},
+"variants":{"5A":{"id":"5A","freeZone":"zone-5A","participants":"solo","crossings":"few","streetCount":4},"5B":{"id":"5B","freeZone":"zone-5B","participants":"duel","crossings":"medium","streetCount":6},"5C":{"id":"5C","freeZone":"zone-5C","participants":"equipe","crossings":"many","streetCount":8}},
+"exploration":{"treasureSearch":true,"combat":true,"superstar":true,"paragon":true},
+"combat":{"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true},
+"loot":{"run":["speed","attack","defense","hp","critical","ultime","comboPoints","raccourcis"],"special":["special","persistent","progression"]},
+"render":"Simpson x Disney",
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true}
+}
