@@ -1,1 +1,214 @@
-[{"id":"conquete-base","name":"Conquête de base","type":"Course","shortcuts":true,"loot":true},{"id":"score-figures","name":"Score de figures","type":"Course","shortcuts":true,"loot":true},{"id":"score-vitesse","name":"Score de vitesse","type":"Course","shortcuts":true,"loot":true},{"id":"bataille-drapeaux","name":"Bataille de drapeaux","type":"Course","shortcuts":true,"loot":true,"captureFlag":{"adverseFlagCanReturnOnlyIfOwnFlagNotCaptured":true}},{"id":"capture-drapeaux","name":"Capture de drapeaux","type":"Course","shortcuts":true,"loot":true,"captureFlag":{"adverseFlagCanReturnOnlyIfOwnFlagNotCaptured":true}},{"id":"tresor-labyrinthe","name":"Recherche de trésor en labyrinthe","type":"Course","shortcuts":true,"loot":true},{"id":"mine-labyrinthe","name":"Mine labyrinthe","type":"Course","shortcuts":true,"loot":true},{"id":"labyrinthe-coupe-feu","name":"Labyrinthe Coupe de Feu","type":"Course","shortcuts":true,"loot":true,"traps":true,"creatures":true,"floors":true,"narrowPassages":true,"holes":true,"vehicleShortcuts":true,"exclusiveShortcuts":true}]
+[
+  {
+    "id": "conquete-base",
+    "name": "Conquête de base",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ]
+  },
+  {
+    "id": "score-figures",
+    "name": "Score de figures",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ]
+  },
+  {
+    "id": "score-vitesse",
+    "name": "Score de vitesse",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ]
+  },
+  {
+    "id": "bataille-drapeaux",
+    "name": "Bataille de drapeaux",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "captureFlag": {
+      "adverseFlagCanReturnOnlyIfOwnFlagNotCaptured": true
+    },
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ]
+  },
+  {
+    "id": "capture-drapeaux",
+    "name": "Capture de drapeaux",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "captureFlag": {
+      "adverseFlagCanReturnOnlyIfOwnFlagNotCaptured": true
+    },
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ]
+  },
+  {
+    "id": "tresor-labyrinthe",
+    "name": "Recherche de trésor en labyrinthe",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ],
+    "traps": true,
+    "creatures": true,
+    "floors": true,
+    "narrowPassages": true,
+    "holes": true,
+    "vehicleAdapted": true,
+    "exclusiveShortcuts": true
+  },
+  {
+    "id": "mine-labyrinthe",
+    "name": "Mine labyrinthe",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ],
+    "traps": true,
+    "creatures": true,
+    "floors": true,
+    "narrowPassages": true,
+    "holes": true,
+    "vehicleAdapted": true,
+    "exclusiveShortcuts": true
+  },
+  {
+    "id": "labyrinthe-coupe-feu",
+    "name": "Labyrinthe Coupe de Feu",
+    "type": "Course",
+    "shortcuts": true,
+    "loot": true,
+    "traps": true,
+    "creatures": true,
+    "floors": true,
+    "narrowPassages": true,
+    "holes": true,
+    "vehicleShortcuts": true,
+    "exclusiveShortcuts": true,
+    "runLoot": [
+      "speed",
+      "attack",
+      "defense",
+      "hp",
+      "critical",
+      "ultime",
+      "comboPoints",
+      "rallongeurs",
+      "raccourcis"
+    ],
+    "specialLoot": [
+      "special",
+      "persistent",
+      "progression"
+    ],
+    "vehicleAdapted": true
+  }
+]
