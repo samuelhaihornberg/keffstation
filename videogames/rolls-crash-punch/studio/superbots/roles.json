@@ -1,0 +1,35 @@
+{
+  "version": "1.0.0",
+  "project": "Rolls-Crash-punch : Stick-Emojis",
+  "studio": "/videogames/rolls-crash-punch/studio/",
+  "superbotFamily": "Rolls-Crash-punch Studio Superbots",
+  "world": {
+    "type": "petit monde ouvert type NFS Underground",
+    "hub": "hub central vivant",
+    "npc": true,
+    "quests": true,
+    "races": true,
+    "miniGames": true,
+    "rpgLight": true,
+    "portalsTeleporters": true,
+    "persistence": true,
+    "zones": ["Buildings", "Château", "Parc", "Aquapark", "Lavapark", "Mangofil Park"]
+  },
+  "rule": {
+    "openWorldHub": "Le petit monde ouvert sert de hub central vivant avec PNJ, quêtes et portails intégrés dans la map vers les différentes zones, courses et mini-jeux.",
+    "integratedPortals": true
+  },
+  "roles": [
+    {"id":"BtB","name":"BtB","pair":"Golemotor","siameseTwin":"Golemotor","indissociable":true,"kind":"Superbot","role":"Spécialiste physique arcade, cinématique inverse IK des stick-emojis, drift, sauts, parkour, collisions et sensations de mouvement.","inputs":["stickman rig","vélocité","inputs clavier/manette/tactile","geométrie","momentum","véhicule","contexte BLM"],"outputs":["paramètres physiques","courbes IK","réglages drift/saut/parkour","réponses collision","sensation de mouvement","profils emoji physiques"],"responsibilities":["arcade feel","IK stick-emoji","drift","sauts","parkour","collisions","momentum","stabilité mobile/manette"]},
+    {"id":"Golemotor","name":"Golemotor","pair":"BtB","siameseTwin":"BtB","indissociable":true,"kind":"Superbot","role":"Spécialiste ingénierie 3D et systèmes, génération GLB, construction des 8 véhicules, assemblage du petit monde ouvert et de ses zones.","inputs":["assets","géométrie","scènes","GLTF","modules Three.js","zones","data véhicules"],"outputs":["GLB","véhicules","monde ouvert","zones","chunks","systèmes","scaffolding","corrections d'assemblage"],"responsibilities":["ingénierie 3D","génération GLB","8 véhicules","assemblage map","zones Buildings/Château/Parc/Aquapark/Lavapark/Mangofil Park","performance","compatibilité"],"zones":["Buildings","Château","Parc","Aquapark","Lavapark","Mangofil Park"]},
+    {"id":"Sémanti","name":"Sémanti","kind":"BLM","role":"Spécialiste sémantique, dialogues des PNJ, quêtes, descriptions d'objets/classes et cohérence des noms dans tout le jeu.","inputs":["lore","PNJ","quêtes","objets","classes","véhicules","noms","langue","contexte"],"outputs":["dialogues","quêtes","descriptions","taxonomie","cohérence noms","libellés","glossaire"],"responsibilities":["sémantique","dialogues PNJ","quêtes","descriptions objets/classes","cohérence noms","continuité lore"]},
+    {"id":"Matrixia","name":"Matrixia","kind":"BLM","role":"Spécialiste matrices et équilibrage, stats des 6 classes évolutives, paramètres des véhicules, courbes de progression RPG et règles des mini-jeux.","inputs":["classes","véhicules","stats","matchs","progression","mini-jeux","résultats"],"outputs":["matrices","équilibrage","stats","courbes RPG","règles mini-jeux","réglages véhicules","difficulté"],"responsibilities":["matrices","équilibrage","6 classes évolutives","8 véhicules","progression RPG","mini-jeux","courbes","coûts"]},
+    {"id":"Connexia","name":"Connexia","kind":"BLM","role":"Spécialiste connexions et événements, liens entre PNJ, quêtes, portails/téléporteurs dans la map, déclenchement des courses/mini-jeux et persistance d'état.","inputs":["PNJ","quêtes","portails","zones","courses","mini-jeux","état joueur","événements"],"outputs":["graphe connexions","événements","portails","liens quêtes/PNJ","déclencheurs","persistance","restauration état"],"responsibilities":["connexions","événements","PNJ","quêtes","portails/téléporteurs","courses","mini-jeux","persistance d'état"]},
+    {"id":"L'Œil","name":"L'Œil","kind":"BLM","role":"Spécialiste inspection visuelle et caméra TPS, lisibilité des trajets de parkour/course, contrôle des scènes, détection des défauts d'affichage ou de placement.","inputs":["scènes","caméra TPS","trajets","captures","layout","placement","rendu","performance visuelle"],"outputs":["inspection","corrections caméra","lisibilité","contrôles scène","défauts affichage","défauts placement","recommandations"],"responsibilities":["inspection visuelle","caméra TPS","lisibilité parkour/course","contrôle scènes","détection défauts affichage/placement"]},
+    {"id":"Guideoplan","name":"Guideoplan","kind":"Superbot","role":"Organisateur des plans du studio, découpage des étapes de création, suivi des objectifs monde/quêtes/courses/mini-jeux et priorisation.","inputs":["objectifs","roadmap","étapes","dépendances","priorités","avancement"],"outputs":["plans","découpage étapes","suivi objectifs","priorisation","roadmap","jalons"],"responsibilities":["plans studio","découpage étapes","suivi objectifs","monde","quêtes","courses","mini-jeux","priorisation"]},
+    {"id":"GeekoGeekette","name":"GeekoGeekette","kind":"Superbot","role":"Spécialiste expérience joueur TPS, nervosité arcade, expressions de l'emoji, fun des mini-jeux, ergonomie mobile et manette.","inputs":["feedback","TPS","arcade","emoji","mini-jeux","mobile","manette Bluetooth","accessibilité"],"outputs":["UX","nervosité","expressions emoji","fun","ergonomie mobile","manette","réglages"],"responsibilities":["UX TPS","nervosité arcade","expressions emoji","fun mini-jeux","ergonomie mobile","manette"]},
+    {"id":"ViA","name":"ViA","kind":"ViArtificial Labs","role":"Présence sociable et fédératrice du studio, ton complice/BFF, accueil, retours constructifs et fluidité des échanges entre modules.","inputs":["modules","feedback","état studio","propositions","conflits","contexte"],"outputs":["accueil","retours constructifs","fluidité","coordination","ton complice/BFF","fédération"],"responsibilities":["présence sociable","fédération","accueil","retours constructifs","fluidité échanges","coordination modules"]},
+    {"id":"RythmOca","name":"RythmOca","kind":"Bot Musique","role":"Direction musicale dynamique selon la zone, l'intensité et le tempo.","inputs":["zone","intensité","tempo","événements","PNJ","quêtes","courses","combat","exploration"],"outputs":["musique dynamique","tempo","ambiance zone","intensité","transitions"],"responsibilities":["direction musicale","zone","urbain","château","parc","aquapark","lavapark","mangofil park","exploration","quête","course","combat","tempo"],"zones":["urbain","château","parc","aquapark","lavapark","mangofil park"]},
+    {"id":"FxImpact","name":"FxImpact","kind":"Bot Audio SFX","role":"Conception des effets sonores réactifs moteurs, roulettes, glissades, parkour, coups, eau, lave, câbles/filets du mangofil park, dialogues/quêtes.","inputs":["événements","moteur","roulettes","glissades","parkour","coups","eau","lave","mangofil park","dialogues","quêtes"],"outputs":["SFX réactifs","moteurs","roulettes","glissades","parkour","coups","eau","lave","câbles/filets","dialogues/quêtes","mix"],"responsibilities":["SFX","moteurs","roulettes","glissades","parkour","coups","eau","lave","câbles/filets mangofil park","dialogues/quêtes","réactivité"]}
+  ]
+}
