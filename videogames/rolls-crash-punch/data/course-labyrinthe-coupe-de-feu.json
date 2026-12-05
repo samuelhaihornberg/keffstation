@@ -1,0 +1,15 @@
+{
+"id":"labyrinthe-coupe-de-feu",
+"name":"Labyrinthe façon Coupe de Feu",
+"type":"Course",
+"district":"labyrinthe-coupe-de-feu",
+"streetCountInDistrict":140,
+"scale":{"routesPerRun":1,"routesMax":10,"kinds":["petite","moyenne","grande"],"trappedCrossings":true,"multiLevel":true},
+"route":{"multiLevel":true,"floors":true,"smallStreets":true,"narrowHoles":true,"mediumStreets":true,"largeVeins":true,"traps":true,"mobileCreatures":true,"movingObstacles":true,"vehicleSpecificPassages":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"riskyShortcuts":true,"trappedCrossings":true},
+"variants":{"7A":{"id":"7A","freeZone":"zone-7A","participants":"solo","crossings":"few","streetCount":4},"7B":{"id":"7B","freeZone":"zone-7B","participants":"duel","crossings":"medium","streetCount":6},"7C":{"id":"7C","freeZone":"zone-7C","participants":"equipe","crossings":"many","streetCount":8}},
+"combat":{"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true,"paragon":true,"superstar":"longDiamondRotatingOscillating"},
+"loot":{"run":["speed","attack","defense","hp","critical","ultime","comboPoints","raccourcis"],"special":["special","persistent","progression"]},
+"render":"Simpson x Disney",
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true}
+}
