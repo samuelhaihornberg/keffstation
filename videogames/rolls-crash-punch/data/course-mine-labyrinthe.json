@@ -1,0 +1,16 @@
+{
+"id":"mine-labyrinthe",
+"name":"Mine labyrinthe",
+"type":"Course",
+"district":"mine-labyrinthe",
+"streetCountInDistrict":140,
+"scale":{"galleriesPerStep":1,"galleriesMax":10,"kinds":["petite","moyenne","grande"],"undergroundRockCrossings":true,"shortcuts":true},
+"route":{"smallCracks":true,"narrowHoles":true,"mediumGalleries":true,"largeCaverns":true,"mainVeins":true,"crossings":true,"railsCarts":true,"obstaclesRockfalls":true,"miningTreasures":true,"vehicleAdaptedPassages":["Quad","Moto","Rollers","Sliders","Drone-porteur","ShoesJump","VTT","BMX"],"shortcuts":true},
+"variants":{"6A":{"id":"6A","freeZone":"zone-6A","participants":"solo","crossings":"few","streetCount":4},"6B":{"id":"6B","freeZone":"zone-6B","participants":"duel","crossings":"medium","streetCount":6},"6C":{"id":"6C","freeZone":"zone-6C","participants":"equipe","crossings":"many","streetCount":8}},
+"materials":{"type":"PBR","rock":true,"metal":true,"rail":true,"glow":true,"roughness":true,"metalness":true,"normalMap":true},
+"render":"Simpson x Disney",
+"combat":{"oneClickOneActionOrHit":true,"twoHitsIfPreMountedOrDualWieldOrTwoArms":true,"paragon":true,"superstar":"longDiamondRotatingOscillating"},
+"loot":{"run":["speed","attack","defense","hp","critical","ultime","comboPoints","raccourcis"],"special":["mining","persistent","progression"]},
+"audio":{"music":"RythmOca","sfx":"FxImpact"},
+"identity":{"oneClassOnly":true,"oneVehicleTypeOnly":true}
+}
