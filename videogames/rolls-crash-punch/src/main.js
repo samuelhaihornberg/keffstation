@@ -122,21 +122,46 @@ function setNormalScreen() {
   setPlaying();
   return exitFullscreenSafe().then(() => { setScreenMode('normal'); syncScreen(); }).catch(() => setScreenMode('normal'));
 }
+function bindTap(el, fn) {
+  if (!el || el.dataset.cosBound === '1') return;
+  el.dataset.cosBound = '1';
+  let lastTouch = 0;
+  const fire = (e) => {
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    if (e.type === 'click' && Date.now() - lastTouch < 600) { e.preventDefault(); return; } // évite touchend+click doublon
+    if (e.type === 'touchend' || e.type === 'touchcancel') { lastTouch = Date.now(); e.preventDefault(); e.stopPropagation(); }
+    else { e.preventDefault(); e.stopPropagation(); }
+    try { fn(e); } catch (err) { console.warn('tap', err); }
+  };
+  el.addEventListener('click', fire);
+  el.addEventListener('touchend', fire, { passive: false });
+  el.addEventListener('touchcancel', fire, { passive: false });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); try { fn(e); } catch (err) { console.warn('key', err); } } });
+}
+function handleScreenControl(b, e) {
+  e?.preventDefault?.(); e?.stopPropagation?.();
+  const action = b.dataset.action || b.dataset.fn || b.dataset.task || b.dataset.screen || b.dataset.value || b.value;
+  const mode = b.dataset.screen || b.dataset.mode || b.dataset.value || b.value;
+  if (action === 'setFullscreen' || mode === 'fullscreen' || action === 'fullscreen') setFullscreen();
+  else if (action === 'setFullscreenWindowed' || mode === 'windowed-fullscreen' || mode === 'fullscreen-windowed' || action === 'fullscreen-windowed' || action === 'windowed-fullscreen') setFullscreenWindowed();
+  else if (action === 'setNormalScreen' || mode === 'normal' || action === 'normal' || action === 'normal-screen') setNormalScreen();
+  else setNormalScreen();
+}
 function setupScreenControls() {
+  const root = document.getElementById('screen-controls');
   const fullscreenBtn = document.getElementById('fullscreen') || document.getElementById('fullscreenBtn');
   const windowedBtn = document.getElementById('fullscreen-windowed') || document.getElementById('windowedFullscreenBtn') || document.getElementById('fullscreen-windowedBtn');
   const normalBtn = document.getElementById('normal-screen') || document.getElementById('normalScreenBtn');
-  fullscreenBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setFullscreen(); });
-  windowedBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setFullscreenWindowed(); });
-  normalBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setNormalScreen(); });
-  document.querySelectorAll('#screen-controls [data-screen]').forEach(b => b.addEventListener('click', e => {
-    e.preventDefault(); e.stopPropagation();
-    if (b.dataset.screen === 'fullscreen') setFullscreen();
-    else if (b.dataset.screen === 'windowed-fullscreen') setFullscreenWindowed();
-    else setNormalScreen();
-  }));
+  // UNE seule liaison par bouton. `data-*`, `value`, `@ID`, `data-task`, `data-permission`, `aria-*`.
+  bindTap(fullscreenBtn, e => handleScreenControl(fullscreenBtn, e));
+  bindTap(windowedBtn, e => handleScreenControl(windowedBtn, e));
+  bindTap(normalBtn, e => handleScreenControl(normalBtn, e));
+  root?.querySelectorAll?.('[data-screen],[data-action],[data-fn],[data-task],[data-value],button').forEach(b => {
+    if (b === fullscreenBtn || b === windowedBtn || b === normalBtn) return;
+    bindTap(b, e => handleScreenControl(b, e));
+  });
+  updateScreenButtons();
 }
-
 // ---- Play : 1 clic = lancer. Déclaré + câblé AVANT tout `await`. ----
 function start(ev) {
   ev?.preventDefault?.();
@@ -152,10 +177,9 @@ function start(ev) {
 
 if (play) {
   play.type = 'button';
-  play.addEventListener('click', start);
-  play.addEventListener('touchend', e => { e.preventDefault(); start(e); }, { passive: false });
-  // accessibilité clavier
-  play.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(e); } });
+  play.value = play.value || 'start';
+  play.dataset.action = play.dataset.action || 'start';
+  bindTap(play, start);
 }
 window.toggleFullscreen = toggleFullscreen;
 window.setFullscreen = setFullscreen;

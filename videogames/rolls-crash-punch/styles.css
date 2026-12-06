@@ -20,8 +20,8 @@ body.is-fullscreen,body.fullscreen,body.normal-screen,body.playing{max-width:100
 
 
 /* Boutons Fullscreen / Fullscreen windowed / Normal screen */
-#screen-controls,.screen-controls{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));pointer-events:auto;background:linear-gradient(180deg,rgba(5,6,15,.88),rgba(5,6,15,.35));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:100vw}
-#screen-controls button,.screen-controls button{pointer-events:auto;cursor:pointer;min-width:44px;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #39ffd644;background:rgba(11,18,48,.85);color:#e8ecff;font-weight:800;font-size:.8rem;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#screen-controls,.screen-controls{touch-action:manipulation;-ms-touch-action:manipulation;position:fixed;top:0;left:0;right:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(8px,env(safe-area-inset-left));pointer-events:auto;background:linear-gradient(180deg,rgba(5,6,15,.88),rgba(5,6,15,.35));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:100vw}
+#screen-controls button,.screen-controls button,.home button,#play{touch-action:manipulation;-ms-touch-action:manipulation;appearance:none;-webkit-appearance:none;-moz-appearance:none;pointer-events:auto;cursor:pointer;min-width:44px;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #39ffd644;background:rgba(11,18,48,.85);color:#e8ecff;font-weight:800;font-size:.8rem;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 #screen-controls button.active,.screen-controls button.active,#screen-controls button[aria-pressed=true],.screen-controls button[aria-pressed=true]{border-color:#ffd76a;background:rgba(57,255,214,.18);color:#39ffd6;box-shadow:0 0 12px #39ffd655}
 #screen-controls button:focus-visible,.screen-controls button:focus-visible{outline:2px solid #ffd76a;outline-offset:2px}
 
@@ -33,3 +33,13 @@ body.mode-windowed-fullscreen,body.fullscreen-windowed,body.windowed-fullscreen{
 body.mode-normal-screen canvas,body.normal-screen canvas{top:52px;right:0;bottom:0;left:0;width:100vw;height:auto;max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px)}
 body.mode-normal-screen .hud,body.normal-screen .hud{top:max(58px,calc(env(safe-area-inset-top) + 58px))}
 @media (max-width:420px){#screen-controls button,.screen-controls button{font-size:.72rem;padding:8px 9px;min-height:42px}}
+
+
+/* Tactile universel : pas de blocage, pas de double tap, pas de scroll horizontal */
+#screen-controls,.screen-controls,#screen-controls button,.screen-controls button,#play{touch-action:manipulation;-ms-touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-moz-user-select:none}
+@media (pointer:coarse){#screen-controls button,.screen-controls button,#play{min-width:48px;min-height:48px;touch-action:manipulation}}
+@media (hover:none){#screen-controls button:hover,.screen-controls button:hover{transform:none}}
+@media screen{body{max-width:100vw;max-height:100dvh;overflow:hidden}}
+@media screen and (max-width:480px){#screen-controls{gap:4px}#screen-controls button,.screen-controls button{font-size:.68rem;padding:7px 8px}}
+@media screen and (min-width:481px) and (max-width:1024px){#screen-controls button,.screen-controls button{min-width:50px;min-height:50px}}
+@media screen and (min-width:1025px){#screen-controls button,.screen-controls button{min-width:52px;min-height:44px}}
