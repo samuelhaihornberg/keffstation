@@ -1,7 +1,5 @@
 // Unified Three.js (WebGL) launcher — no Canvas2D game rendering.
 // Robust Play button: register listener BEFORE any await; never let async init block `start`.
-import { RollsCrashEngine } from '../game/engine.js';
-
 const canvas = document.getElementById('canvas') || document.getElementById('c') || document.createElement('canvas');
 const home = document.getElementById('home');
 const play = document.getElementById('play');
@@ -17,6 +15,7 @@ canvas.style.touchAction = 'none';
 if (!canvas.isConnected) document.body.appendChild(canvas);
 
 let engine = null;
+let RollsCrashEngine = null;
 let raf = 0;
 let started = false;
 
@@ -229,6 +228,9 @@ function frame(t) {
 // ---- init async, ne bloque PAS le câblage du bouton Play ----
 async function init() {
   try {
+    const engineMod = await import('../game/engine.js');
+    RollsCrashEngine = engineMod.RollsCrashEngine || engineMod.default;
+    if (!RollsCrashEngine) throw new Error('RollsCrashEngine indisponible');
     engine = new RollsCrashEngine(canvas);
     resize();
 
