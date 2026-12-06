@@ -23,7 +23,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Verify files exist
         run: |
@@ -33,6 +33,7 @@ jobs:
       - name: Preparer l'artefact (alleger)
         run: |
           rm -f header.mp4
+          rm -rf node_modules tools/node_modules
           echo "Taille de l'artefact : $(du -sh --exclude=.git . | cut -f1)"
 
       - name: Upload artifact
