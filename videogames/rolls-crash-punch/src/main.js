@@ -49,32 +49,104 @@ function exitFullscreenSafe() {
   if (!fn || !isFullscreen()) return Promise.resolve(false);
   try { return Promise.resolve(fn.call(d)).then(() => true).catch(() => false); } catch { return Promise.resolve(false); }
 }
-function toggleFullscreen() { return isFullscreen() ? exitFullscreenSafe() : requestFullscreenSafe(document.documentElement); }
-function syncScreen() {
-  const fs = isFullscreen();
-  document.body.classList.toggle('is-fullscreen', fs);
-  document.body.classList.toggle('fullscreen', fs);
-  document.body.classList.toggle('normal-screen', !fs);
-  document.body.classList.toggle('playing', true);
+function toggleFullscreen() { return isFullscreen() ? setNormalScreen() : setFullscreen(); }
+
+function setPlaying() {
+  if (home) home.hidden = true;
+  document.body.classList.add('playing');
+  canvas.hidden = false;
+  canvas.style.display = 'block';
+  if (hud) hud.hidden = false;
   try { engine?.resize?.(); } catch {}
   try { resize(); } catch {}
+}
+
+function updateScreenButtons() {
+  const mode = document.body.dataset.screenMode || 'normal';
+  const fs = isFullscreen();
+  document.querySelectorAll('#screen-controls [data-screen]').forEach(b => {
+    const m = b.dataset.screen;
+    const on = m === 'fullscreen' ? (mode === 'fullscreen' || fs) : m === 'windowed-fullscreen' ? mode === 'windowed-fullscreen' : mode === 'normal' && !fs && mode !== 'windowed-fullscreen';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.classList.toggle('active', !!on);
+  });
+}
+
+// modes d'affichage : fullscreen natif + fullscreen windowed (CSS) + normal screen ; jamais bloquant
+function setScreenMode(mode = 'normal') {
+  const body = document.body;
+  const fs = isFullscreen();
+  const m = mode === 'fullscreen' ? 'fullscreen' : mode === 'windowed-fullscreen' ? 'windowed-fullscreen' : 'normal';
+  body.dataset.screenMode = m;
+  body.classList.toggle('mode-fullscreen', m === 'fullscreen');
+  body.classList.toggle('mode-windowed-fullscreen', m === 'windowed-fullscreen');
+  body.classList.toggle('mode-normal-screen', m === 'normal');
+  body.classList.toggle('is-fullscreen', fs);
+  body.classList.toggle('native-fullscreen', fs);
+  body.classList.toggle('fullscreen', m === 'fullscreen' || fs);
+  body.classList.toggle('fullscreen-windowed', m === 'windowed-fullscreen');
+  body.classList.toggle('windowed-fullscreen', m === 'windowed-fullscreen');
+  body.classList.toggle('normal-screen', m === 'normal' && !fs);
+  body.classList.add('playing');
+  if (home) home.hidden = true;
+  canvas.hidden = false;
+  canvas.style.display = 'block';
+  try { engine?.resize?.(); } catch {}
+  try { resize(); } catch {}
+  updateScreenButtons();
+}
+function syncScreen() {
+  const fs = isFullscreen();
+  const current = document.body.dataset.screenMode || 'normal';
+  document.body.classList.toggle('is-fullscreen', fs);
+  document.body.classList.toggle('native-fullscreen', fs);
+  document.body.classList.toggle('playing', true);
+  if (fs && current !== 'windowed-fullscreen') setScreenMode('fullscreen');
+  else if (!fs && current === 'fullscreen') setScreenMode('normal');
+  else setScreenMode(current);
+  try { engine?.resize?.(); } catch {}
+  try { resize(); } catch {}
+  updateScreenButtons();
+}
+
+function setFullscreen() {
+  setPlaying(); setScreenMode('normal');
+  requestFullscreenSafe(document.documentElement).then(ok => { setScreenMode(ok || isFullscreen() ? 'fullscreen' : 'windowed-fullscreen'); syncScreen(); }).catch(() => { setScreenMode('windowed-fullscreen'); });
+  return Promise.resolve(true);
+}
+function setFullscreenWindowed() {
+  setPlaying();
+  return exitFullscreenSafe().then(() => { setScreenMode('windowed-fullscreen'); syncScreen(); }).catch(() => setScreenMode('windowed-fullscreen'));
+}
+function setNormalScreen() {
+  setPlaying();
+  return exitFullscreenSafe().then(() => { setScreenMode('normal'); syncScreen(); }).catch(() => setScreenMode('normal'));
+}
+function setupScreenControls() {
+  const fullscreenBtn = document.getElementById('fullscreen') || document.getElementById('fullscreenBtn');
+  const windowedBtn = document.getElementById('fullscreen-windowed') || document.getElementById('windowedFullscreenBtn') || document.getElementById('fullscreen-windowedBtn');
+  const normalBtn = document.getElementById('normal-screen') || document.getElementById('normalScreenBtn');
+  fullscreenBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setFullscreen(); });
+  windowedBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setFullscreenWindowed(); });
+  normalBtn?.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setNormalScreen(); });
+  document.querySelectorAll('#screen-controls [data-screen]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (b.dataset.screen === 'fullscreen') setFullscreen();
+    else if (b.dataset.screen === 'windowed-fullscreen') setFullscreenWindowed();
+    else setNormalScreen();
+  }));
 }
 
 // ---- Play : 1 clic = lancer. Déclaré + câblé AVANT tout `await`. ----
 function start(ev) {
   ev?.preventDefault?.();
   try {
-    if (home) home.hidden = true;
-    document.body.classList.add('playing');
-    canvas.hidden = false;
-    canvas.style.display = 'block';
-    if (hud) hud.hidden = false;
-    engine?.resize?.();
-    // plein écran best-effort, jamais bloquant ; écran normal reste 100% fonctionnel
-    if (!started) { started = true; requestFullscreenSafe(document.documentElement).then(() => syncScreen()).catch(() => {}); }
+    setPlaying();
+    started = true;
+    // Play démarre écran normal. Fullscreen natif UNIQUEMENT via le bouton Fullscreen ; jamais bloquant.
+    setScreenMode(document.body.dataset.screenMode === 'windowed-fullscreen' ? 'windowed-fullscreen' : document.body.dataset.screenMode === 'fullscreen' && isFullscreen() ? 'fullscreen' : 'normal');
     syncScreen();
   } catch (e) { console.warn('start', e); }
-  // relance proprement le rendu si besoin
   try { if (!raf) frame(performance.now()); } catch {}
 }
 
@@ -86,6 +158,11 @@ if (play) {
   play.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(e); } });
 }
 window.toggleFullscreen = toggleFullscreen;
+window.setFullscreen = setFullscreen;
+window.setFullscreenWindowed = setFullscreenWindowed;
+window.setNormalScreen = setNormalScreen;
+window.setScreenMode = setScreenMode;
+setupScreenControls();
 if (!play) start(); // pas de home : auto-start
 
 function resize() {
