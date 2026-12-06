@@ -1,9 +1,19 @@
-// Unified Three.js (WebGL) launcher — no Canvas2D game rendering.
-// Robust Play button: register listener BEFORE any await; never let async init block `start`.
+// Unified Three.js (WebGL) launcher — NO Canvas2D.
+// Correctifs : GLB safe URL + immediate 3D fallback + direct renderer.render + on-screen error overlay.
 const canvas = document.getElementById('canvas') || document.getElementById('c') || document.createElement('canvas');
 const home = document.getElementById('home');
 const play = document.getElementById('play');
 const hud = document.getElementById('hud');
+
+const GLB_URL = new URL('../assets/glb/stick-emoji-sample.glb', import.meta.url).href; // safe from /keffstation/videogames/rolls-crash-punch/src/main.js
+const THREE_CDN = 'https://unpkg.com/three@0.170.0/build/three.module.js';
+const ENGINE_URL = new URL('../game/engine.js', import.meta.url).href;
+
+let engine = null;
+let raf = 0;
+let sceneRefs = null;
+let THREE = null;
+let renderStatus = 'PENDING';
 
 canvas.hidden = false;
 canvas.style.position = 'fixed';
@@ -12,15 +22,57 @@ canvas.style.width = '100vw';
 canvas.style.height = '100dvh';
 canvas.style.display = 'block';
 canvas.style.touchAction = 'none';
+canvas.style.background = '#0b1220';
 if (!canvas.isConnected) document.body.appendChild(canvas);
 
-let engine = null;
-let RollsCrashEngine = null;
-let raf = 0;
-let started = false;
+// ---------- On-screen debug overlay ----------
+const diag = document.createElement('div');
+diag.id = 'rcp-diagnostic';
+diag.setAttribute('role', 'status');
+diag.setAttribute('aria-live', 'polite');
+diag.style.cssText = [
+  'position:fixed', 'left:0', 'right:0', 'bottom:0', 'z-index:9999',
+  'max-height:32vh', 'overflow:auto', 'padding:8px 10px',
+  'padding-bottom:max(8px,env(safe-area-inset-bottom))',
+  'background:rgba(5,6,15,.88)', 'border-top:1px solid #39ffd666',
+  'color:#e8ecff', 'font:11px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
+  'white-space:pre-wrap', 'word-break:break-word', 'pointer-events:none'
+].join(';');
+diag.textContent = 'RCP diagnostic: PENDING';
+document.documentElement.appendChild(diag);
 
+function fmtErr(e) {
+  if (!e) return 'unknown error';
+  if (typeof e === 'string') return e;
+  const msg = e.message || e.reason?.message || e.error?.message || e.filename || e.type || String(e);
+  const stack = e.stack || e.reason?.stack || e.error?.stack || '';
+  const src = e.filename ? ` @ ${e.filename}:${e.lineno || 0}:${e.colno || 0}` : '';
+  return `${msg}${src}${stack ? '\n' + String(stack).split('\n').slice(0, 3).join('\n') : ''}`;
+}
+function report(kind, msg, extra = {}) {
+  try {
+    const url = extra.url ? `\nURL: ${extra.url}` : '';
+    const type = extra.type ? `\nTYPE: ${extra.type}` : '';
+    const line = `[${kind}] ${msg}${url}${type}`;
+    renderStatus = `${kind}: ${msg}`;
+    diag.textContent = `${line}\nSTATUS: ${renderStatus}`;
+    console[kind.includes('ERROR') || kind.includes('FAIL') ? 'error' : 'log']('RCP', kind, msg, extra);
+  } catch {}
+}
+window.rcpReport = report;
 
-// ---- Fullscreen + normal screen : best-effort, jamais bloquant, compatible tous OS/navigateurs ----
+// window.onerror + unhandledrejection + WebGL failures
+window.onerror = function (message, source, lineno, colno, error) {
+  report('window.onerror', String(message), { url: source, type: `line ${lineno}:${colno}`, error });
+  return false;
+};
+window.addEventListener('error', e => report('window error', fmtErr(e), { url: e.filename || e.target?.src || e.target?.href || '', type: e.type || 'error' }), true);
+window.addEventListener('unhandledrejection', e => report('unhandledrejection', fmtErr(e.reason || e), { type: 'promise' }));
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); report('WebGL FAIL', 'webglcontextlost', { type: 'WebGL' }); });
+canvas.addEventListener('webglcontextrestored', () => report('WebGL OK', 'webglcontextrestored', { type: 'WebGL' }));
+canvas.addEventListener('webglcontextcreationerror', e => report('WebGL FAIL', e.statusMessage || 'webglcontextcreationerror', { type: 'WebGL' }));
+
+// ---------- screen modes / fullscreen ----------
 function fullscreenElement() {
   return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || document.webkitCurrentFullScreenElement || null;
 }
@@ -39,7 +91,7 @@ function requestFullscreenSafe(el = document.documentElement) {
   try {
     let ret;
     try { ret = fn.call(el, { navigationUI: 'hide' }); } catch { ret = fn.call(el); }
-    return Promise.resolve(ret).then(() => true).catch(() => false); // ne rejette jamais, ne bloque jamais
+    return Promise.resolve(ret).then(() => true).catch(() => false);
   } catch { return Promise.resolve(false); }
 }
 function exitFullscreenSafe() {
@@ -59,7 +111,6 @@ function setPlaying() {
   try { engine?.resize?.(); } catch {}
   try { resize(); } catch {}
 }
-
 function updateScreenButtons() {
   const mode = document.body.dataset.screenMode || 'normal';
   const fs = isFullscreen();
@@ -70,8 +121,6 @@ function updateScreenButtons() {
     b.classList.toggle('active', !!on);
   });
 }
-
-// modes d'affichage : fullscreen natif + fullscreen windowed (CSS) + normal screen ; jamais bloquant
 function setScreenMode(mode = 'normal') {
   const body = document.body;
   const fs = isFullscreen();
@@ -110,15 +159,18 @@ function syncScreen() {
 
 function setFullscreen() {
   setPlaying(); setScreenMode('normal');
+  try { engine.composer = null; engine.usePost = false; } catch {}
   requestFullscreenSafe(document.documentElement).then(ok => { setScreenMode(ok || isFullscreen() ? 'fullscreen' : 'windowed-fullscreen'); syncScreen(); }).catch(() => { setScreenMode('windowed-fullscreen'); });
   return Promise.resolve(true);
 }
 function setFullscreenWindowed() {
   setPlaying();
+  try { engine.composer = null; engine.usePost = false; } catch {}
   return exitFullscreenSafe().then(() => { setScreenMode('windowed-fullscreen'); syncScreen(); }).catch(() => setScreenMode('windowed-fullscreen'));
 }
 function setNormalScreen() {
   setPlaying();
+  try { engine.composer = null; engine.usePost = false; } catch {}
   return exitFullscreenSafe().then(() => { setScreenMode('normal'); syncScreen(); }).catch(() => setScreenMode('normal'));
 }
 function bindTap(el, fn) {
@@ -127,10 +179,10 @@ function bindTap(el, fn) {
   let lastTouch = 0;
   const fire = (e) => {
     if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
-    if (e.type === 'click' && Date.now() - lastTouch < 600) { e.preventDefault(); return; } // évite touchend+click doublon
+    if (e.type === 'click' && Date.now() - lastTouch < 600) { e.preventDefault(); return; }
     if (e.type === 'touchend' || e.type === 'touchcancel') { lastTouch = Date.now(); e.preventDefault(); e.stopPropagation(); }
     else { e.preventDefault(); e.stopPropagation(); }
-    try { fn(e); } catch (err) { console.warn('tap', err); }
+    try { fn(e); } catch (err) { console.warn('tap', err); report('button ERROR', fmtErr(err), { type: e.type }); }
   };
   el.addEventListener('click', fire);
   el.addEventListener('touchend', fire, { passive: false });
@@ -151,7 +203,6 @@ function setupScreenControls() {
   const fullscreenBtn = document.getElementById('fullscreen') || document.getElementById('fullscreenBtn');
   const windowedBtn = document.getElementById('fullscreen-windowed') || document.getElementById('windowedFullscreenBtn') || document.getElementById('fullscreen-windowedBtn');
   const normalBtn = document.getElementById('normal-screen') || document.getElementById('normalScreenBtn');
-  // UNE seule liaison par bouton. `data-*`, `value`, `@ID`, `data-task`, `data-permission`, `aria-*`.
   bindTap(fullscreenBtn, e => handleScreenControl(fullscreenBtn, e));
   bindTap(windowedBtn, e => handleScreenControl(windowedBtn, e));
   bindTap(normalBtn, e => handleScreenControl(normalBtn, e));
@@ -161,17 +212,17 @@ function setupScreenControls() {
   });
   updateScreenButtons();
 }
-// ---- Play : 1 clic = lancer. Déclaré + câblé AVANT tout `await`. ----
+
+// ---- Play : démarre immédiatement, sans dépendre du GLB ni du post-traitement ----
 function start(ev) {
   ev?.preventDefault?.();
   try {
     setPlaying();
-    started = true;
-    // Play démarre écran normal. Fullscreen natif UNIQUEMENT via le bouton Fullscreen ; jamais bloquant.
     setScreenMode(document.body.dataset.screenMode === 'windowed-fullscreen' ? 'windowed-fullscreen' : document.body.dataset.screenMode === 'fullscreen' && isFullscreen() ? 'fullscreen' : 'normal');
+    try { engine.composer = null; engine.usePost = false; } catch {}
     syncScreen();
-  } catch (e) { console.warn('start', e); }
-  try { if (!raf) frame(performance.now()); } catch {}
+    if (!raf) raf = requestAnimationFrame(frame); // sécurité si init pas finie
+  } catch (e) { console.warn('start', e); report('start ERROR', fmtErr(e)); }
 }
 
 if (play) {
@@ -185,14 +236,25 @@ window.setFullscreen = setFullscreen;
 window.setFullscreenWindowed = setFullscreenWindowed;
 window.setNormalScreen = setNormalScreen;
 window.setScreenMode = setScreenMode;
+window.startRollsCrashPunch = start;
 setupScreenControls();
-if (!play) start(); // pas de home : auto-start
+if (!play) start();
 
 function resize() {
-  if (!engine) return;
-  engine.resize();
-  engine.camera.aspect = (innerWidth || 1) / (innerHeight || 1);
-  engine.camera.updateProjectionMatrix();
+  const w = Math.max(1, window.innerWidth || canvas.clientWidth || 1);
+  const h = Math.max(1, window.innerHeight || canvas.clientHeight || 1);
+  canvas.style.width = '100vw';
+  canvas.style.height = '100dvh';
+  try {
+    if (engine) {
+      engine.canvas = engine.canvas || canvas;
+      engine.resize?.();
+      engine.renderer?.setSize?.(w, h, false);
+      engine.camera.aspect = w / h;
+      engine.camera.updateProjectionMatrix?.();
+      engine.camera.lookAt?.(0, 1, 0);
+    }
+  } catch (e) { report('resize ERROR', fmtErr(e)); }
 }
 addEventListener('resize', resize);
 addEventListener('orientationchange', resize);
@@ -200,7 +262,7 @@ addEventListener('fullscreenchange', syncScreen);
 addEventListener('webkitfullscreenchange', syncScreen);
 addEventListener('mozfullscreenchange', syncScreen);
 addEventListener('MSFullscreenChange', syncScreen);
-addEventListener('fullscreenerror', () => syncScreen()); // pas bloquant
+addEventListener('fullscreenerror', () => syncScreen());
 addEventListener('webkitfullscreenerror', () => syncScreen());
 addEventListener('mozfullscreenerror', () => syncScreen());
 addEventListener('MSFullscreenError', () => syncScreen());
@@ -209,7 +271,6 @@ window.visualViewport?.addEventListener?.('scroll', resize);
 document.addEventListener('fullscreenchange', syncScreen);
 document.addEventListener('webkitfullscreenchange', syncScreen);
 
-let sceneRefs = null;
 function frame(t) {
   const time = (t || 0) / 1000;
   if (sceneRefs) {
@@ -221,26 +282,39 @@ function frame(t) {
     legL.rotation.z = Math.sin(time * 8) * .06;
     legR.rotation.z = -Math.sin(time * 8) * .06;
   }
-  try { if (engine) engine.render(); } catch (e) { /* never stop rAF on fullscreen/render hiccup */ }
+  try {
+    if (engine) {
+      engine.composer = null; engine.usePost = false; // temporaire : direct renderer.render
+      engine.render?.();
+    }
+  } catch (e) { report('render ERROR', fmtErr(e), { type: 'render' }); }
   raf = requestAnimationFrame(frame);
 }
 
-// ---- init async, ne bloque PAS le câblage du bouton Play ----
+// ---- async init ne bloque jamais Play / boutons ; immediate fallback dès start ----
 async function init() {
   try {
-    const engineMod = await import('../game/engine.js');
-    RollsCrashEngine = engineMod.RollsCrashEngine || engineMod.default;
+    const engineMod = await import(ENGINE_URL);
+    const RollsCrashEngine = engineMod.RollsCrashEngine || engineMod.default;
+    THREE = engineMod.THREE || THREE;
     if (!RollsCrashEngine) throw new Error('RollsCrashEngine indisponible');
+
     engine = new RollsCrashEngine(canvas);
+    engine.composer = null; engine.usePost = false; // Correctif 2 : pas EffectComposer / UnrealBloomPass
+    if (!THREE) THREE = await import(THREE_CDN); // fallback, non bloquant
     resize();
 
-    const THREE = await import('https://unpkg.com/three@0.170.0/build/three.module.js');
+    // scène de secours visible immédiatement
+    const bg = new THREE.Color(0x0b1220);
+    engine.scene.background = bg;
+    engine.renderer.setClearColor(0x0b1220, 1);
 
-    const floor = new THREE.Mesh(new THREE.BoxGeometry(30, .2, 30), new THREE.MeshStandardMaterial({ color: 0x0b1230, roughness: .55, metalness: .1 }));
-    floor.position.y = -.1; floor.receiveShadow = true; engine.scene.add(floor);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30, 20, 20), new THREE.MeshStandardMaterial({ color: 0x24324a, roughness: .65, metalness: .05 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = 0; floor.receiveShadow = true; floor.name = 'fallback-ground'; engine.scene.add(floor);
+    const grid = new THREE.GridHelper(30, 30, 0x39ffd6, 0x334466); grid.position.y = .002; grid.name = 'fallback-grid'; engine.scene.add(grid);
 
     const stickMat = new THREE.MeshPhysicalMaterial({ color: 0xe8ecff, roughness: .35, metalness: .05, clearcoat: .2 });
-    const stick = new THREE.Group(); stick.name = 'stick-emoji-test';
+    const stick = new THREE.Group(); stick.name = 'stick-emoji-test-fallback';
     const capsule = (r, hh) => { const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, hh, 8, 16), stickMat); m.castShadow = true; return m; };
     const torso = capsule(.16, .55); torso.position.y = 1; stick.add(torso);
     const hips = capsule(.13, .25); hips.position.y = .55; stick.add(hips);
@@ -252,18 +326,42 @@ async function init() {
     const legR = capsule(.055, .6); legR.position.set(.13, .25, 0); stick.add(legL, legR); engine.scene.add(stick);
     sceneRefs = { stick, head, armL, armR, legL, legR };
 
-    try { const g = await engine.loadGLB('./assets/glb/stick-emoji-sample.glb'); g.position.set(2, 0, 0); g.scale.setScalar(.8); } catch {}
-
-    engine.scene.add(new THREE.AmbientLight(0xffffff, .55));
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); engine.scene.add(sun);
-    engine.scene.add(new THREE.HemisphereLight(0x9fdcff, 0x10142e, .7));
+    // lumières fortes (ambient + directional) ; no pure black
+    engine.scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    engine.scene.add(new THREE.HemisphereLight(0x9fdcff, 0x223344, 1.0));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.4); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); engine.scene.add(sun);
     const rim = new THREE.PointLight(0x39ffd6, 1.2, 12); rim.position.set(-3, 3, -2); engine.scene.add(rim);
 
-    engine.camera.position.set(0, 2.4, 5); engine.camera.lookAt(0, 1, 0); engine.resize();
+    // caméra correcte
+    engine.camera.position.set(0, 2.4, 5); engine.camera.lookAt(0, 1, 0); resize();
+
+    // WebGL status
+    try {
+      const gl = engine.renderer.getContext?.();
+      if (!gl) throw new Error('no WebGL context');
+      const dbg = gl.getExtension?.('WEBGL_debug_renderer_info');
+      const rendererName = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'WebGL';
+      renderStatus = `WebGL OK / renderer ${rendererName}`;
+      diag.textContent = `STATUS: ${renderStatus}`;
+      engine.renderer.onContextCreationError?.(() => report('WebGL FAIL', 'onContextCreationError', { type: 'WebGL' }));
+    } catch (e) { report('WebGL FAIL', fmtErr(e), { type: 'WebGL' }); }
+
+    // GLB safe URL + non bloquant ; fallback reste visible si échec/latence
+    try {
+      const g = await engine.loadGLB(GLB_URL);
+      g.position.set(2, 0, 0); g.scale.setScalar(.8);
+      renderStatus = `WebGL OK / GLB OK / ${GLB_URL}`;
+      diag.textContent = `STATUS: ${renderStatus}`;
+    } catch (e) {
+      report('GLTFLoader ERROR', fmtErr(e), { url: GLB_URL, type: 'GLTFLoader' });
+      // pas d'écran noir : fallback 3D déjà visible
+    }
+
     if (!raf) raf = requestAnimationFrame(frame);
+    engine.render?.();
   } catch (e) {
-    console.error('init', e);
-    // même si l'init 3D échoue, le bouton Play reste câblé et le home peut être masqué.
+    report('init ERROR', fmtErr(e), { url: ENGINE_URL, type: 'WebGL/init' });
+    // même si Three/WebGL/GLB échoue, boutons + écran + overlay ne sont pas bloqués
   }
 }
 
