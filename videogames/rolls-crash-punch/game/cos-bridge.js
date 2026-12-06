@@ -1,5 +1,5 @@
 // game/cos-bridge.js — pont COS + BLM + LLM + Superbots + JSON + JS/3D + mobile.
-export const COS={format:'Connections of Synergy',tags:['<cos>','<co>','<Value>','alphanumérique'],bidirectional:true,core:'../cos-core.cos'};
+export const COS={format:'Connections of Synergy',tags:['<cos>','<Value>','alphanumérique'],bidirectional:true,core:'../cos-core.cos'};
 export const BLM=['Sémanti','Matrixia','Connexia',"L'Œil"];export const LLM={provider:'ViArtificial Labs',language:'fr',fallback:'fr',antiLoop:true};
 export const SUPERBOTS=['BtB','Golemotor','Guideoplan','GeekoGeekette','ViA','RythmOca','FxImpact'];export const BTB_GOLEMOTOR={pair:['BtB','Golemotor'],siameseTwin:true,indissociable:true};
 export const KIFFSTATION={name:'KiffStation',section:'Video Games',satellites:['Keftech','ViArtificial Labs','Video Games','Blogum'],roundShowcase:true};

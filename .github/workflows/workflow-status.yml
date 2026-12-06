@@ -46,17 +46,18 @@ jobs:
         id: get-runs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          echo "=== KiffStation Workflow Status Report ===" >> "$GITHUB_SUMMARY"
-          echo "" >> "$GITHUB_SUMMARY"
+          echo "=== KiffStation Workflow Status Report ===" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
 
           # Function to get status of a workflow
           get_status() {
             local workflow_name=$1
-            local runs=$(github api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs per_page=1 status=active)
-            local last_run=$(github api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs per_page=1 sort=-updated_at | jq -r '.workflow_runs[0].updated_at // "never"')
-            local conclusion=$(github api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs per_page=1 status=active | jq -r '.workflow_runs[0].conclusion // "null"')
-            local html_url=$(github api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs per_page=1 status=active | jq -r '.workflow_runs[0].html_url // "#"')
+            local runs=$(gh api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs -f per_page=1 -f status=active)
+            local last_run=$(gh api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs -f per_page=1 -f sort=-updated_at | jq -r '.workflow_runs[0].updated_at // "never"')
+            local conclusion=$(gh api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].conclusion // "null"')
+            local html_url=$(gh api repos/${{ github.repository }}/actions/workflows/${workflow_name}/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].html_url // "#"')
             echo "Workflow: $workflow_name"
             echo "  Last updated: $last_run"
             echo "  Conclusion: $conclusion"
@@ -65,45 +66,45 @@ jobs:
 
           # Check each PWA/workflow
           echo "--- KiffTech (deploy) ---"
-          get_status "deploy.yml" >> "$GITHUB_SUMMARY"
+          get_status "deploy.yml" >> "$GITHUB_STEP_SUMMARY"
           
           echo "--- ViArtificial (boutique-sync) ---"
-          get_status "boutique-sync.yml" >> "$GITHUB_SUMMARY"
+          get_status "boutique-sync.yml" >> "$GITHUB_STEP_SUMMARY"
           
           echo "--- Videogames (stats-collect) ---"
-          get_status "stats-collect.yml" >> "$GITHUB_SUMMARY"
+          get_status "stats-collect.yml" >> "$GITHUB_STEP_SUMMARY"
           
           echo "--- Blogum (sync-impact) ---"
-          get_status "sync-impact.yml" >> "$GITHUB_SUMMARY"
+          get_status "sync-impact.yml" >> "$GITHUB_STEP_SUMMARY"
 
           # Get overall last update from git
-          local last_commit=$(git log -1 --format="%Y-%m-%d %H:%M:%S %s")
-          echo "" >> "$GITHUB_SUMMARY"
-          echo "--- Global Last Update ---" >> "$GITHUB_SUMMARY"
-          echo "Last git commit: $last_commit" >> "$GITHUB_SUMMARY"
+          last_commit=$(git log -1 --format="%Y-%m-%d %H:%M:%S %s")
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "--- Global Last Update ---" >> "$GITHUB_STEP_SUMMARY"
+          echo "Last git commit: $last_commit" >> "$GITHUB_STEP_SUMMARY"
 
           # Determine overall status
-          local all_green=true
-          local kifftech_green=$(github api repos/${{ github.repository }}/actions/workflows/deploy.yml/runs per_page=1 status=active | jq -r '.workflow_runs[0].conclusion == "success"')
-          local viartificial_green=$(github api repos/${{ github.repository }}/actions/workflows/boutique-sync.yml/runs per_page=1 status=active | jq -r '.workflow_runs[0].conclusion == "success"')
-          local videogames_green=$(github api repos/${{ github.repository }}/actions/workflows/stats-collect.yml/runs per_page=1 status=active | jq -r '.workflow_runs[0].conclusion == "success"')
-          local blogum_green=$(github api repos/${{ github.repository }}/actions/workflows/sync-impact.yml/runs per_page=1 status=active | jq -r '.workflow_runs[0].conclusion == "success"')
+          all_green=true
+          kifftech_green=$(gh api repos/${{ github.repository }}/actions/workflows/deploy.yml/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].conclusion == "success"')
+          viartificial_green=$(gh api repos/${{ github.repository }}/actions/workflows/boutique-sync.yml/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].conclusion == "success"')
+          videogames_green=$(gh api repos/${{ github.repository }}/actions/workflows/stats-collect.yml/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].conclusion == "success"')
+          blogum_green=$(gh api repos/${{ github.repository }}/actions/workflows/sync-impact.yml/runs -f per_page=1 -f status=active | jq -r '.workflow_runs[0].conclusion == "success"')
 
           if [ "$kifftech_green" != "true" ] || [ "$viartificial_green" != "true" ] || [ "$videogames_green" != "true" ] || [ "$blogum_green" != "true" ]; then
             all_green=false
           fi
 
           if [ "$all_green" = "true" ]; then
-            echo "Global status: ✅ ALL GREEN - Tout fonctionne correctement !" >> "$GITHUB_SUMMARY"
+            echo "Global status: ✅ ALL GREEN - Tout fonctionne correctement !" >> "$GITHUB_STEP_SUMMARY"
           else
-            echo "Global status: ⚠️ SOME FAILED - Vérifier et relancer" >> "$GITHUB_SUMMARY"
+            echo "Global status: ⚠️ SOME FAILED - Vérifier et relancer" >> "$GITHUB_STEP_SUMMARY"
           fi
 
       - name: Set Outputs
         id: set-status
         run: |
           # Read the summary
-          summary=$(cat "$GITHUB_SUMMARY" | tail -5)
+          summary=$(cat "$GITHUB_STEP_SUMMARY" | tail -5 | tr "\n" " ")
           echo "summary=$summary" >> "$GITHUB_OUTPUT"
           
           # Determine overall status
@@ -131,4 +132,4 @@ jobs:
         if: always()
         run: |
           echo "=== Status Summary ==="
-          cat "$GITHUB_SUMMARY"
+          cat "$GITHUB_STEP_SUMMARY"
