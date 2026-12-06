@@ -1,0 +1,7 @@
+{
+  "name": "rolls-crash-punch-glb-tools",
+  "private": true,
+  "type": "module",
+  "scripts": { "generate-glb": "node tools/generate-glb.mjs" },
+  "dependencies": { "three": "0.170.0" }
+}
