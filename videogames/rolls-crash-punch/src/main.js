@@ -18,6 +18,47 @@ if (!canvas.isConnected) document.body.appendChild(canvas);
 
 let engine = null;
 let raf = 0;
+let started = false;
+
+
+// ---- Fullscreen + normal screen : best-effort, jamais bloquant, compatible tous OS/navigateurs ----
+function fullscreenElement() {
+  return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement || document.webkitCurrentFullScreenElement || null;
+}
+function isFullscreen() { return !!fullscreenElement(); }
+function fullscreenEnabled(el) {
+  return !!(
+    document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false && document.mozFullScreenEnabled !== false && document.msFullscreenEnabled !== false &&
+    (el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen)
+  );
+}
+function requestFullscreenSafe(el = document.documentElement) {
+  if (!el || isFullscreen()) return Promise.resolve(isFullscreen());
+  if (!fullscreenEnabled(el)) return Promise.resolve(false);
+  const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.webkitRequestFullScreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+  if (!fn) return Promise.resolve(false);
+  try {
+    let ret;
+    try { ret = fn.call(el, { navigationUI: 'hide' }); } catch { ret = fn.call(el); }
+    return Promise.resolve(ret).then(() => true).catch(() => false); // ne rejette jamais, ne bloque jamais
+  } catch { return Promise.resolve(false); }
+}
+function exitFullscreenSafe() {
+  const d = document;
+  const fn = d.exitFullscreen || d.webkitExitFullscreen || d.webkitCancelFullScreen || d.mozCancelFullScreen || d.msExitFullscreen;
+  if (!fn || !isFullscreen()) return Promise.resolve(false);
+  try { return Promise.resolve(fn.call(d)).then(() => true).catch(() => false); } catch { return Promise.resolve(false); }
+}
+function toggleFullscreen() { return isFullscreen() ? exitFullscreenSafe() : requestFullscreenSafe(document.documentElement); }
+function syncScreen() {
+  const fs = isFullscreen();
+  document.body.classList.toggle('is-fullscreen', fs);
+  document.body.classList.toggle('fullscreen', fs);
+  document.body.classList.toggle('normal-screen', !fs);
+  document.body.classList.toggle('playing', true);
+  try { engine?.resize?.(); } catch {}
+  try { resize(); } catch {}
+}
 
 // ---- Play : 1 clic = lancer. Déclaré + câblé AVANT tout `await`. ----
 function start(ev) {
@@ -29,9 +70,9 @@ function start(ev) {
     canvas.style.display = 'block';
     if (hud) hud.hidden = false;
     engine?.resize?.();
-    // plein écran best-effort, jamais bloquant
-    const p = document.documentElement.requestFullscreen?.();
-    p?.catch?.(() => {});
+    // plein écran best-effort, jamais bloquant ; écran normal reste 100% fonctionnel
+    if (!started) { started = true; requestFullscreenSafe(document.documentElement).then(() => syncScreen()).catch(() => {}); }
+    syncScreen();
   } catch (e) { console.warn('start', e); }
   // relance proprement le rendu si besoin
   try { if (!raf) frame(performance.now()); } catch {}
@@ -44,6 +85,7 @@ if (play) {
   // accessibilité clavier
   play.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(e); } });
 }
+window.toggleFullscreen = toggleFullscreen;
 if (!play) start(); // pas de home : auto-start
 
 function resize() {
@@ -53,6 +95,19 @@ function resize() {
   engine.camera.updateProjectionMatrix();
 }
 addEventListener('resize', resize);
+addEventListener('orientationchange', resize);
+addEventListener('fullscreenchange', syncScreen);
+addEventListener('webkitfullscreenchange', syncScreen);
+addEventListener('mozfullscreenchange', syncScreen);
+addEventListener('MSFullscreenChange', syncScreen);
+addEventListener('fullscreenerror', () => syncScreen()); // pas bloquant
+addEventListener('webkitfullscreenerror', () => syncScreen());
+addEventListener('mozfullscreenerror', () => syncScreen());
+addEventListener('MSFullscreenError', () => syncScreen());
+window.visualViewport?.addEventListener?.('resize', resize);
+window.visualViewport?.addEventListener?.('scroll', resize);
+document.addEventListener('fullscreenchange', syncScreen);
+document.addEventListener('webkitfullscreenchange', syncScreen);
 
 let sceneRefs = null;
 function frame(t) {
@@ -66,7 +121,7 @@ function frame(t) {
     legL.rotation.z = Math.sin(time * 8) * .06;
     legR.rotation.z = -Math.sin(time * 8) * .06;
   }
-  if (engine) engine.render();
+  try { if (engine) engine.render(); } catch (e) { /* never stop rAF on fullscreen/render hiccup */ }
   raf = requestAnimationFrame(frame);
 }
 
