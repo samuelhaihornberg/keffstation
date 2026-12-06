@@ -21,7 +21,7 @@ jobs:
           echo "Ancien sync Impact supprimé lors du nettoyage"
 
       - name: Déclencher le déploiement
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const result = await github.rest.actions.createWorkflowDispatch({

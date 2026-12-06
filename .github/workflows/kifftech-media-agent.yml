@@ -35,16 +35,17 @@ jobs:
   fetch-media:
     name: Recherche/téléchargement médias
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Run media agent
         env:
@@ -65,18 +66,22 @@ jobs:
 
       - name: Upload media suggestions
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kifftech-media-suggestions
           path: |
             kifftech.store/tools/media-suggestions.json
           if-no-files-found: warn
+          retention-days: 7
+          compression-level: 9
 
       - name: Upload downloaded images
         if: always() && inputs.dry_run != true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kifftech-media-images
           path: |
             kifftech.store/img/**
           if-no-files-found: warn
+          retention-days: 7
+          compression-level: 9

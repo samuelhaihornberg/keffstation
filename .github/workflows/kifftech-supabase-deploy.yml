@@ -24,6 +24,7 @@ jobs:
   deploy:
     name: Déploiement séquentiel
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: supabase-production
     env:
       SUPABASE_PROJECT_REF: spkaxtmhefhycqnshybo
@@ -33,7 +34,7 @@ jobs:
         working-directory: kifftech.store
     steps:
       - name: 1. Récupération du code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 2. Contrôle des copies partagées
         run: |
@@ -41,7 +42,7 @@ jobs:
           node tools/sync-supabase-shared.mjs --check
 
       - name: 3. Installation de la CLI Supabase
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@v3
         with:
           version: 3.1.0
 

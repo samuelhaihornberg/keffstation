@@ -20,6 +20,7 @@ jobs:
   purge:
     name: Purge
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: supabase-production
     env:
       SUPABASE_PROJECT_REF: spkaxtmhefhycqnshybo
@@ -29,10 +30,10 @@ jobs:
         working-directory: kifftech.store
     steps:
       - name: 1. Récupération du code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 2. Installation de la CLI Supabase
-        uses: supabase/setup-cli@v1
+        uses: supabase/setup-cli@v3
         with:
           version: 3.1.0
 

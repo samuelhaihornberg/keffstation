@@ -1,0 +1,19 @@
+<!-- Embedded COS — coherent LLM + BLM team for KiffStation workflows. -->
+<cos id="llm-blm-team">
+  <cos_id>TEAM1</cos_id>
+  <Value>
+    <@ID>TEAM1</@ID>
+    @ID:TEAM1
+    @TEAM1:orchestrator|COS Orchestrator|BLLM-001 ORC-ENTREE,BLLM-002 ORC-ROUTAGE,BLLM-003 ORC-SESSION|@ORCH1
+    @TEAM1:llm|ViArtificial Labs|fr,antiLoop,fallback-fr,no-secrets-logs,COS-aware|LLM1
+    @TEAM1:blm|BLM|Sémanti,Matrixia,Connexia,L'Œil,Guideoplan,GeekoGeekette,ViA,BtB↔Golemotor,RythmOca,FxImpact|BLM1
+    @TEAM1:roles|socle-S1,analyser-S2,enrichir-S3,structurer-S4,générer-S5,finaliser-S6|orchestration,comprehension,memoire,raisonnement,coherence,correction,securite,couts
+    @TEAM1:cos|COSMini,CosAlnum,COSDialect,COSConnect,COS4,COS v4.0 Connections of Synergy|<cos>,<cos_...>,<cos_id>,<Value>,@ID,C1↔P1,Set
+    @TEAM1:llm-blm-cos|LLM1→BLM1→COS1→@ORCH1|P1↔C1|team
+  </Value>
+  <script type="text/cos" id="cm">
+    @TEAM1:orchestrator|COS Orchestrator|BLLM-001 ORC-ENTREE,BLLM-002 ORC-ROUTAGE,BLLM-003 ORC-SESSION|@ORCH1
+    @TEAM1:llm|ViArtificial Labs|fr,antiLoop,fallback-fr,COS-aware|LLM1
+    @TEAM1:blm|Sémanti,Matrixia,Connexia,L'Œil,Guideoplan,GeekoGeekette,ViA,BtB↔Golemotor,RythmOca,FxImpact|BLM1
+  </script>
+</cos>

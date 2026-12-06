@@ -28,7 +28,7 @@ jobs:
           ls .github/workflows/*.yml
 
       - name: Déclencher le déploiement
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             await github.rest.actions.createWorkflowDispatch({

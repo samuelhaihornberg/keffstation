@@ -1,0 +1,24 @@
+<!-- Embedded COS v4.0 — GitHub Actions orchestrator. No co tags. -->
+<cos id="github-orchestrator">
+  <cos_id>ORCH1</cos_id>
+  <Value>
+    <@ID>ORCH1</@ID>
+    @ID:ORCH1
+    @ORCH1:orchestrate|workflow,llm,blm,cos,artifacts|slim,timeout,latest-tools,safe
+    @ORCH1:fanout|PAGES,KIFFTECH,SUPABASE,STATS,IMPACT,MEDIA|deploy,status,verify
+    @ORCH1:retry|Deployment failed, try again later|actions/deploy-pages@v5,timeout-minutes,second-attempt
+    C1↔P1 ORCH1↔actions/github-script@v9
+    ORCH1→LLM1→BLM1→COS1
+  </Value>
+  <script type="text/cos" id="cm">
+    @ORCH1:orchestrate|workflow,llm,blm,cos,artifacts|slim,timeout,latest-tools,safe
+  </script>
+</cos>
+
+<cos id="slim-artifacts">
+  <Value>
+    @ART1:slim|rm-node_modules,rm-header.mp4,fetch-depth-1,retention-days-7,compression-level-9,path-minimal|avoid-timeout
+    @ART1:no|node_modules,.git,header.mp4,caches,build-tmp|artifact
+    @ART1:timeout|timeout-minutes,actions/deploy-pages.timeout,concurrency|orchestrator
+  </Value>
+</cos>

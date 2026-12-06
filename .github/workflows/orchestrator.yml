@@ -1,0 +1,42 @@
+name: COS Orchestrator — LLM + BLM Team
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: cos-orchestrator-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  orchestrate:
+    name: Orchestrer COS + LLM + BLM + artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout (slim)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          clean: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Embedded COS + LLM/BLM team
+        run: node .github/scripts/cos-orchestrator.mjs
+
+      - name: Validate workflow syntax (no artifact upload)
+        run: |
+          set -euo pipefail
+          # Orchestrator : pas d'artefact lourd, pas de node_modules, pas de .git, pas header.mp4
+          test ! -d node_modules || echo "node_modules présent local, exclu des artefacts"
+          node --check .github/scripts/cos-orchestrator.mjs
+          grep -RInE 'actions/checkout@v[1-4]\b|actions/setup-node@v[1-4]\b|actions/upload-artifact@v[1-4]\b|actions/github-script@v[1-8]\b' .github/workflows && exit 1 || true
+          echo "OK: COS + LLM + BLM + slim + latest"
