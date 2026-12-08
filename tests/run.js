@@ -75,5 +75,13 @@ ok('GLB materials', (json.materials || []).length > 0);
 const orch = spawnSync(process.execPath, [join(root, '.github', 'scripts', 'cos-orchestrator.mjs')], { stdio: 'pipe' });
 ok('cos-orchestrator', orch.status === 0, (orch.stderr || '').toString());
 
+// VIVA — Vie Individuelle Vectorielle Autonome (ViArtificial Labs).
+checkSyntax(join(root, 'viartificial-labs', 'src', 'viva.js'));
+checkSyntax(join(root, 'viartificial-labs', 'src', 'viva-core.js'));
+ok('VIVA cos-core.cos', existsSync(join(root, 'viartificial-labs', 'cos-core.cos')));
+const vivaTests = spawnSync(process.execPath, [join(__dirname, 'viva.test.js')], { stdio: 'pipe' });
+ok('VIVA tests', vivaTests.status === 0, (vivaTests.stderr || vivaTests.stdout || '').toString());
+if (vivaTests.status === 0) { const out = (vivaTests.stdout || '').toString().trim(); if (out) console.log(out); }
+
 if (failed) { console.error('tests failed', failed); process.exit(1); }
 console.log('all tests passed');

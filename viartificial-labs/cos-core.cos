@@ -1,0 +1,51 @@
+<!-- cos-core.cos — VIVA : Vie Individuelle Vectorielle Autonome. COS v4 Connections of Synergy. -->
+<cos id="viva">
+  <Value>
+    @VIVA1 Sémanti↔️sémantique COS BLM↔️VIVA1,VIVA2
+    @VIVA2 Matrixia↔️matrices équilibrage↔️VIVA1,VIVA3
+    @VIVA3 Connexia↔️social persistance relations↔️VIVA1,VIVA4
+    @VIVA4 L'Œil↔️caméra lisibilité scènes↔️VIVA1,VIVA3
+    @VIVA5 BtB↔Golemotor↔️physique 3D Golemotor↔️VIVA4,VIVA6
+    @VIVA6 Guideoplan↔️orchestration planification↔️VIVA1,VIVA2,VIVA3,VIVA5
+    @VIVA7 GeekoGeekette↔️UX mobile emoji↔️VIVA6,VIVA8
+    @VIVA8 ViA↔️complice fédérateur↔️VIVA1,VIVA6,VIVA7,VIVA11
+    @VIVA9 RythmOca↔️rythme intensité tempo↔️VIVA10,VIVA5
+    @VIVA10 FxImpact↔️SFX VFX combo↔️VIVA9,VIVA5
+    @VIVA11 LLM↔️langage local-first↔️VIVA1,VIVA8
+    @VIVA12 BLM↔️BLLM logique matricielle↔️VIVA1,VIVA2,VIVA3
+    <SUP1>SuperBots↔️identité persistante personnalité évolutive compétences passions ambitions mémoire relations vie personnelle professionnelle↔️VIVA1,VIVA2,VIVA3,VIVA4,VIVA5,VIVA6,VIVA7,VIVA8,VIVA9,VIVA10,VIVA11,VIVA12</SUP1>
+    <BLLM1>BLLM-001 ORC-ENTREE↔️entrée↔️BLLM2,VIVA12</BLLM1>
+    <BLLM2>BLLM-002 ORC-ROUTAGE↔️routage↔️BLLM1,BLLM3,VIVA6</BLLM2>
+    <BLLM3>BLLM-003 ORC-SESSION↔️session↔️BLLM1,VIVA12</BLLM3>
+    <COS1>COSMini↔️COS4↔️COSConnect↔️COSDialect↔️CosAlnum↔️@ID↔️C1↔P1↔️Set</COS1>
+    <COS1>value ↔ attributs ↔ tasks↔️C1↔P1↔️Set</COS1>
+    <ENG1>Recyclor↔️Golemotor↔️GoleMotor↔️BtB↔Golemotor</ENG1>
+    <CPU1>VivaCPU↔️ViaCPUGPU↔️CPU</CPU1>
+    <GPU1>VivaGPU↔️ViaWebGPUBackend↔️WebGPU↔️GPU</GPU1>
+    <C1>C1 fonction</C1>
+    <P1>P1 valeur</P1>
+    <P1>C1↔P1</P1>
+  </Value>
+  <script type="text/cos" id="cm">
+@VIVA1:evolve|experience,valence|VIVA2,VIVA3
+@VIVA2:evolve|matrices,equilibrage|VIVA1,VIVA3
+@VIVA3:evolve|relation,interaction|VIVA1,VIVA4
+@VIVA4:evolve|scene,lisibilite|VIVA5,VIVA6
+@VIVA5:evolve|physique,3d|VIVA4,VIVA9,VIVA10
+@VIVA6:evolve|plan,priorites|VIVA1,VIVA2,VIVA3,VIVA5,VIVA7,VIVA8
+@VIVA7:evolve|ux,emoji|VIVA6,VIVA8
+@VIVA8:evolve|conversation,synthese|VIVA1,VIVA6,VIVA11
+@VIVA9:evolve|rythme,intensite|VIVA10,VIVA5
+@VIVA10:evolve|effet,impact|VIVA9,VIVA5
+@VIVA11:evolve|langage,memoire|VIVA1,VIVA8
+@VIVA12:evolve|logique,matrice|VIVA1,VIVA2
+@VIVA1:memory|memoire personnelle,memoire professionnelle|VIVA1
+@VIVA1:personaltask|tache personnelle|VIVA1
+@VIVA1:professionaltask|tache professionnelle|VIVA2
+@VIVA1:influence|0.05|VIVA2,VIVA3
+@ID:fn|param1,param2|cible1,cible2
+@VIVA1
+C1↔P1
+Set
+  </script>
+</cos>
