@@ -15,6 +15,8 @@
   function safeRequire(name) { try { if (typeof require === 'function') return require(name); } catch (e) {} return null; }
 
   var VIVA = global.VIVA || safeRequire('./viva.js') || {};
+  // VIVA Philosophy : bibliothèque fondamentale + dialectique individuelle.
+  var VIVA_PHILOSOPHY = global.VivaPhilosophyCore || safeRequire('./viva-philosophy.js') || {};
   var VivaAgent = VIVA.VivaAgent;
   var VivaVector = VIVA.VivaVector;
   var VivaMemory = VIVA.VivaMemory;
@@ -55,6 +57,13 @@
     FULL_NAME: 'Vie Individuelle Vectorielle Autonome',
     VivaAgent: VivaAgent,
     VivaVector: VivaVector,
+    VivaPhilosophy: VIVA_PHILOSOPHY.VivaPhilosophy,
+    VivaPhilosophyLibrary: VIVA_PHILOSOPHY.VivaPhilosophyLibrary,
+    VivaPhilosophyCore: VIVA_PHILOSOPHY,
+    FUNDAMENTAL_LIBRARY: VIVA_PHILOSOPHY.FUNDAMENTAL_LIBRARY || [],
+    FUNDAMENTAL_PROTECTIONS: VIVA_PHILOSOPHY.FUNDAMENTAL_PROTECTIONS || [],
+    FUNDAMENTAL_PROTECTION_IDS: VIVA_PHILOSOPHY.FUNDAMENTAL_PROTECTION_IDS || [],
+    EPISTEMIC_TYPES: VIVA_PHILOSOPHY.EPISTEMIC_TYPES || ['scientific', 'hypothesis', 'opinion'],
     VivaMemory: VivaMemory,
     VivaRelations: VivaRelations,
     VivaLife: VivaLife,
@@ -82,7 +91,7 @@
     BLM: BLM,
     COS_CONNECTIONS: COS,
     ENGINES: ENGINES,
-    CONNECTIONS: Object.assign({}, VIVA.CONNECTIONS || {}, { superbots: SUPERBOTS, bllm: BLLM, blm: BLM, cos: COS, recyclor: 'Recyclor', golemotor: 'Golemotor', goleMotor: 'GoleMotor', cpu: 'CPU', gpu: 'GPU', engines: ENGINES }),
+    CONNECTIONS: Object.assign({}, VIVA.CONNECTIONS || {}, { superbots: SUPERBOTS, bllm: BLLM, blm: BLM, cos: COS, recyclor: 'Recyclor', golemotor: 'Golemotor', goleMotor: 'GoleMotor', cpu: 'CPU', gpu: 'GPU', engines: ENGINES, philosophy: 'VIVA Philosophy', philosophicalLibrary: VIVA_PHILOSOPHY.FUNDAMENTAL_LIBRARY || [] }),
     COS_CORE: '<cos id="viva"><Value>@VIVA1...</Value></cos>',
     COS_RULE: '@VIVA1:evolve|param1,param2|cible1,cible2',
     AT_ID: '@VIVA1',

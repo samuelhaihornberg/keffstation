@@ -18,6 +18,7 @@
     <BLLM2>BLLM-002 ORC-ROUTAGE↔️routage↔️BLLM1,BLLM3,VIVA6</BLLM2>
     <BLLM3>BLLM-003 ORC-SESSION↔️session↔️BLLM1,VIVA12</BLLM3>
     <COS1>COSMini↔️COS4↔️COSConnect↔️COSDialect↔️CosAlnum↔️@ID↔️C1↔P1↔️Set</COS1>
+    <PHILO1>VIVA Philosophy↔️thèses↔️antithèses↔️synthèses↔️contradictions↔️synonymes↔️antonymes↔️racines↔️COS↔️BLLM</PHILO1>
     <COS1>value ↔ attributs ↔ tasks↔️C1↔P1↔️Set</COS1>
     <ENG1>Recyclor↔️Golemotor↔️GoleMotor↔️BtB↔Golemotor</ENG1>
     <CPU1>VivaCPU↔️ViaCPUGPU↔️CPU</CPU1>
@@ -28,6 +29,10 @@
   </Value>
   <script type="text/cos" id="cm">
 @VIVA1:evolve|experience,valence|VIVA2,VIVA3
+@VIVA1:philosophy|thesis,antithesis,synthesis|VIVA2,VIVA3
+@VIVA1:thesis|proposition|VIVA2
+@VIVA1:antithesis|contre-point|VIVA2
+@VIVA1:synthesis|integration-protegee|VIVA2,VIVA3
 @VIVA2:evolve|matrices,equilibrage|VIVA1,VIVA3
 @VIVA3:evolve|relation,interaction|VIVA1,VIVA4
 @VIVA4:evolve|scene,lisibilite|VIVA5,VIVA6

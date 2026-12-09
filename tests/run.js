@@ -77,11 +77,17 @@ ok('cos-orchestrator', orch.status === 0, (orch.stderr || '').toString());
 
 // VIVA — Vie Individuelle Vectorielle Autonome (ViArtificial Labs).
 checkSyntax(join(root, 'viartificial-labs', 'src', 'viva.js'));
+checkSyntax(join(root, 'viartificial-labs', 'src', 'viva-philosophy.js'));
 checkSyntax(join(root, 'viartificial-labs', 'src', 'viva-core.js'));
 ok('VIVA cos-core.cos', existsSync(join(root, 'viartificial-labs', 'cos-core.cos')));
 const vivaTests = spawnSync(process.execPath, [join(__dirname, 'viva.test.js')], { stdio: 'pipe' });
 ok('VIVA tests', vivaTests.status === 0, (vivaTests.stderr || vivaTests.stdout || '').toString());
 if (vivaTests.status === 0) { const out = (vivaTests.stdout || '').toString().trim(); if (out) console.log(out); }
+
+// VIVA Philosophy — bibliothèque fondamentale + dialectique individuelle + protections inamovibles.
+const vivaPhilosophyTests = spawnSync(process.execPath, [join(__dirname, 'viva-philosophy.test.js')], { stdio: 'pipe' });
+ok('VIVA Philosophy tests', vivaPhilosophyTests.status === 0, (vivaPhilosophyTests.stderr || vivaPhilosophyTests.stdout || '').toString());
+if (vivaPhilosophyTests.status === 0) { const out = (vivaPhilosophyTests.stdout || '').toString().trim(); if (out) console.log(out); }
 
 if (failed) { console.error('tests failed', failed); process.exit(1); }
 console.log('all tests passed');
