@@ -267,13 +267,30 @@ function addBotMessage(content, botId) {
 }
 document.addEventListener('DOMContentLoaded', function() {
   setupEcouteButtons();
-  var originalSubmit = document.querySelector('#form');
+  var originalSubmit = document.querySelector("#form");
   if (originalSubmit) {
-    originalSubmit.addEventListener('submit', function() {
+    originalSubmit.addEventListener("submit", function(e) {
+      e.preventDefault();
+      var input = document.getElementById("input");
+      var message = input.value;
+      if (!message.trim()) return;
+      // Utiliser l'orchestrateur pour voter parmi les modèles
+      if (window.orchestrateur) {
+        window.orchestrateur(message);
+      } else {
+        // Fallback : ViaProviders.chat classique
+        if (window.ViaProviders && window.ViaProviders.chat) {
+          ViaProviders.chat({ id: "via", text: message, role: "user" }, {}, function(r) {
+            addBotMessage(r, "via");
+          }, function(err) {
+            addBotMessage("Erreur : " + (err && err.message || err || "Erreur inconnue"));
+          });
+        }
+      }
+      input.value = "";
       setTimeout(setupEcouteButtons, 100);
     });
   }
-});
 const observer = new MutationObserver(function(mutations) {
   mutations.forEach(function(m) { setTimeout(setupEcouteButtons, 50); });
 });
@@ -356,6 +373,7 @@ function verifierLangueEtAjouterNote(message) {
 </div>
 </div>
 <script src="./providers.js"></script>
+<script src="./orchestrateur.js"></script>
 <script src="./actions.js"></script>
 <script src="./capabilities.js"></script>
 <script src="./local-wasm.js"></script>
