@@ -128,7 +128,106 @@
 <section class="msn" id="msn" aria-label="Fenêtre de conversation style MSN">
 <div class="msn-title"><span data-i18n="viartificial-labs_" class="avatar" id="avatar">🤖</span><span class="who"><strong id="who">…</strong><span class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="viartificial-labs_hors_ligne_en_attente" id="status">Hors ligne — en attente</span></span></span><span data-i18n="viartificial-labs__" class="winbtns"><button id="wMin" aria-label="Réduire la fenêtre">_</button><button id="wFull" aria-label="Bascule plein écran">⛶</button></span></div>
 <div id="thread" role="log" aria-live="polite" aria-label="Historique"></div>
-<form class="composer" id="form"><textarea id="input" rows="1" placeholder="Écris ton message… (Entrée = envoyer, Maj+Entrée = ligne)" aria-label="Message"></textarea><button type="submit" aria-label="Envoyer">➤</button></form>
+<form class="composer" id="form"><textarea id="input" rows="1" placeholder="Écris ton message… (Entrée = envoyer, Maj+Entrée = ligne)" aria-label="Message"></textarea><button type="submit" aria-label="Envoyer">➤</button><script>// Écouter button functionality using Web Speech API
+var utterance = new SpeechSynthesisUtterance();
+utterance.lang = 'fr-FR';
+function setupEcouteButtons() {
+  var messages = document.querySelectorAll('.blm-response');
+  var voices = window.speechSynthesis.getVoices();
+  var frVoice = voices.find(function(v) {
+    return v.lang === 'fr-FR' && /female|woman|femme/i.test(v.name);
+  });
+  if (!frVoice) {
+    var frVoices = voices.filter(function(v) { return v.lang === 'fr-FR'; });
+    if (frVoices.length > 0) { frVoice = frVoices[0]; }
+  }
+  messages.forEach(function(msg) {
+    if (msg.dataset.ecouteSetup) return;
+    msg.dataset.ecouteSetup = 'true';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-ecoute';
+    btn.ariaLabel = 'Écouter le message';
+    btn.textContent = 'Écouter';
+    btn.style.position = 'absolute';
+    btn.style.right = '8px';
+    btn.style.top = '8px';
+    btn.style.zIndex = '100';
+    btn.style.background = 'rgba(184,77,255,0.8)';
+    btn.style.color = '#0a0a1a';
+    btn.style.border = 'none';
+    btn.style.borderRadius = '4px';
+    btn.style.padding = '4px 8px';
+    btn.style.fontSize = '0.7rem';
+    btn.style.cursor = 'pointer';
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      var text = msg.textContent || msg.innerText || '';
+      utterance.text = text;
+      utterance.voice = frVoice;
+      window.speechSynthesis.speak(utterance);
+    });
+    if (msg.firstChild) {
+      msg.insertBefore(btn, msg.firstChild.nextSibling);
+    } else {
+      msg.appendChild(btn);
+    }
+  });
+}
+var originalAddBotMessage = null;
+function addBotMessage(content) {
+  if (window.originalAddBotMessage && typeof window.originalAddBotMessage === 'function') {
+    window.originalAddBotMessage(content);
+  }
+  var thread = document.getElementById('thread');
+  if (!thread) return;
+  var div = document.createElement('div');
+  div.className = 'blm-response';
+  div.textContent = content;
+  setTimeout(setupEcouteButtons, 50);
+  thread.appendChild(div);
+  thread.scrollTop = thread.scrollHeight;
+}
+document.addEventListener('DOMContentLoaded', function() {
+  setupEcouteButtons();
+  var originalSubmit = document.querySelector('#form');
+  if (originalSubmit) {
+    originalSubmit.addEventListener('submit', function() {
+      setTimeout(setupEcouteButtons, 100);
+    });
+  }
+});
+const observer = new MutationObserver(function(mutations) {
+  mutations.forEach(function(m) { setTimeout(setupEcouteButtons, 50); });
+});
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() {
+    observer.observe(document.getElementById('thread'), { childList: true, subtree: true });
+  });
+} else {
+  observer.observe(document.getElementById('thread'), { childList: true, subtree: true });
+}
+</script></form><!-- Écran CPU ≡ GPU -->
+<section id="cpuGpuScreen" style="margin:10px 16px;padding:12px 16px;border:1px solid rgba(184,77,255,.35);border-radius:12px;background:rgba(184,77,255,.06);font-size:.82rem;color:#e0e0e0">
+  <h3 style="margin:0 0 8px 0;color:#b84dff">CPU ≡ GPU</h3>
+  <p style="font-size:.75rem;opacity:.8;margin:0 0 8px 0">12 paires nommées identiques — le choix devient une étiquette de prompt (pas mesure matérielle)</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px;margin-top:8px" id="cpuGpuPairs">
+    <div class="cpu-gpu-pair"><span>pattern</span><input type="text" value="pattern" readonly></div>
+    <div class="cpu-gpu-pair"><span>materne</span><input type="text" value="materne" readonly></div>
+    <div class="cpu-gpu-pair"><span>herne</span><input type="text" value="herne" readonly></div>
+    <div class="cpu-gpu-pair"><span>web</span><input type="text" value="web" readonly></div>
+    <div class="cpu-gpu-pair"><span>wifi</span><input type="text" value="wifi" readonly></div>
+    <div class="cpu-gpu-pair"><span>normal</span><input type="text" value="normal" readonly></div>
+    <div class="cpu-gpu-pair"><span>virtual</span><input type="text" value="virtual" readonly></div>
+    <div class="cpu-gpu-pair"><span>matricielle</span><input type="text" value="matricielle" readonly></div>
+    <div class="cpu-gpu-pair"><span>fonction</span><input type="text" value="fonction" readonly></div>
+    <div class="cpu-gpu-pair"><span>bouton</span><input type="text" value="bouton" readonly></div>
+    <div class="cpu-gpu-pair"><span>balise</span><input type="text" value="balise" readonly></div>
+    <div class="cpu-gpu-pair"><span>langage</span><input type="text" value="langage" readonly></div>
+  </div>
+  <p style="margin-top:8;font-size:.7rem;opacity:.6">Sélectionnez une paire → elle apparaîtra comme étiquette dans le prochain prompt</p>
+</section>  <button type="button" id="btnParallele" aria-label="Mode parallèle">Parallèle</button>
+
 <div class="enginebar" data-i18n="viartificial-labs/conversation.html_moteur_en_attente_dautorisation_annuler__9"><span data-i18n="viartificial-labs_moteur_en_attente_dautorisation" id="engineLine">Moteur : en attente d’autorisation…</span><button data-i18n="viartificial-labs__annuler" id="cancel" type="button" hidden>✕ Annuler</button><button data-i18n="viartificial-labs__ressayer" id="retryBtn" type="button" hidden>↻ Réessayer</button></div>
 </section>
 </div>
@@ -287,5 +386,51 @@
 <script src="./src/viva-core.js"></script>
 <script src="../refresh.js"></script>
 <script defer src="../keyword-colorize.js"></script>
+
+<script>
+document.getElementById("btnParallele").addEventListener("click", function() {
+  var input = document.getElementById("input");
+  var message = input.value;
+  if (!message.trim()) return;
+  var sm = window.ViaLocalEngine ? ViaLocalEngine.summary() : null;
+  if (!sm || sm.state !== "ready") {
+    var err = "Modèle non chargé";
+    if (window.ViaLocalEngine && window.ViaLocalEngine.getLoadState) {
+      var ls = window.ViaLocalEngine.getLoadState();
+      if (ls.detail) err += " : " + ls.detail;
+    }
+    addBotMessage("Erreur : " + err);
+    return;
+  }
+  var actifs = ["guideoplan", "golemotor", "btb", "theo", "via"].filter(function(id) { return window.botsById && window.botsById[id]; });
+  if (!actifs.length) {
+    addBotMessage("Aucun bot disponible");
+    return;
+  }
+  var rounds = ["cohérence", "décision", "précision"];
+  var idx = 0;
+  function lancerRound() {
+    if (idx >= 3) return;
+    var botId = actifs[idx];
+    var bot = window.botsById ? window.botsById[botId] : null;
+    var motif = rounds[idx];
+    if (window.ViaProviders && window.ViaProviders.chat) {
+      ViaProviders.chat({ id: botId, text: message }, {}, function(r) {
+        addBotMessage(r);
+        idx++;
+        lancerRound();
+      }, function(err) {
+        addBotMessage("Erreur " + botId + ": " + err);
+        idx++;
+        lancerRound();
+      });
+    } else {
+      addBotMessage("Round " + (idx+1) + " : " + motif + " par " + botId);
+    }
+    idx++;
+    lancerRound();
+  }
+  lancerRound();
+</script>
 </body>
 </html>

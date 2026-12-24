@@ -19,7 +19,60 @@
 <p data-i18n="viartificial-labs_redirection_automatique_vers_la_conversa">Redirection automatique vers la conversation.</p>
 <p data-i18n="viartificial-labs_parler_via_"><a data-i18n="viartificial-labs_parler_via_" class="btn" href="./conversation.html?bot=via">Parler à ViA →</a></p>
 <p data-i18n="viartificial-labs_si_rien_ne_se_passe_touche_le_bouton_un_" class="muted">Si rien ne se passe, touche le bouton (un seul clic, aucune adresse à taper).</p>
-</main>
+
+<!-- Polarités et blocs BLM -->
+<div class="polarity-blm-section">
+  <h3>Polarités</h3>
+  <!-- Connexion cos: structure + langage + outil + backend/frontend + callback + provider/serveur + software/keys/API/secrets -->
+  <label><input type="radio" name="polarite" value="similaire" id="polarite-similaire" data-cos-connexions="[{'structure': 'polarite', 'langage': 'fr', 'outil': 'radio', 'backend': 'via-jeunes', 'frontend': 'visual', 'callback': 'selection_polarite', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['via-jeunes'], 'apis': ['selection_polarite'], 'secrets': 'non'}]: Similaire</label>
+  <label><input type="radio" name="polarite" value="contradictoire" id="polarite-contradictoire" data-cos-connexions="[{'structure': 'polarite', 'langage': 'fr', 'outil': 'radio', 'backend': 'via-psy_sociabilite', 'frontend': 'visual', 'callback': 'selection_polarite', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['via-psy_sociabilite'], 'apis': ['selection_polarite'], 'secrets': 'non'}]: Contradictoire</label>
+  <label><input type="radio" name="polarite" value="mixte" id="polarite-mixte" data-cos-connexions="[{'structure': 'polarite', 'langage': 'fr', 'outil': 'radio', 'backend': 'via-mentalisme', 'frontend': 'visual', 'callback': 'selection_polarite', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['via-mentalisme'], 'apis': ['selection_polarite'], 'secrets': 'non'}]: Mixte</label>
+
+  <h3>Blocs BLM</h3>
+  <!-- Connexion cos: structure + langage + outil + backend/frontend + callback + provider/serveur + software/keys/API/secrets -->
+  <label><input type="checkbox" name="blm" value="cohérence" id="blm-coherence" data-cos-connexions="[{'structure': 'blm', 'langage': 'fr', 'outil': 'checkbox', 'backend': 'blm-coherence', 'frontend': 'visual', 'callback': 'selection_blm', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['blm-coherence'], 'apis': ['selection_blm'], 'secrets': 'non'}"> Cohérence</label>
+  <label><input type="checkbox" name="blm" value="décision" id="blm-decision" data-cos-connexions="[{'structure': 'blm', 'langage': 'fr', 'outil': 'checkbox', 'backend': 'blm-decision', 'frontend': 'visual', 'callback': 'selection_blm', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['blm-decision'], 'apis': ['selection_blm'], 'secrets': 'non'}"> Décision</label>
+  <label><input type="checkbox" name="blm" value="précision" id="blm-précision" data-cos-connexions="[{'structure': 'blm', 'langage': 'fr', 'outil': 'checkbox', 'backend': 'blm-précision', 'frontend': 'visual', 'callback': 'selection_blm', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['blm-précision'], 'apis': ['selection_blm'], 'secrets': 'non'}"> Précision</label>
+  <label><input type="checkbox" name="blm" value="détail" id="blm-détail" data-cos-connexions="[{'structure': 'blm', 'langage': 'fr', 'outil': 'checkbox', 'backend': 'blm-détail', 'frontend': 'visual', 'callback': 'selection_blm', 'provider': 'via', 'software': 'viartificial-labs', 'keys': ['blm-détail'], 'apis': ['selection_blm'], 'secrets': 'non'}"> Détail</label>
+</div>
+
+<script>
+  // Mémoriser les polarités et blocs BLM dans localStorage
+  document.addEventListener('change', function(e) {
+    if (e.target.name === 'polarite') {
+      localStorage.setItem('via-polarite', e.target.value);
+    }
+    if (e.target.name === 'blm') {
+      const blms = [];
+      document.querySelectorAll('input[name="blm"]:checked').forEach(function(r) {
+        blms.push(r.value);
+      });
+      localStorage.setItem('via-blocs', JSON.stringify(blms));
+    }
+  });
+
+  // Au chargement, récupérer les valeurs sauvegardées
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedPolarite = localStorage.getItem('via-polarite');
+    if (savedPolarite) {
+      document.querySelector('input[name="polarite"][value="' + savedPolarite + '"]').checked = true;
+    }
+    const savedBlocs = localStorage.getItem('via-blocs');
+    if (savedBlocs) {
+      const blms = JSON.parse(savedBlocs);
+      document.querySelectorAll('input[name="blm"]').forEach(function(r) {
+        r.checked = blms.includes(r.value);
+      });
+    }
+  });
+</script><!-- COS Connexions Complètes -->
+<div class="cos-connexions-map" style="margin-top:1rem;padding:1rem;background:#0f3460;border-radius:6px;color:#e0e0e0">
+  <h4>Réseau COS Connexions</h4>
+  <p>Structure → Langage → Outil → Backend → Frontend → Callback → Provider → Software → Keys → APIs → Secrets</p>
+  <p>via.html polarités connectées vers: via-jeunes, via-psy_sociabilite, via-mentalisme</p>
+  <p>via.html blocs BLM connectés vers: blm-coherence, blm-decision, blm-précision, blm-détail</p>
+  <p>Mémorisation: localStorage via-polarite + via-blocs (aucune clé API)</p>
+</div></main>
 <script defer src="../keyword-colorize.js"></script>
 </body>
 </html>
