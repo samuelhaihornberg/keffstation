@@ -8,6 +8,7 @@
 <meta name="description" content="Conversation directe avec ViA ou un SuperBot — ViArtificial Labs">
 <link data-i18n="viartificial-labs_conversation_directe_via_superbots_box-s" rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="./responsive.css">
+<link rel="stylesheet" href="flubber.css">
 <title>Conversation directe — ViA & SuperBots</title>
 <link rel="stylesheet" href="conversation-inline-01.css" >
 <script defer src="../i18n.js"></script>
@@ -229,15 +230,37 @@ function setupEcouteButtons() {
   });
 }
 var originalAddBotMessage = null;
-function addBotMessage(content) {
+function addBotMessage(content, botId) {
   if (window.originalAddBotMessage && typeof window.originalAddBotMessage === 'function') {
     window.originalAddBotMessage(content);
   }
   var thread = document.getElementById('thread');
   if (!thread) return;
   var div = document.createElement('div');
-  div.className = 'blm-response';
-  div.textContent = content;
+  div.className = 'message-with-flubber';
+  div.setAttribute('data-bot', botId || 'via');
+  
+  // Ajouter l'avatar flubber derrière le message
+  var avatar = document.createElement('div');
+  avatar.className = 'flubber-avatar';
+  avatar.setAttribute('data-bot', botId || 'via');
+  div.appendChild(avatar);
+  
+  // Contenu du message
+  var contentDiv = document.createElement('div');
+  contentDiv.className = 'blm-response-text';
+  contentDiv.textContent = content;
+  div.appendChild(contentDiv);
+  
+  // Vérifier la langue et ajouter la note le cas échéant
+  var langue = detecterLangue(content);
+  if (langue === 'en') {
+    var note = document.createElement('div');
+    note.className = 'via-francais-note';
+    note.textContent = 'Je te réponds en français. 🤝';
+    contentDiv.appendChild(note);
+  }
+  
   setTimeout(setupEcouteButtons, 50);
   thread.appendChild(div);
   thread.scrollTop = thread.scrollHeight;
@@ -261,7 +284,53 @@ if (document.readyState === 'loading') {
 } else {
   observer.observe(document.getElementById('thread'), { childList: true, subtree: true });
 }
-</script></form><!-- Écran CPU ≡ GPU -->
+
+// Initialiser les avatars flubber pour chaque bot au chargement
+document.addEventListener('DOMContentLoaded', function() {
+  var bots = ['via', 'guideoplan', 'theo', 'btb', 'golemotor', 'geeko', 'geekette'];
+  bots.forEach(function(bot) {
+    var avatar = document.querySelector('.flubber-avatar[data-bot="' + bot + '"]');
+    if (avatar) {
+      window.flubber.initFlubber(bot, avatar);
+      if (bot === 'via') {
+        window.flubber.createFractalMirror(avatar, bot);
+      }
+    }
+  });
+});
+
+// Détection de langue basique
+function detecterLangue(texte) {
+function detecterLangue(texte) {
+  var frPatterns = /[àâäéèêëïîôöùûüÿç]/;
+  var enPatterns = /[a-zA-Z]/;
+  var hasFrench = frPatterns.test(texte);
+  var hasEnglish = enPatterns.test(texte);
+  if (hasFrench && !hasEnglish) return 'fr';
+  if (hasEnglish && !hasFrench) return 'en';
+  if (hasFrench && hasEnglish) {
+    var frCount = (texte.match(/[àâäéèêëïîôöùûüÿç]/g) || []).length;
+    var enCount = (texte.match(/[a-zA-Z]/g) || []).length;
+    return frCount > enCount ? 'fr' : 'en';
+  }
+  return 'en';
+}
+
+// Vérifier si le modèle a répondu en anglais à un message français
+function verifierLangueEtAjouterNote(message) {
+  var langue = detecterLangue(message);
+  if (langue === 'en') {
+    var note = document.createElement('div');
+    note.className = 'via-francais-note';
+    note.textContent = 'Je te réponds en français. 🤝';
+    var textDiv = document.querySelector('.blm-response-text');
+    if (textDiv) {
+      textDiv.appendChild(note);
+    }
+  }
+}
+
+<!-- Écran CPU ≡ GPU -->
 <section id="cpuGpuScreen" style="margin:10px 16px;padding:12px 16px;border:1px solid rgba(184,77,255,.35);border-radius:12px;background:rgba(184,77,255,.06);font-size:.82rem;color:#e0e0e0">
   <h3 style="margin:0 0 8px 0;color:#b84dff">CPU ≡ GPU</h3>
   <p style="font-size:.75rem;opacity:.8;margin:0 0 8px 0">12 paires nommées identiques — le choix devient une étiquette de prompt (pas mesure matérielle)</p>
@@ -486,5 +555,6 @@ document.getElementById("btnParallele").addEventListener("click", function() {
   }
   lancerRound();
 </script>
-<script>document.getElementById("thread").style.scrollBehavior = "auto";</script></body>
+<script>document.getElementById("thread").style.scrollBehavior = "auto";</script>
+<script defer src="flubber.js"></script></body>
 </html>
