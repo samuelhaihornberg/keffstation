@@ -3,7 +3,7 @@
 <head>
 <meta name='impact-site-verification' value='531be027-285a-4386-8ab6-abaafac9c77c'>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="viewport" content="height=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b84dff">
 <meta name="description" content="Conversation directe avec ViA ou un SuperBot — ViArtificial Labs">
 <link data-i18n="viartificial-labs_conversation_directe_via_superbots_box-s" rel="manifest" href="./manifest.json">
@@ -12,15 +12,69 @@
 <link rel="stylesheet" href="conversation-inline-01.css" >
 <script defer src="../i18n.js"></script>
 </head>
-<body data-mode="fullscreen" data-min="0">
+<body data-mode="fullscreen" data-min="0"><style>
+/* High/Narrow Layout: 380px width, full height */
+.app { max-width: 380px; width: 100%; min-height: 100vh; display: flex; flex-direction: column; background: #0a0a1a; font-family: system-ui, sans-serif; }
+.top { padding: 8px 12px; background: #1a1a2e; border-bottom: 1px solid rgba(184,77,255,.3); display: flex; justify-content: space-between; align-items: center; flex-wrap: gap: 4px; }
+.top h1 { margin: 0; font-size: 1rem; color: #b84dff; flex: 1; text-align: center; }
+.toolbar { padding: 4px 8px; display: flex; gap: 4px; justify-content: space-between; flex-wrap: wrap; }
+.statusline { color: #8f96bd; font-size: .78rem; margin: 4px 0; }
+#engineBanner { order: 99; }
+viaControls { order: 100; }
+.enginebar { margin: 4px 0; }
+.msn { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.msn-title { background: linear-gradient(135deg, #2a1a4e, #1a1a2e); padding: 4px 8px; display: flex; justify-content: space-between; align-items: center; }
+.avatar { width: 32px; height: 32px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0a0a1a; font-size: 1.2rem; }
+.winbtns { display: flex; gap: 4px; }
+.winbtns button { width: 24px; height: 24px; background: transparent; border: none; color: #e0e0e0; cursor: pointer; }
+#thread { overflow-y: auto; padding: 8px; flex: 1; color: #e0e0e0; font-size: .85rem; line-height: 1.4; }
+.blm-response { padding: 4px 8px; margin: 4px 0; background: #1e1e2f; border-radius: 6; word-break: break-all; }
+.blm-response:hover { background: #2a2a3f; }
+.composer { padding: 8px; border-top: 1px solid rgba(255,255,255,.1); display: flex; gap: 4px; }
+.composer textarea { flex: 1; min-height: 32px; background: #12142e; border: 1px solid rgba(255,255,255,.2); border-radius: 4px; color: #e0e0e0; padding: 4px; }
+.composer button { padding: 0 8px; background: #b84dff; color: #0a0a1a; border: none; border-radius: 4px; cursor: pointer; }
+.console-output { display: none; }
+
+/* Fullscreen button toggling */
+.fullscreen-mode .app { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; min-height: initial; margin: 0; border: none; }
+.fullscreen-mode .top { padding: 4px 8px; }
+.fullscreen-mode .toolbar { padding: 2px 4px; }
+.fullscreen-mode #thread { padding: 4px; }
+.fullscreen-mode .composer { padding: 4px; }
+.fullscreen-mode .msn-title { padding: 2px 4px; }
+.fullscreen-mode .winbtns { display: none; }
+.fullscreen-mode body { overflow: hidden; }
+
+/* CPU ≡ GPU screen */
+#cpuGpuScreen { margin: 4px 0; padding: 8px; border-radius: 6px; background: #0f3460; font-size: .72rem; }
+#cpuGpuScreen h3 { margin: 0 0 4px 0; color: #b84dff; font-size: .85rem; }
+#cpuGpuScreen p { margin: 0 0 6px 0; font-size: .7rem; opacity: .8; }
+#cpuGpuPairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 4px; margin: 4px 0; }
+#cpuGpuPairs .cpu-gpu-pair { display: flex; align-items: center; gap: 4px; padding: 2px 4px; background: #1a1a2e; border-radius: 4; font-size: .7rem; }
+#cpuGpuPairs span { color: #8f96bd; }
+#cpuGpuPairs input { flex: 1; background: transparent; border: none; color: #e0e0e0; font-size: .7rem; padding: 2px; }
+
+/* Écouter button */
+.btn-ecoute { position: relative; right: auto; top: auto; margin-left: 8px; background: #b84dff; color: #0a0a1a; }
+</style>
 <div class="app" data-i18n="viartificial-labs/conversation.html_botsconversationhub_plein_écran_panneau__0">
 <header class="top"><a data-i18n="viartificial-labs__bots" href="./">← Bots</a><h1 data-i18n="viartificial-labs_conversation" id="title">Conversation</h1><button id="gearBtn" type="button" aria-label="Réglages">⚙️</button>
 <button id="multiBotBtn" type="button" aria-label="Mode multi-bot" title="All Bots in One">🤖+</button><button id="semantiBtn" type="button" aria-controls="semantiPanel" aria-expanded="false" title="Sémanti transversal">🧩 Sémanti</button><a data-i18n="viartificial-labs_hub" href="../">Hub</a>
 <a href="./cos-cockpit.html" style="padding:4px 8px;border-radius:6px;background:rgba(184,77,255,.2);color:#b84dff;text-decoration:none;font-size:0.8rem;">COS Cockpit</a>
 <a href="./cos-hello-world.html" style="padding:4px 8px;border-radius:6px;background:rgba(184,77,255,.2);color:#b84dff;text-decoration:none;font-size:0.8rem;">COS Hello World</a></header>
 <div class="toolbar" role="toolbar" aria-label="Modes d'affichage" style="padding:10px 16px 0">
-<button data-i18n="viartificial-labs__plein_cran" id="bFull" aria-pressed="true">⛶ Plein écran</button>
-<button data-i18n="viartificial-labs__panneau_latral" id="bSide" aria-pressed="false">◧ Panneau latéral</button>
+<button id="btnFullscreen" aria-label="Mode plein écran">⛶</button><script>
+var isFullscreen = false;
+document.getElementById('btnFullscreen').addEventListener('click', function() {
+  isFullscreen = !isFullscreen;
+  document.body.classList.toggle('fullscreen-mode', isFullscreen);
+  document.body.style.height = isFullscreen ? '100vh' : '';
+  document.documentElement.style.height = isFullscreen ? '100vh' : '';
+  document.documentElement.style.overflow = isFullscreen ? 'hidden' : '';
+  this.setAttribute('aria-pressed', isFullscreen);
+});
+</script>
+<span style="display:none">◧ Panneau latéral</span>
 <button data-i18n="viartificial-labs___rduire" id="bMin" aria-pressed="false">_ Réduire</button>
 </div>
 <p data-i18n="viartificial-labs_moteur_en_attente_dautorisation" class="statusline" id="engineBanner" role="status">Moteur : en attente d’autorisation…</p>
@@ -432,5 +486,5 @@ document.getElementById("btnParallele").addEventListener("click", function() {
   }
   lancerRound();
 </script>
-</body>
+<script>document.getElementById("thread").style.scrollBehavior = "auto";</script></body>
 </html>
