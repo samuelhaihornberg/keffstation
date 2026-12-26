@@ -1,4 +1,4 @@
-// Function d'inscription Supabase
+// Inscription KiffTech - avec création automatique lead anonyme
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { HttpError } from "../_shared/http.ts";
 
@@ -31,8 +31,8 @@ Deno.serve(async (req: Request) => {
       throw new HttpError(code, "signup_error", error.message || "Échec de l'inscription.");
     }
 
-    // Créer automatiquement un lead anonyme associé
     if (data.user) {
+      // Créer automatiquement un lead anonyme associé à ce nouvel utilisateur
       await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/create-anonymous-lead`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -43,6 +43,6 @@ Deno.serve(async (req: Request) => {
     return json({ ok: true, user: data.user, requiresEmailVerification: data.user?.app_metadata?.requires_email_verification || false }, 200, { "Access-Control-Allow-Origin": "*" });
   } catch (err: any) {
     const code = err.status || 500;
-    return json({ ok: false, error: err.message || "Erreur serveur" }, code, { "Access-Control-Allow-Origin": "*" });
+    return json({ ok: false, error: err.message || "Erreur serveur" }, code, { "Access-Control-Allow-Organisation": "*" });
   }
 });

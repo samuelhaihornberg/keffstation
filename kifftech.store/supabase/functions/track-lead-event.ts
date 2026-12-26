@@ -1,4 +1,4 @@
-// Fonction de tracking d'événements lead depuis le frontend
+// Track lead events from frontend
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { HttpError } from "../_shared/http.ts";
 
@@ -14,6 +14,12 @@ Deno.serve(async (req: Request) => {
 
     if (!lead_id || !event_type) {
       throw new HttpError(400, "missing_params", "lead_id et event_type requis.");
+    }
+
+    // Valider le type d'événement
+    const validEvents = ['click', 'page_view', 'scroll', 'cart_add', 'cart_remove', 'purchase', 'view_product'];
+    if (!validEvents.includes(event_type)) {
+      throw new HttpError(400, "invalid_event", "Type d'événement invalide.");
     }
 
     const result = await supabase.rpc("lead_track_event", {
