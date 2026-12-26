@@ -77,11 +77,16 @@ Deno.serve(async (req: Request) => {
       throw new HttpError(400, "not_approved", "Le paiement n’a pas été approuvé par le client.");
     }
 
+    // Compare montants en centimes avec arrondi mathématique pour éviter les écarts
+    // dus à la représentation binaire des nombres flottants (ex: 0.1 + 0.2 ≠ 0.3).
+    const toCents = v => Math.round(Number(v) * 100);
+    const captureAmountCents = capture.amount ? toCents(capture.amount.value) : 0;
+    const totalCents = toCents(row.total);
     const amountOk = capture
       && capture.status === "COMPLETED"
       && capture.amount
       && capture.amount.currency_code === row.currency
-      && Number(capture.amount.value).toFixed(2) === Number(row.total).toFixed(2);
+      && captureAmountCents === totalCents;
     if (!amountOk) {
       await db().from("payment_orders").update({ status: "failed", failure_code: "amount_mismatch", paypal_capture_id: capture ? String(capture.id) : null, updated_at: new Date().toISOString() }).eq("id", row.id);
       lockedId = null;
