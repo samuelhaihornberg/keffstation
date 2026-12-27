@@ -1266,7 +1266,7 @@ class KiffTech{
         <div class="detail-actions">
           <button type="button" class="btn-primary" data-action="add" ${addDisabled ? 'disabled' : ''}>${addLabel}</button>
           <button type="button" class="btn-secondary btn-buy-now" data-action="buy-now" ${sell.ok ? '' : 'disabled'} title="${sanitizeHTML(buyTitle)}">Acheter maintenant</button>
-          ${sel.disponible ? '' : }
+          ${sel.disponible ? '' : 'is-unavailable'}
         </div>
         ${sell.ok ? '' : `<p class="pay-unavailable" role="note">${sanitizeHTML(formatSellabilityReason(sell.reasons))}</p>`}
         <div id="paypalDirectContainer" class="paypal-container" aria-live="polite"></div>
