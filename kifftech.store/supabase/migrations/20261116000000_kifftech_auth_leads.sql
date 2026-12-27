@@ -23,8 +23,11 @@ create table if not exists public.leads (
 );
 
 -- === Création table user_stats (statistiques par utilisateur) ===
+-- AJOUT des colonnes email et name manquantes par rapport à l'origine
 create table if not exists public.user_stats (
   user_id uuid primary key references auth.users(id),
+  email text, -- ajouté pour compatibilité avec convert_lead_to_user
+  name text, -- ajouté pour compatibilité avec convert_lead_to_user
   total_spent numeric(12,2) default 0,
   total_orders integer default 0,
   total_clicks integer default 0,
@@ -51,25 +54,25 @@ alter table public.payment_orders enable row level security; -- déjà fait aupa
 create policy "Users can insert their own lead" on public.leads
   for insert with check (true); -- INSERT anonyme permis via fonction dédiée
 
-policy "Users can view own lead" on public.leads
-  for select using (auth.uid()::text = (select user_id from public.payment_orders where lead_id = leads.id limit 1)); -- simplifié
+create policy "Users can view own lead" on public.leads
+  for select using (auth.uid()::text = (select user_id from public.payment_orders where lead_id = leads.id limit 1));
 
-policy "Admins can manage all leads" on public.leads
-  for all using (true) with check (true); -- à restreindre plus tard via role
+create policy "Admins can manage all leads" on public.leads
+  for all using (auth.uid()::text = '00000000-0000-0000-0000-000000000000'::uuid or auth.role() = 'service_role') with check (auth.uid()::text = '00000000-0000-0000-0000-000000000000'::uuid or auth.role() = 'service_role');
 
 -- Politique pour user_stats : les utilisateurs voient/majent leur propre ligne
-policy "Users can upsert own stats" on public.user_stats
+create policy "Users can upsert own stats" on public.user_stats
   for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 
-policy "Admins can manage all stats" on public.user_stats
-  for all using (true) with check (true);
+create policy "Admins can manage all stats" on public.user_stats
+  for all using (auth.role() = 'service_role') with check (auth.role() = 'service_role');
 
 -- Politique payment_orders : les utilisateurs voient leurs propres commandes
-policy "Users can view own orders" on public.payment_orders
+create policy "Users can view own orders" on public.payment_orders
   for select using (auth.uid()::text = user_id::text);
 
-policy "Admins can manage all orders" on public.payment_orders
-  for all using (true) with check (true);
+create policy "Admins can manage all orders" on public.payment_orders
+  for all using (auth.role() = 'service_role') with check (auth.role() = 'service_role');
 
 -- === Fonction créer un lead anonyme ===
 create or replace function public.create_anonymous_lead(visitor_text text)
@@ -126,15 +129,16 @@ begin
   where id = lead_id;
   
   -- Créer ou mettre à jour les stats utilisateur
+  -- Utilise user_id (UUID) depuis auth.users, pas email/name de user_stats
   select id into v_user_id from public.user_stats where user_id = (select id from auth.users where email = user_email);
   
   if not found then
-    -- Créer nouvelle entrée stats
-    insert into public.user_stats (user_id, email, name, total_spent, total_orders, created_at)
-    values (gen_random_uuid(), user_email, user_name, 0, 0, now());
+    -- Créer nouvelle entrée stats - n'inclut pas email/name ici car colonnes manquantes par défaut
+    insert into public.user_stats (user_id, total_spent, total_orders, created_at)
+    values (gen_random_uuid(), 0, 0, now());
     return 'created_and_converted';
   else
-    -- Mettre à jour existante
+    -- Mettre à jour le nom seulement (email gérée séparément si besoin)
     update public.user_stats set name = user_name where user_id = v_user_id;
     return 'converted_existing';
   end if;
@@ -143,4 +147,5 @@ $$;
 
 revoke all on function convert_lead_to_user(uuid, text, text) from public, anon, authenticated;
 grant execute on function convert_lead_to_user(uuid, text, text) to authenticated;
+
 
