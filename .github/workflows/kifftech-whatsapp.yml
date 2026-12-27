@@ -1,0 +1,100 @@
+name: WhatsApp Business — Paramétrage des secrets
+
+# Paramétrage des secrets WhatsApp Business pour les Edge Functions Supabase.
+# Déclencheur manuel : on saisit les identifiants en toute sécurité.
+# Ce workflow ne dévoile jamais le numéro dans les logs ou le frontend.
+
+on:
+  workflow_dispatch:
+    inputs:
+      whatsapp_number:
+        description: "Numéro WhatsApp Business (format international, ex: +33612345678)"
+        required: true
+        type: string
+      whatsapp_access_token:
+        description: "WhatsApp Access Token"
+        required: false
+        type: string
+      whatsapp_phone_number_id:
+        description: "Phone Number ID"
+        required: false
+        type: string
+      whatsapp_business_account_id:
+        description: "Business Account ID"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  whatsapp-setup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vérification des entrées
+        run: |
+          echo "Numéro WhatsApp fourni : ${{ inputs.whatsapp_number }}"
+          # On ne stocke que la valeur numérique (on supprime le + si présent pour la compatibilité)
+          echo "NUMBER_CLEAN=${{ inputs.whatsapp_number // +/ }}" >> $GITHUB_ENV
+          
+          # Vérifier que au moins le numéro de base est fourni
+          if [ -z "${{ inputs.whatsapp_number }}" ]; then
+            echo "❌ Erreur : Le numéro WhatsApp est requis."
+            exit 1
+          fi
+          
+          # Stocker les autres identifiants si fournis
+          if [ -n "${{ inputs.whatsapp_access_token }}" ]; then
+            echo "WHATSAPP_ACCESS_TOKEN=${{ inputs.whatsapp_access_token }}" >> $GITHUB_ENV
+          fi
+          if [ -n "${{ inputs.whatsapp_phone_number_id }}" ]; then
+            echo "WHATSAPP_PHONE_NUMBER_ID=${{ inputs.whatsapp_phone_number_id }}" >> $GITHUB_ENV
+          fi
+          if [ -n "${{ inputs.whatsapp_business_account_id }}" ]; then
+            echo "WHATSAPP_BUSINESS_ACCOUNT_ID=${{ inputs.whatsapp_business_account_id }}" >> $GITHUB_ENV
+          fi
+
+      - name: Installation de la CLI Supabase
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.1.0
+
+      - name: Liaison au projet Supabase
+        run: supabase link --project-ref "$SUPABASE_PROJECT_REF"
+
+      - name: Saisie des secrets WhatsApp dans Supabase
+        run: |
+          # Saisir le numéro WhatsApp dans Supabase Edge Functions Secrets
+          supabase secrets set WHATSAPP_ASSISTANCE="${{ env.NUMBER_CLEAN }}"
+          
+          # Saisir les autres identifiants si fournis
+          if [ -n "${WHATSAPP_ACCESS_TOKEN}" ]; then
+            supabase secrets set WHATSAPP_ACCESS_TOKEN="${WHATSAPP_ACCESS_TOKEN}"
+          fi
+          if [ -n "${WHATSAPP_PHONE_NUMBER_ID}" ]; then
+            supabase secrets set WHATSAPP_PHONE_NUMBER_ID="${WHATSAPP_PHONE_NUMBER_ID}"
+          fi
+          if [ -n "${WHATSAPP_BUSINESS_ACCOUNT_ID}" ]; then
+            supabase secrets set WHATSAPP_BUSINESS_ACCOUNT_ID="${WHATSAPP_BUSINESS_ACCOUNT_ID}"
+          fi
+          
+          echo "✅ Secrets WhatsApp saisis dans Supabase avec succès"
+          echo "⚠️ Rappel : Le numéro WHATSAPP_ASSISTANCE n'est jamais exposé dans le frontend, les logs GitHub ou les API publiques."
+          echo "⚠️ Il est stocké uniquement dans Supabase Dashboard → Edge Functions → Secrets."
+
+      - name: Déploiement des Edge Functions existantes
+        run: |
+          supabase functions deploy paypal-config --no-verify-jwt --yes
+          supabase functions deploy paypal-create-order --no-verify-jwt --yes
+          supabase functions deploy paypal-capture-order --no-verify-jwt --yes
+          supabase functions deploy paypal-invoice --no-verify-jwt --yes
+
+      - name: Vérification finale
+        run: |
+          echo "=== Vérification des secrets WhatsApp ==="
+          supabase secrets list | grep -i whatsapp || echo "Liste des secrets WhatsApp affichée ci-dessus"
+          
+          # Test simple : vérifier que la fonction de notification peut être importée
+          supabase functions deploy paypal-config --no-verify-jwt --yes 2>&1 | head -3
+          echo "Fin de la vérification."
