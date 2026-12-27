@@ -12,7 +12,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://support.apple.com/kb/SP830?locale=fr_FR",
-      "ficheFabricant": "https://www.apple.com/fr/iphone-12/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone Apple annoncé le 13 octobre 2020 et disponible le 23 octobre 2020. L'iPhone 12 marque l'arrivée de la 5G et du système d'aimants MagSafe dans la gamme : écran Super Retina XDR OLED de 6,1 pouces protégé par Ceramic Shield, puce A14 Bionic, double appareil photo 12 Mpx, châssis en aluminium et certification IP68. Il est proposé en 64, 128 et 256 Go, à partir de 909 € en France.",
       "variantes": [
         {
@@ -22,11 +22,7 @@ export const CATALOGUE = {
               "libelle": "64 Go",
               "prix": 909,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2020/10/apple-announces-iphone-12-and-iphone-12-mini-a-new-era-for-iphone-with-5g/",
-                "precision": "Prix de lancement de l'iPhone 12 64 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -236,7 +232,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
-      "ficheFabricant": "http://web.archive.org/web/20211004172525/https://www.apple.com/fr/iphone-13/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone Apple annoncé le 14 septembre 2021, précommandé à partir du 17 septembre et commercialisé le 24 septembre 2021. L'iPhone 13 conserve le format 6,1 pouces mais gagne un écran Super Retina XDR plus lumineux, la puce A15 Bionic, un double appareil photo de 12 Mpx avec stabilisation du capteur, le mode Cinématique et une autonomie revue à la hausse. Il est proposé en 128, 256 et 512 Go, à partir de 909 € en France.",
       "variantes": [
         {
@@ -246,11 +242,7 @@ export const CATALOGUE = {
               "libelle": "128 Go",
               "prix": 909,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2021/09/apple-introduces-iphone-13-and-iphone-13-mini/",
-                "precision": "Prix de revente Apple de l'iPhone 13 128 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -467,7 +459,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
-      "ficheFabricant": "http://web.archive.org/web/20221001145020/https://www.apple.com/fr/iphone-14-pro/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Apple annoncé le 7 septembre 2022, précommandé à partir du 9 septembre et commercialisé le 16 septembre 2022. L'iPhone 14 Pro inaugure la Dynamic Island, le premier capteur de 48 Mpx sur iPhone, l'écran toujours activé et la détection des accidents. Il embarque la puce A16 Bionic, un châssis en acier inoxydable et trois objectifs arrière, à partir de 1 329 € en France.",
       "variantes": [
         {
@@ -477,11 +469,7 @@ export const CATALOGUE = {
               "libelle": "128 Go",
               "prix": 1329,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2022/09/apple-debuts-iphone-14-pro-and-iphone-14-pro-max/",
-                "precision": "Prix de revente Apple de l'iPhone 14 Pro 128 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -713,7 +701,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
-      "ficheFabricant": "http://web.archive.org/web/20231001200400/https://www.apple.com/fr/iphone-15-pro/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Apple annoncé le 12 septembre 2023, précommandé à partir du 15 septembre et commercialisé le 22 septembre 2023. L'iPhone 15 Pro inaugure un châssis en titane, le bouton Action, le connecteur USB-C avec USB 3 et la puce A17 Pro avec ray tracing matériel. Il conserve un écran 6,1 pouces ProMotion et un triple appareil photo de 48 Mpx, à partir de 1 229 € en France.",
       "variantes": [
         {
@@ -723,11 +711,7 @@ export const CATALOGUE = {
               "libelle": "128 Go",
               "prix": 1229,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2023/09/apple-unveils-iphone-15-pro-and-iphone-15-pro-max/",
-                "precision": "Prix de revente Apple de l'iPhone 15 Pro 128 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -958,7 +942,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2024/09/apple-debuts-iphone-16-pro-iphone-16-pro-max/",
-      "ficheFabricant": "http://web.archive.org/web/20241003064853/https://www.apple.com/fr/iphone-16-pro/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Apple annoncé le 9 septembre 2024, précommandé à partir du 13 septembre et commercialisé le 20 septembre 2024. L'iPhone 16 Pro passe à un écran de 6,3 pouces, inaugure le bouton Commande de l'appareil photo, un ultra grand-angle de 48 Mpx et un téléobjectif 5x sur les deux modèles Pro. Il embarque la puce A18 Pro et reste proposé à partir de 1 229 € en France.",
       "variantes": [
         {
@@ -968,11 +952,7 @@ export const CATALOGUE = {
               "libelle": "128 Go",
               "prix": 1229,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2024/09/apple-debuts-iphone-16-pro-iphone-16-pro-max/",
-                "precision": "Prix de revente Apple de l'iPhone 16 Pro 128 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -1204,7 +1184,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
-      "ficheFabricant": "https://www.apple.com/fr/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Apple annoncé le 9 septembre 2025, précommandé à partir du 12 septembre et commercialisé le 19 septembre 2025. L'iPhone 17 Pro inaugure un design unibody en aluminium brossé, un écran Super Retina XDR OLED de 6,3 pouces ProMotion 120 Hz culminant à 3 000 nits, la puce A19 Pro, trois caméras Fusion de 48 Mpx avec un zoom de qualité optique 8x, une caméra avant Center Stage de 18 Mpx et un dos protégé par Ceramic Shield. Il est proposé en 256 Go, 512 Go et 1 To, à partir de 1 329 € en France.",
       "variantes": [
         {
@@ -1214,11 +1194,7 @@ export const CATALOGUE = {
               "libelle": "256 Go",
               "prix": 1329,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max-the-most-powerful-and-advanced-pro-models-ever/",
-                "precision": "Prix de revente Apple de l'iPhone 17 Pro 256 Go annoncé par Apple France",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -1445,7 +1421,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.apple.com/fr/newsroom/2026/03/apple-introduces-iphone-17e/",
-      "ficheFabricant": "https://www.apple.com/fr/iphone-17e/",
+      "ficheFabricant": "",
       "description": "Smartphone Apple annoncé le 2 mars 2026, avec précommandes le 4 mars et disponibilité le 11 mars 2026. L'iPhone 17e intègre la puce A19, le modem C1X, un écran Super Retina XDR de 6,1 pouces protégé par Ceramic Shield 2, une caméra Fusion 48 Mpx avec téléobjectif 2x de qualité optique, MagSafe, une résistance IP68 et un stockage de départ de 256 Go, à partir de 719 € en France.",
       "variantes": [
         {
@@ -1455,11 +1431,7 @@ export const CATALOGUE = {
               "libelle": "256 Go",
               "prix": 719,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/fr/newsroom/2026/03/apple-introduces-iphone-17e/",
-                "precision": "Prix de revente Apple France de l'iPhone 17e 256 Go",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -1663,7 +1635,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.raspberrypi.com/products/raspberry-pi-400/specifications/",
-      "ficheFabricant": "https://www.raspberrypi.com/products/raspberry-pi-400/",
+      "ficheFabricant": "",
       "description": "Ordinateur personnel complet intégré à un clavier compact, annoncé le 2 novembre 2020 par la Fondation Raspberry Pi. Le Raspberry Pi 400 reprend la base du Raspberry Pi 4 avec un SoC Broadcom BCM2711 quadricœur Cortex-A72 à 1,8 GHz, 4 Go de LPDDR4-3200, Wi-Fi 5, Bluetooth 5.0, Ethernet Gigabit, deux ports micro-HDMI jusqu'à 4K 60 Hz et un connecteur GPIO 40 broches. Il est vendu nu à 70 $ ou en kit complet à 100 $ avec souris, alimentation, câble micro-HDMI et carte microSD sous Raspberry Pi OS.",
       "variantes": [
         {
@@ -1673,21 +1645,13 @@ export const CATALOGUE = {
               "libelle": "Unité seule",
               "prix": 70,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/news/raspberry-pi-400-the-70-desktop-pc/",
-                "precision": "Prix de l'unité seule annoncé par la Fondation Raspberry Pi",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "Kit complet",
               "prix": 100,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/news/raspberry-pi-400-the-70-desktop-pc/",
-                "precision": "Prix du kit complet annoncé par la Fondation Raspberry Pi",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -1909,7 +1873,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
-      "ficheFabricant": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+      "ficheFabricant": "",
       "description": "Carte microcontrôleur Raspberry Pi Pico basée sur la puce RP2040 conçue par Raspberry Pi, annoncée en janvier 2021 pour les projets embarqués, l'apprentissage et l'électronique.",
       "variantes": [
         {
@@ -1919,11 +1883,7 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": 4,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -2050,7 +2010,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.raspberrypi.com/products/raspberry-pi-pico-w/",
-      "ficheFabricant": "https://www.raspberrypi.com/products/raspberry-pi-pico-w/",
+      "ficheFabricant": "",
       "description": "Variante sans fil du Raspberry Pi Pico ajoutant la connectivité Wi-Fi (802.11n) pour les projets IoT, annoncée en juin 2022.",
       "variantes": [
         {
@@ -2060,11 +2020,7 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": 6,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-w/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -2189,7 +2145,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
-      "ficheFabricant": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "ficheFabricant": "",
       "description": "Ordinateur monocarte Raspberry Pi annoncé le 28 septembre 2023, avec une disponibilité annoncée pour fin octobre 2023. Le Raspberry Pi 5 apporte un processeur quadricœur Arm Cortex-A76 à 2,4 GHz, un GPU VideoCore VII, une sortie double écran 4Kp60, le Wi-Fi double bande, le Bluetooth 5.0, l'USB 3.0, un port PCIe 2.0 x1 et un bouton d'alimentation, en versions 4 Go et 8 Go.",
       "variantes": [
         {
@@ -2199,21 +2155,13 @@ export const CATALOGUE = {
               "libelle": "4 Go",
               "prix": 60,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
-                "precision": "Prix annoncé par Raspberry Pi (hors taxes locales)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "8 Go",
               "prix": 80,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/news/introducing-raspberry-pi-5/",
-                "precision": "Prix annoncé par Raspberry Pi (hors taxes locales)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -2421,7 +2369,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
-      "ficheFabricant": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
+      "ficheFabricant": "",
       "description": "Carte microcontrôleur Raspberry Pi Pico 2 basée sur le RP2350, annoncée en août 2024, offrant plus de performances et de mémoire que la génération précédente.",
       "variantes": [
         {
@@ -2431,11 +2379,7 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": 5,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.raspberrypi.com/products/raspberry-pi-pico-2/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -2560,7 +2504,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://about.fb.com/news/2020/09/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/",
-      "ficheFabricant": "https://www.meta.com/quest/products/quest-2/",
+      "ficheFabricant": "",
       "description": "Casque de réalité virtuelle autonome dévoilé le 16 septembre 2020 et commercialisé le 13 octobre 2020 sous le nom Oculus Quest 2, avant d'être rebaptisé Meta Quest 2 en 2022. Il embarque une puce Qualcomm Snapdragon XR2, 6 Go de RAM LPDDR4X, un écran LCD de 1832 × 1920 pixels par œil et deux contrôleurs Touch. La version 64 Go est lancée à 299 $, la version 256 Go à 399 $.",
       "variantes": [
         {
@@ -2570,21 +2514,13 @@ export const CATALOGUE = {
               "libelle": "64 Go",
               "prix": 299,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://about.fb.com/news/2020/09/introducing-oculus-quest-2-the-next-generation-of-all-in-one-vr/",
-                "precision": "Prix de lancement de la version 64 Go annoncé par Meta",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "256 Go",
               "prix": 399,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://en.wikipedia.org/wiki/Quest_2",
-                "precision": "Prix de lancement de la version 256 Go documenté sur Wikipédia (source secondaire)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -2786,7 +2722,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://about.fb.com/news/2023/09/meet-meta-quest-3-mixed-reality-headset/",
-      "ficheFabricant": "https://www.meta.com/quest/quest-3/",
+      "ficheFabricant": "",
       "description": "Casque autonome de réalité mixte annoncé le 27 septembre 2023 et commercialisé le 10 octobre 2023. Le Meta Quest 3 combine réalité virtuelle et passthrough couleur haute fidélité, avec la plateforme Snapdragon XR2 Gen 2, un affichage 4K+ Infinite Display, des lentilles pancake plus fines et les manettes Touch Plus, à partir de 499,99 $ en version 128 Go.",
       "variantes": [
         {
@@ -2796,21 +2732,13 @@ export const CATALOGUE = {
               "libelle": "128 Go",
               "prix": 499.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://about.fb.com/news/2023/09/meet-meta-quest-3-mixed-reality-headset/",
-                "precision": "Prix de lancement annoncé par Meta (128 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "512 Go",
               "prix": 649.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://about.fb.com/news/2023/09/meet-meta-quest-3-mixed-reality-headset/",
-                "precision": "Prix de lancement annoncé par Meta (512 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -3004,7 +2932,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.meta.com/quest/quest-3s/",
-      "ficheFabricant": "https://www.meta.com/quest/quest-3s/",
+      "ficheFabricant": "",
       "description": "Casque de réalité mixte Meta Quest 3S annoncé en septembre 2024 et disponible à partir du 15 octobre 2024, offrant les capacités de réalité mixte de la gamme Quest 3 à un prix d’entrée.",
       "variantes": [
         {
@@ -3014,21 +2942,13 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": 349.99,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.meta.com/quest/quest-3s/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "256 Go",
               "prix": 449.99,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.meta.com/quest/quest-3s/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -3163,7 +3083,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.xbox.com/fr-FR/consoles/xbox-series-x",
-      "ficheFabricant": "https://www.xbox.com/fr-FR/consoles/xbox-series-x",
+      "ficheFabricant": "",
       "description": "Console de salon de neuvième génération lancée le 10 novembre 2020. La Xbox Series X repose sur un processeur Zen 2 personnalisé à 8 cœurs, un GPU RDNA 2 de 52 CU pour 12 TFLOPS, 16 Go de GDDR6, un SSD NVMe de 1 To et un lecteur Blu-ray 4K UHD. Elle vise le jeu en 4K jusqu'à 120 images par seconde, avec HDMI 2.1 et la technologie Xbox Velocity Architecture.",
       "variantes": [
         {
@@ -3173,11 +3093,7 @@ export const CATALOGUE = {
               "libelle": "Avec lecteur Blu-ray 4K UHD, 1 To",
               "prix": 499,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://news.xbox.com/en-us/2020/09/09/xbox-series-x-and-xbox-series-s-launching-november-10/",
-                "precision": "Prix de lancement estimé de l'édition avec lecteur annoncé par Microsoft",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -3375,7 +3291,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.msi.com/Laptop/Bravo-17-A4DX/Specification",
-      "ficheFabricant": "https://www.msi.com/Laptop/Bravo-17-A4DX/Specification",
+      "ficheFabricant": "",
       "description": "Ordinateur portable gaming de 17,3 pouces lancé par MSI en 2020, décliné en Bravo 17 A4DDR (144 Hz) et A4DDK (120 Hz). Il associe un processeur AMD Ryzen 7 4000 H-series jusqu'au 4800H à une Radeon RX 5500M 4 Go GDDR6, jusqu'à 64 Go de DDR4-3200, un emplacement M.2 NVMe et un emplacement 2,5 pouces. Le châssis mesure 397 × 260 × 23 mm pour 2,3 kg et intègre une batterie de 51 Wh avec un adaptateur de 180 W.",
       "variantes": [
         {
@@ -3385,21 +3301,13 @@ export const CATALOGUE = {
               "libelle": "Bravo 17 A4DDR (144 Hz)",
               "prix": null,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://www.msi.com/Laptop/Bravo-17-A4DX/Specification",
-                "precision": "Fiche de spécifications officielle MSI, prix non publié",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "Bravo 17 A4DDK (120 Hz)",
               "prix": null,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://www.msi.com/Laptop/Bravo-17-A4DX/Specification",
-                "precision": "Fiche de spécifications officielle MSI, prix non publié",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -3632,7 +3540,7 @@ export const CATALOGUE = {
         "date": "2026-11-13"
       },
       "sourceFiche": "https://www.nintendo.com/fr-fr/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Caracteristiques-2785627.html",
-      "ficheFabricant": "https://www.nintendo.com/fr-fr/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-Caracteristiques-2785627.html",
+      "ficheFabricant": "",
       "description": "Console hybride de Nintendo, successeur de la Nintendo Switch : écran LCD 7,9\" 1920 × 1080 à large gamme de couleurs avec HDR10 et VRR jusqu'à 120 Hz, 256 Go de stockage UFS, sorties TV en 4K 60 images/s (HDR10), Joy-Con 2 aimantés avec capteur de souris, et deux variantes de console : batterie remplaçable par l'utilisateur ou batterie intégrée non remplaçable. Elle lance les cartes de jeu Nintendo Switch 2 et Nintendo Switch.",
       "variantes": [
         {
@@ -3642,11 +3550,7 @@ export const CATALOGUE = {
               "libelle": "Console seule",
               "prix": 499.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.nintendo.com/fr-fr/Hardware/Nintendo-Switch-2/Nintendo-Switch-2-2785301.html",
-                "precision": "Page produit officielle Nintendo France du modèle exact ; la boutique en ligne Nintendo (store.nintendo.com) n'est pas vérifiable (file d'attente anti-bot) et Nintendo ne publie pas d'URL d'achat directe en France",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "Pack Mario Kart World (code de téléchargement inclus)",
@@ -3919,7 +3823,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://news.samsung.com/us/introducing-samsung-galaxy-s20-5g-unpacked2020",
-      "ficheFabricant": "https://www.samsung.com/us/smartphones/galaxy-s20/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Samsung annoncé le 11 février 2020 et commercialisé à partir du 6 mars 2020 aux États-Unis, le 13 mars 2020 en France. Le Galaxy S20 5G associe un écran Dynamic AMOLED 2X de 6,2 pouces à 120 Hz, un processeur 7 nm octa-cœur, 12 Go de mémoire vive LPDDR5, 128 Go de stockage extensible par microSD et une batterie de 4 000 mAh. Son dos en verre abrite un triple appareil photo 12 + 64 + 12 Mpx, et le châssis est certifié IP68.",
       "variantes": [
         {
@@ -3929,11 +3833,7 @@ export const CATALOGUE = {
               "libelle": "128 Go, 5G",
               "prix": 999.99,
               "dispo": false,
-              "lienOfficiel": {
-                "url": "https://news.samsung.com/us/introducing-samsung-galaxy-s20-5g-unpacked2020",
-                "precision": "Prix de lancement du Galaxy S20 5G 128 Go annoncé par Samsung États-Unis",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -4140,7 +4040,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.samsung.com/global/galaxy/galaxy-s21-5g/",
-      "ficheFabricant": "https://www.samsung.com/global/galaxy/galaxy-s21-5g/",
+      "ficheFabricant": "",
       "description": "Smartphone Samsung Galaxy S21 5G annoncé lors du Galaxy Unpacked du 14 janvier 2021 et commercialisé à partir du 29 janvier 2021. Modèle phare de la série S21 avec écran Dynamic AMOLED 2X, compatibilité 5G et appareil photo triple.",
       "variantes": [
         {
@@ -4298,7 +4198,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://news.samsung.com/global/samsung-galaxy-s22-ultra-offers-the-ultimate-and-most-premium-s-series-experience-yet",
-      "ficheFabricant": "https://news.samsung.com/global/samsung-galaxy-s22-ultra-offers-the-ultimate-and-most-premium-s-series-experience-yet",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Samsung dévoilé en février 2022, le Galaxy S22 Ultra fusionne l'héritage de la gamme Note avec la série S en intégrant un S Pen. Il propose un écran 6,8 pouces QHD+ Dynamic AMOLED 2X à 120 Hz, un capteur principal de 108 Mpx, deux téléobjectifs 3x et 10x, une batterie de 5 000 mAh et une certification IP68.",
       "variantes": [],
       "caracteristiques": [
@@ -4520,7 +4420,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://news.samsung.com/global/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond",
-      "ficheFabricant": "https://news.samsung.com/global/take-your-passions-further-with-the-new-samsung-galaxy-s23-series-designed-for-a-premium-experience-today-and-beyond",
+      "ficheFabricant": "",
       "description": "Smartphone premium Samsung lancé le 17 février 2023, le Galaxy S23 Ultra introduit un capteur photo de 200 Mpx, la plateforme Snapdragon 8 Gen 2 for Galaxy et un écran 6,8 pouces QHD+ à 120 Hz. Il conserve le S Pen intégré, une batterie de 5 000 mAh et une certification IP68, avec des prix de lancement en France à partir de 1 419 €.",
       "variantes": [
         {
@@ -4530,31 +4430,19 @@ export const CATALOGUE = {
               "libelle": "256 Go",
               "prix": 1419,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20230210213324/https://www.samsung.com/fr/smartphones/galaxy-s23-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (256 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "512 Go",
               "prix": 1599,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20230210213324/https://www.samsung.com/fr/smartphones/galaxy-s23-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (512 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "1 To",
               "prix": 1839,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20230210213324/https://www.samsung.com/fr/smartphones/galaxy-s23-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (1 To)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -4782,7 +4670,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://news.samsung.com/global/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
-      "ficheFabricant": "https://news.samsung.com/global/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
+      "ficheFabricant": "",
       "description": "Smartphone premium Samsung lancé fin janvier 2024, le Galaxy S24 Ultra inaugure l'ère Galaxy AI avec un châssis en titane, un écran 6,8 pouces QHD+ atteignant 2 600 nits, un capteur 200 Mpx et un téléobjectif 5x de 50 Mpx. Il conserve le S Pen, une batterie de 5 000 mAh et une certification IP68, avec des prix de lancement en France à partir de 1 469 €.",
       "variantes": [
         {
@@ -4792,31 +4680,19 @@ export const CATALOGUE = {
               "libelle": "256 Go",
               "prix": 1469,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20240120072444/https://www.samsung.com/fr/smartphones/galaxy-s24-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (256 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "512 Go",
               "prix": 1589,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20240120072444/https://www.samsung.com/fr/smartphones/galaxy-s24-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (512 Go)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "1 To",
               "prix": 1829,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "http://web.archive.org/web/20240120072444/https://www.samsung.com/fr/smartphones/galaxy-s24-ultra/buy/",
-                "precision": "Prix de lancement relevé sur la page d'achat Samsung France archivée (1 To)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -5048,7 +4924,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.samsung.com/global/galaxy/galaxy-s25-ultra/",
-      "ficheFabricant": "https://www.samsung.com/global/galaxy/galaxy-s25-ultra/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Samsung Galaxy S25 Ultra, annoncé le 22 janvier 2025 lors du Galaxy Unpacked et disponible à partir du 7 février 2025. Modèle Ultra de la série S25 mettant l’accent sur les fonctions Galaxy AI et un appareil photo avancé.",
       "variantes": [
         {
@@ -5204,7 +5080,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.samsung.com/fr/smartphones/galaxy-s26-ultra/",
-      "ficheFabricant": "https://www.samsung.com/fr/smartphones/galaxy-s26-ultra/specs/",
+      "ficheFabricant": "",
       "description": "Smartphone haut de gamme Samsung dévoilé le 25 février 2026 lors du Galaxy Unpacked et commercialisé dans le monde à partir du 11 mars 2026. Le Galaxy S26 Ultra associe un écran Dynamic AMOLED 2X de 6,9 pouces QHD+ à rafraîchissement adaptatif de 1 à 120 Hz et jusqu'à 2 600 nits, un Snapdragon 8 Elite Gen 5 pour Galaxy, 12 Go de mémoire vive (16 Go sur la version 1 To), un quadruple appareil photo de 200 + 50 + 50 + 10 Mpx, une batterie de 5 000 mAh avec charge filaire 60 W et le premier Privacy Display intégré à un smartphone.",
       "variantes": [
         {
@@ -5214,31 +5090,19 @@ export const CATALOGUE = {
               "libelle": "256 Go (12 Go de RAM)",
               "prix": 1569,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.samsung.com/fr/smartphones/galaxy-s26-ultra/buy/",
-                "precision": "Configuration 256 Go / 12 Go de RAM sélectionnée sur la page d'achat officielle Samsung France (référence SM-S948B)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "512 Go (12 Go de RAM)",
               "prix": 1769,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.samsung.com/fr/smartphones/galaxy-s26-ultra/buy/",
-                "precision": "Configuration 512 Go / 12 Go de RAM sélectionnée sur la page d'achat officielle Samsung France (référence SM-S948B)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "1 To (16 Go de RAM)",
               "prix": 2169,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.samsung.com/fr/smartphones/galaxy-s26-ultra/buy/",
-                "precision": "Configuration 1 To / 16 Go de RAM sélectionnée sur la page d'achat officielle Samsung France (référence SM-S948B)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -5471,7 +5335,7 @@ export const CATALOGUE = {
         "date": "2026-11-13"
       },
       "sourceFiche": "https://www.playstation.com/fr-fr/ps5/ps5-pro/",
-      "ficheFabricant": "https://www.playstation.com/fr-fr/ps5/ps5-pro/",
+      "ficheFabricant": "",
       "description": "Console de salon Sony à hautes performances, lancée le 7 novembre 2024 : SoC gravé en 4 nm, processeur graphique RDNA3 de 60 CU pour 16,7 TFLOPS, ray-tracing amélioré, technologie de mise à l'échelle PSSR, 16 Go de GDDR6 plus 2 Go de DDR5 et un SSD NVMe de 2 To. L'édition sans lecteur de disque joue aux jeux PlayStation 5 et PlayStation 4 avec un rendu renforcé sur les titres « PS5 Pro Enhanced ».",
       "variantes": [
         {
@@ -5481,11 +5345,7 @@ export const CATALOGUE = {
               "libelle": "Sans lecteur de disque",
               "prix": 899.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://direct.playstation.com/fr-fr/buy-consoles/playstation5-pro-console-2-tb",
-                "precision": "URL d'achat directe par configuration publiée par Sony sur la page « PS5 Pro — Buy now » (CTA « Acheter sur PS Direct ») ; PS Direct France, éditeur 2 To sans lecteur",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -5680,7 +5540,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://store.steampowered.com/app/546560/Half_Life_Alyx/",
-      "ficheFabricant": "https://store.steampowered.com/app/546560/Half_Life_Alyx/",
+      "ficheFabricant": "",
       "description": "Jeu de tir à la première personne en réalité virtuelle développé et publié par Valve, sorti le 23 mars 2020. Construit sur le moteur Source 2 et jouable uniquement en VR, Half-Life: Alyx se déroule entre les événements de Half-Life et Half-Life 2. Il est compatible SteamVR sous Windows 10 et demande au minimum un Core i5-7500 ou Ryzen 5 1600, 12 Go de RAM et une GeForce GTX 1060 ou Radeon RX 580 avec 6 Go de mémoire vidéo.",
       "variantes": [
         {
@@ -5690,11 +5550,7 @@ export const CATALOGUE = {
               "libelle": "Édition standard",
               "prix": 57.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/app/546560/Half_Life_Alyx/",
-                "precision": "Prix en vigueur sur la boutique Steam",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -5867,7 +5723,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://store.steampowered.com/valveindex",
-      "ficheFabricant": "https://store.steampowered.com/valveindex",
+      "ficheFabricant": "",
       "description": "Casque de réalité virtuelle Valve Index. Initialement lancé en 2019, il demeure la référence VR officielle Valve commercialisée durant les années suivantes (y compris 2021) ; aucune nouvelle sortie matérielle Valve distincte vérifiée pour 2021. L’année 2021 est couverte par ce modèle officiellement disponible à la vente.",
       "variantes": [
         {
@@ -5877,11 +5733,7 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": null,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/valveindex",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -6005,7 +5857,7 @@ export const CATALOGUE = {
         "date": "2026-11-14"
       },
       "sourceFiche": "https://www.steamdeck.com/",
-      "ficheFabricant": "https://www.steamdeck.com/",
+      "ficheFabricant": "",
       "description": "Console PC portable Valve Steam Deck (modèle LCD), lancée le 25 février 2022, permettant de jouer à la bibliothèque Steam en mobilité sous SteamOS.",
       "variantes": [
         {
@@ -6015,11 +5867,7 @@ export const CATALOGUE = {
               "libelle": "Standard",
               "prix": null,
               "dispo": null,
-              "lienOfficiel": {
-                "url": "https://www.steamdeck.com/",
-                "precision": "Page officielle fabricant (configuration précise à confirmer)",
-                "verifie": "2026-11-14"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -6158,7 +6006,7 @@ export const CATALOGUE = {
         "date": "2026-11-13"
       },
       "sourceFiche": "https://www.steamdeck.com/fr/",
-      "ficheFabricant": "https://www.steamdeck.com/fr/",
+      "ficheFabricant": "",
       "description": "Console PC portable de Valve lancée le 16 novembre 2023 en édition OLED : écran tactile OLED HDR 1280 × 800 de 7,4\" jusqu'à 90 Hz, APU gravé en 6 nm, 16 Go de RAM, Wi-Fi 6E et batterie de 50 Wh pour 3 à 12 heures de jeu. Elle exécute SteamOS 3 et joue à la bibliothèque Steam en natif et via Proton. La version 1 To ajoute un verre antireflet de qualité supérieure et un étui à doublure amovible.",
       "variantes": [
         {
@@ -6168,21 +6016,13 @@ export const CATALOGUE = {
               "libelle": "512 Go",
               "prix": 779,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steamdeck",
-                "precision": "Configuration OLED (512 Go ou 1 To) sélectionnée sur la page officielle Steam Deck (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "1 To (verre antireflet)",
               "prix": 919,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steamdeck",
-                "precision": "Configuration OLED (512 Go ou 1 To) sélectionnée sur la page officielle Steam Deck (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -6355,7 +6195,7 @@ export const CATALOGUE = {
         "date": "2026-11-13"
       },
       "sourceFiche": "https://store.steampowered.com/hardware/steammachine",
-      "ficheFabricant": "https://store.steampowered.com/hardware/steammachine",
+      "ficheFabricant": "",
       "description": "Console de salon SteamOS développée par Valve : un PC de jeu compact conçu pour le salon, avec un processeur et un processeur graphique AMD partiellement sur-mesure, 16 Go de mémoire vive DDR5 plus 8 Go de GDDR6 dédiés à la mémoire vidéo, SteamOS 3 (basé sur Arch) et un bureau KDE Plasma. Elle joue aux jeux Steam natifs et par Proton, se connecte à la télévision en DisplayPort 1.4 ou HDMI 2.0 et se pilote avec le Steam Controller ou toute manette compatible Steam.",
       "variantes": [
         {
@@ -6365,41 +6205,25 @@ export const CATALOGUE = {
               "libelle": "512 Go",
               "prix": 1039,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steammachine",
-                "precision": "Configuration sélectionnée sur la page officielle Valve (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "512 Go + Steam Controller",
               "prix": 1108,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steammachine",
-                "precision": "Configuration sélectionnée sur la page officielle Valve (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "2 To",
               "prix": 1359,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steammachine",
-                "precision": "Configuration sélectionnée sur la page officielle Valve (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             },
             {
               "libelle": "2 To + Steam Controller",
               "prix": 1428,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://store.steampowered.com/hardware/steammachine",
-                "precision": "Configuration sélectionnée sur la page officielle Valve (le fabricant ne fournit pas d'URL distincte par configuration)",
-                "verifie": "2026-11-13"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -6764,7 +6588,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://www.apple.com/macbook-air-m2/",
-      "ficheFabricant": "https://www.apple.com/macbook-air-m2/",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Air M2 (modèle A2681), écran Liquid Retina 13,6 pouces, puce Apple M2 (CPU 8 cœurs, GPU 8 cœurs), 8 Go de mémoire unifiée et SSD 256 Go pour la configuration de base. Annoncé en juin 2022, commandable à partir du 8 juillet 2022 aux États-Unis, à partir de 1 199 $ (prix de lancement officiel US).",
       "variantes": [
         {
@@ -6774,11 +6598,7 @@ export const CATALOGUE = {
               "libelle": "Base : M2 (CPU 8 cœurs, GPU 8 cœurs) · 8 Go · SSD 256 Go · 13,6 pouces",
               "prix": 1199,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://apple.com/newsroom/2022/07/all-new-macbook-air-with-m2-available-to-order-starting-friday-july-8",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué Apple)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -6938,7 +6758,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac",
-      "ficheFabricant": "https://apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Air M1 (modèle A2337, 2020), premier Mac à puce Apple silicon : écran 13,3 pouces, puce M1 (CPU 8 cœurs, GPU 7 cœurs), 8 Go de mémoire unifiée et SSD 256 Go pour la configuration de base, sans ventilateur. Annoncé le 10 novembre 2020 à 999 $ (US) en configuration de base.",
       "variantes": [
         {
@@ -6948,11 +6768,7 @@ export const CATALOGUE = {
               "libelle": "Base : M1 (CPU 8 cœurs, GPU 7 cœurs) · 8 Go · SSD 256 Go",
               "prix": 999,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué Apple, novembre 2020)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -7107,7 +6923,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://apple.com/newsroom/2023/01/apple-unveils-macbook-pro-featuring-m2-pro-and-m2-max",
-      "ficheFabricant": "https://apple.com/newsroom/2023/01/apple-unveils-macbook-pro-featuring-m2-pro-and-m2-max",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Pro 16 pouces avec puce M2 Max (2023) : écran Liquid Retina XDR 16,2 pouces, puce M2 Max (CPU 12 cœurs, GPU 38 cœurs), 32 Go de mémoire unifiée et SSD 1 To pour la configuration de base M2 Max. Commandable à partir du 17 janvier 2023, disponible le 24 janvier 2023, à partir de 3 499 $ (US).",
       "variantes": [
         {
@@ -7117,11 +6933,7 @@ export const CATALOGUE = {
               "libelle": "Base M2 Max : CPU 12 cœurs, GPU 38 cœurs · 32 Go · SSD 1 To",
               "prix": 3499,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://apple.com/newsroom/2023/01/apple-unveils-macbook-pro-featuring-m2-pro-and-m2-max",
-                "precision": "Prix de lancement officiel US à partir de la configuration M2 Max 16 pouces (communiqué Apple, janvier 2023)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -7272,7 +7084,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
-      "ficheFabricant": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Air M4 13 pouces (2025), écran Liquid Retina 13,6 pouces, puce M4, 16 Go de mémoire unifiée et SSD 256 Go pour la configuration de base, sans ventilateur. Annoncé le 5 mars 2025 à 999 $ (US), disponible le 12 mars 2025.",
       "variantes": [
         {
@@ -7282,11 +7094,7 @@ export const CATALOGUE = {
               "libelle": "Base M4 · 16 Go · SSD 256 Go · 13 pouces",
               "prix": 999,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -7394,7 +7202,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
-      "ficheFabricant": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Air M4 15 pouces (2025), écran Liquid Retina 15,3 pouces, puce M4, 16 Go de mémoire unifiée et SSD 256 Go pour la configuration de base, sans ventilateur. Annoncé le 5 mars 2025 à 1 199 $ (US), disponible le 12 mars 2025.",
       "variantes": [
         {
@@ -7404,11 +7212,7 @@ export const CATALOGUE = {
               "libelle": "Base M4 · 16 Go · SSD 256 Go · 15 pouces",
               "prix": 1199,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://www.apple.com/newsroom/2025/03/apple-introduces-the-new-macbook-air-with-the-m4-chip-and-a-sky-blue-color/",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -7516,7 +7320,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip",
-      "ficheFabricant": "https://apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Apple MacBook Pro 14 pouces avec puce M5 (2025), écran Liquid Retina XDR 14,2 pouces, 16 Go de mémoire unifiée et SSD 512 Go pour la configuration de base. Annoncé le 15 octobre 2025 à 1 599 $ (US), disponible le 22 octobre 2025.",
       "variantes": [
         {
@@ -7526,11 +7330,7 @@ export const CATALOGUE = {
               "libelle": "Base M5 · 16 Go · SSD 512 Go · 14 pouces",
               "prix": 1599,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }
@@ -7634,7 +7434,7 @@ export const CATALOGUE = {
         "date": "2026-11-20"
       },
       "sourceFiche": "https://www.dell.com/en-us/shop/cty/spd/xps-13-9300-laptop",
-      "ficheFabricant": "https://www.dell.com/en-us/shop/cty/spd/xps-13-9300-laptop",
+      "ficheFabricant": "",
       "description": "Ordinateur portable Dell XPS 13 9300 (2020), écran 13,4 pouces 16:10, processeur Intel Core de 10e génération (Ice Lake), coloris noir ou blanc. Annoncé au CES 2020, disponible le 7 janvier 2020 à partir de 999,99 $ (US).",
       "variantes": [
         {
@@ -7644,11 +7444,7 @@ export const CATALOGUE = {
               "libelle": "Modèle standard 9300 (configuration de base)",
               "prix": 999.99,
               "dispo": true,
-              "lienOfficiel": {
-                "url": "https://blogs.windows.com/windowsexperience/2020/01/02/ces-2020-dell-introduces-a-smaller-thinner-xps-13-and-a-new-alienware-gaming-monitor",
-                "precision": "Prix de lancement officiel US de la configuration de base (communiqué)",
-                "verifie": "2026-11-20"
-              }
+              "lienOfficiel": {}
             }
           ]
         }

@@ -196,16 +196,6 @@ function formatPrice(val,devise='EUR'){
   }
 }
 function debounce(fn,ms){let t;return(...args)=>{clearTimeout(t);t=setTimeout(()=>fn(...args),ms);};}
-function whatsappHTML(){
-  const label = 'Contacter via WhatsApp Business';
-  return CONTACT.whatsappLienUrl
-    ? `<a class="btn-secondary btn-whatsapp" href="${sanitizeHTML(CONTACT.whatsappLienUrl)}" target="_blank" rel="noopener">${label}</a>`
-    : `<button type="button" class="btn-secondary btn-whatsapp" disabled>${label}</button>
-        <p class="wa-note">Numéro professionnel : <strong>${sanitizeHTML(CONTACT.whatsappBusiness)}</strong></p>`;
-}
-
-// ---------- STATE ----------
-const STORE_KEYS = { cart: 'kifftech-cart-v1', subscription: 'kifftech-subscription-v1' };
 
 function readJSON(key, fallback) {
   try {
@@ -783,7 +773,6 @@ class KiffTech{
   bindProductCards(container){
     container.querySelectorAll('.catalog-product').forEach(card=>{
       card.addEventListener('click',(e)=>{
-        if(e.target.closest('a[data-action="manufacturer"], a[href]')) return;
         if(e.target.closest('[data-action="add"]')){
           e.preventDefault();
           e.stopPropagation();
@@ -1029,7 +1018,6 @@ class KiffTech{
           <div class="product-price-row">${prixHTML}</div>
           ${extra}
           <div class="product-actions">
-            ${p.ficheFabricant ? `<a href="${sanitizeHTML(p.ficheFabricant)}" target="_blank" rel="noopener" class="btn-catalog" data-action="manufacturer">Fiche fabricant</a>` : ''}
             <button type="button" class="btn-catalog secondary" data-action="detail">Afficher détails</button>
             <button type="button" class="btn-catalog" data-action="add">Ajouter à la caisse</button>
           </div>
@@ -1262,12 +1250,7 @@ class KiffTech{
     const addDisabled = sel.prix === null || !sel.disponible;
     const addLabel = sel.prix === null ? 'Prix à confirmer' : !sel.disponible ? 'Variante indisponible' : 'Ajouter à la caisse';
     const lien = sel.lienOfficiel;
-    const lienHTML = sel.lienDefini
-      ? (lien
-        ? `<a class="btn-official" href="${sanitizeHTML(lien.url)}" target="_blank" rel="noopener" aria-label="Ouvrir la page officielle du fabricant pour ${sanitizeHTML(sel.label)} (nouvelle fenêtre)">Boutique officielle du fabricant<span class="btn-official-arrow" aria-hidden="true">↗</span></a>
-           <span class="lien-official-note">Vérifié le ${sanitizeHTML(lien.verifie || '')} · ${sanitizeHTML(lien.precision || '')}</span>`
-        : '<button type="button" class="btn-official btn-official--off" disabled>Lien officiel précis introuvable pour cette configuration</button>')
-      : '';
+    const lienHTML = "";
     const buyTitle = sell.ok ? 'Payer cet article avec PayPal' : formatSellabilityReason(sell.reasons);
     const promoVar = this.getPromoKiffTech(p, choice);
     return `
@@ -1283,7 +1266,7 @@ class KiffTech{
         <div class="detail-actions">
           <button type="button" class="btn-primary" data-action="add" ${addDisabled ? 'disabled' : ''}>${addLabel}</button>
           <button type="button" class="btn-secondary btn-buy-now" data-action="buy-now" ${sell.ok ? '' : 'disabled'} title="${sanitizeHTML(buyTitle)}">Acheter maintenant</button>
-          ${sel.disponible ? '' : whatsappHTML()}
+          ${sel.disponible ? '' : }
         </div>
         ${sell.ok ? '' : `<p class="pay-unavailable" role="note">${sanitizeHTML(formatSellabilityReason(sell.reasons))}</p>`}
         <div id="paypalDirectContainer" class="paypal-container" aria-live="polite"></div>
@@ -1510,7 +1493,7 @@ class KiffTech{
         <div id="paypalCartContainer" class="paypal-container kifftech-paypal" aria-live="polite"></div>
         <div id="paypalCardContainer" class="paypal-container kifftech-card" aria-live="polite"></div>
         <div id="paypalCartStatus" class="pay-status" aria-live="polite"></div>
-        <p style="font-size:.7rem;color:var(--fg-muted);margin-top:.5rem;">Achat ponctuel uniquement. Aucun numéro de carte n’est collecté ni stocké par KiffTech (composants PayPal officiels). Le serveur recalcule les montants depuis le catalogue vérifié et ne marque une commande payée qu’après capture confirmée.</p>
+        <p style="font-size:.7rem;color:var(--fg-muted);margin-top:.5rem;">Achat ponctuel uniquement par PayPal ou carte bancaire via PayPal (sous réserve de compatibilité avec votre compte marchand). Aucun numéro de carte n’est collecté ni stocké par KiffTech (composants PayPal officiels). Le serveur recalcule les montants depuis le catalogue vérifié et ne marque une commande payée qu’après capture confirmée.</p>
       </div>`;
 
     panel.querySelectorAll('[data-action]').forEach(btn => {
@@ -1791,30 +1774,7 @@ class KiffTech{
               cardContainer.innerHTML = `
                 <div class="pay-divider"><span>Paiement par carte (si éligible)</span></div>
                 <div class="card-fields-wrap kifftech-card-wrap">
-                  <div class="card-preview" aria-hidden="true">
-                    <div class="card-preview-top"><span class="card-brand">KIFFTECH · CARTE</span><span class="card-chip"></span></div>
-                    <div class="card-preview-num">•••• •••• •••• ••••</div>
-                    <div class="card-preview-bottom"><span>Titulaire</span><span>MM/AA</span></div>
-                  </div>
-                  <div class="card-form">
-                    <label class="card-label">Nom sur la carte</label>
-                    <div id="${idBase}-name" class="card-field"></div>
-                    <label class="card-label">Numéro de carte</label>
-                    <div id="${idBase}-number" class="card-field"></div>
-                    <div class="card-row">
-                      <div><label class="card-label">Expiration</label><div id="${idBase}-expiry" class="card-field"></div></div>
-                      <div><label class="card-label">CVV</label><div id="${idBase}-cvv" class="card-field"></div></div>
-                    </div>
-                    <button type="button" id="${idBase}-submit" class="btn-primary card-submit">Payer par carte</button>
-                    <p class="card-note">Saisie sécurisée par champs hébergés PayPal. Aucune donnée de carte n’est collectée ni stockée par KiffTech.</p>
-                  </div>
-                </div>`;
-              const nameField = cardFields.NameField();
-              const numberField = cardFields.NumberField();
-              const expiryField = cardFields.ExpiryField();
-              const cvvField = cardFields.CVVField();
-              await Promise.all([
-                nameField.render(`#${idBase}-name`),
+                <p class="pay-note">Moyens de paiement : PayPal (et carte bancaire via PayPal selon compatibilité de votre compte marchand).</p>
                 numberField.render(`#${idBase}-number`),
                 expiryField.render(`#${idBase}-expiry`),
                 cvvField.render(`#${idBase}-cvv`),
